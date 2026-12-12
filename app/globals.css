@@ -1008,3 +1008,19 @@ p, li { text-wrap: pretty; }
 }
 
 .footer-mark { font-size: clamp(5rem, 27vw, 26rem); letter-spacing: -0.02em; text-align: center; }
+
+/* ---------- pass 12b: mobile WhatsApp docks as a bar, never a bubble on text ---------- */
+@media (max-width: 760px) {
+  .wa-fab {
+    inset-inline: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 0.7rem 1rem;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(20, 17, 15, 0.98);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+  .wa-fab__label { display: inline; font-size: 0.9rem; letter-spacing: 0; }
+  .wa-fab__icon { width: 26px; height: 26px; }
+  footer { padding-bottom: 7.5rem; }
+}
