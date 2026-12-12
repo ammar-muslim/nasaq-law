@@ -1080,3 +1080,6 @@ p, li { text-wrap: pretty; }
   .svc-grid > .svc-grid__item:nth-child(3) .svc-card p,
   .svc-grid > .svc-grid__item:nth-child(4) .svc-card p { max-width: 34ch !important; }
 }
+
+/* ---------- pass 18b: the floating WhatsApp button steps aside when the footer (which carries the same contact route) is on screen ---------- */
+.wa-fab.is-out, .wa-fab.is-in.is-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
