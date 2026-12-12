@@ -1072,3 +1072,11 @@ p, li { text-wrap: pretty; }
 @media (min-width: 561px) and (max-width: 900px) {
   .hero__figure { aspect-ratio: 4 / 3; }
 }
+
+/* ---------- pass 18: narrow service cards drop the teaser line that was wrapping into noise ---------- */
+@media (min-width: 901px) {
+  .svc-grid > .svc-grid__item:nth-child(3) .svc-card__listmore,
+  .svc-grid > .svc-grid__item:nth-child(4) .svc-card__listmore { display: none; }
+  .svc-grid > .svc-grid__item:nth-child(3) .svc-card p,
+  .svc-grid > .svc-grid__item:nth-child(4) .svc-card p { max-width: 34ch !important; }
+}
