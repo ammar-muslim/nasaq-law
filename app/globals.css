@@ -839,3 +839,4 @@ img { max-width: 100%; display: block; }
 .page-head__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); }
 .page-title-block { max-width: 30ch; }
 @media (max-width: 900px) { .hero__figure { min-height: 0; } }
+.page-head__grid { grid-template-columns: minmax(0, 2.25fr) minmax(0, 0.75fr); }
