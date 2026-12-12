@@ -12,6 +12,7 @@ export default function TeamPage() {
   return (
     <>
       <PageHead
+        meta={[['الفريق', '٤ مستشارين'], ['اللغات', 'العربية · الإنجليزية'], ['المجال', 'تأسيس · عقود · عمل']]}
         eyebrow="الفريق"
         title={
           <>

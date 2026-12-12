@@ -13,6 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHead
+        meta={[['عدد الخدمات', '٨'], ['النطاق', 'مكتوب قبل البدء'], ['السعر', 'محدد مقدّمًا']]}
         eyebrow="الخدمات"
         title={
           <>

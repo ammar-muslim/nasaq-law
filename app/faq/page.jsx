@@ -11,6 +11,7 @@ export default function FaqPage() {
   return (
     <>
       <PageHead
+        meta={[['الأسئلة', '١٠'], ['المدة', 'حسب النطاق'], ['الأتعاب', 'محددة مقدمًا']]}
         eyebrow="أسئلة شائعة"
         title={
           <>

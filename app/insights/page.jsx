@@ -13,6 +13,7 @@ export default function InsightsPage() {
   return (
     <>
       <PageHead
+        meta={[['المقالات', '٣'], ['المواضيع', 'عقود · تأسيس · عمل'], ['المصدر', 'من ملفاتنا']]}
         eyebrow="مقالات"
         title={
           <>

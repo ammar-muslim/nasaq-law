@@ -806,3 +806,25 @@ img { max-width: 100%; display: block; }
 .hero__quote figcaption { font-size: 0.68rem; letter-spacing: 0.12em; color: var(--sand-45); white-space: nowrap; }
 .hero__figure { max-height: 62vh; }
 .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); }
+
+/* ---------- pass 5c: full-bleed hero visual + page-head balance ---------- */
+.hero__visual { display: grid; grid-template-rows: 1fr; padding-left: 2.2rem; padding-bottom: 0; }
+.hero__figure { aspect-ratio: auto; height: 100%; min-height: min(70vh, 620px); max-height: none; }
+.hero__card {
+  left: 0; bottom: 1.7rem; width: min(305px, 84%);
+  background: rgba(20, 17, 15, 0.95);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+.page-head__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: start; }
+.page-head__aside { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); display: grid; gap: 0.9rem; }
+.page-head__fact { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; }
+.page-head__fact dt { font-size: 0.74rem; letter-spacing: 0.12em; color: var(--sand-45); }
+.page-head__fact dd { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--sand); text-align: end; }
+@media (max-width: 900px) {
+  .page-head__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .page-head__aside { grid-template-columns: 1fr; }
+  .hero__figure { min-height: 0; }
+  .hero__card { position: static; width: 100%; margin-top: 0.9rem; }
+}

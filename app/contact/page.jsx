@@ -11,6 +11,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHead
+        meta={[['المكتب', 'جدة · حي الروضة'], ['الرد', 'خلال يوم عمل'], ['المكالمة', '٢٠ دقيقة']]}
         eyebrow="تواصل"
         title={
           <>

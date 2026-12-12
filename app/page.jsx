@@ -63,10 +63,6 @@ export default function HomePage() {
             </div>
 
             <div className="hero__visual">
-              <figure className="hero__quote">
-                <p>«الوضوح أرخص من الخلاف، وأسرع من الدعوى.»</p>
-                <figcaption>مبدأ العمل</figcaption>
-              </figure>
 
               <figure className="hero__figure" data-parallax="0.05">
                 <img

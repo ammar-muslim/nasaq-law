@@ -14,6 +14,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHead
+        meta={[['التأسيس', '٢٠٢٥'], ['المدينة', 'جدة'], ['العملاء', 'مؤسسون ومنشآت صغيرة']]}
         eyebrow="كيف نعمل"
         title={
           <>
