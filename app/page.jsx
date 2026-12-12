@@ -73,6 +73,13 @@ export default function HomePage() {
                 <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
               </figure>
 
+              <span className="hero__rail" aria-hidden="true">NASAQ — EST. 2025 — JEDDAH</span>
+
+              <figure className="hero__quote">
+                <p>«الوضوح أرخص من الخلاف، وأسرع من الدعوى.»</p>
+                <figcaption>مبدأ العمل</figcaption>
+              </figure>
+
               <div className="hero__card card glass" data-reveal>
                 <span className="eyebrow eyebrow-ar">قبل أي عمل</span>
                 <ul className="hero__list">

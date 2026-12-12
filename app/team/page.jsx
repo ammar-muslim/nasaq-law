@@ -40,20 +40,11 @@ export default function TeamPage() {
 
                 <p className="team-row__bio muted">{p.bio}</p>
 
-                <dl className="team-row__meta">
-                  <div>
-                    <dt>الخبرة</dt>
-                    <dd>{p.years}</dd>
-                  </div>
-                  <div>
-                    <dt>اللغات</dt>
-                    <dd>{p.langs}</dd>
-                  </div>
-                  <div>
-                    <dt>المجال</dt>
-                    <dd>{p.focus}</dd>
-                  </div>
-                </dl>
+                <div className="team-row__facts">
+                  <span>{p.years}</span>
+                  <span>{p.langs}</span>
+                  <span>{p.focus}</span>
+                </div>
 
                 <p className="team-row__detail muted">{p.detail}</p>
               </article>

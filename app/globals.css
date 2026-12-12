@@ -743,3 +743,48 @@ img { max-width: 100%; display: block; }
 .hero__cardnote { margin: 0.75rem 0 0; line-height: 1.7; }
 .svc-card__out { white-space: normal; max-width: 38ch; line-height: 1.6; }
 @media (max-width: 760px) { .svc-card__out { display: none; } }
+
+/* ---------- pass 5: hero balance, team facts, card clamp ---------- */
+.hero__visual { padding-left: 2.6rem; }
+.hero__rail {
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  writing-mode: vertical-rl;
+  font-family: var(--font-latin);
+  font-size: 0.64rem;
+  letter-spacing: 0.34em;
+  color: var(--sand-30);
+  text-transform: uppercase;
+  user-select: none;
+}
+.hero__quote {
+  position: absolute;
+  left: 0;
+  bottom: 14.5rem;
+  width: min(270px, 76%);
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-2);
+}
+.hero__quote p { margin: 0; font-size: 0.98rem; font-weight: 700; line-height: 1.75; color: var(--sand); }
+.hero__quote figcaption { margin-top: 0.45rem; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--sand-45); }
+
+.svc-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.team-row__facts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.84rem; color: var(--sand-45); grid-column: 2; }
+.team-row__facts span { position: relative; padding-inline-start: 0.9rem; }
+.team-row__facts span::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.62em; width: 4px; height: 4px; border-radius: 99px; background: var(--ember); opacity: 0.7; }
+.team-row__facts span:first-child { padding-inline-start: 0; }
+.team-row__facts span:first-child::before { display: none; }
+.team-row__detail { grid-column: 2; }
+
+@media (max-width: 1024px) {
+  .hero__rail, .hero__quote { display: none; }
+  .team-row__facts, .team-row__detail { grid-column: 1; }
+}
