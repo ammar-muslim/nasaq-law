@@ -1033,3 +1033,16 @@ p, li { text-wrap: pretty; }
   .page-head__fact dd { font-size: 0.9rem; }
   .page-title-block { max-width: none; }
 }
+
+/* ---------- pass 13b: hero fits the viewport so the scroll cue is never clipped ---------- */
+@media (min-width: 901px) {
+  .hero__inner { display: flex; flex-direction: column; }
+  .hero__layout { flex: 1 1 auto; min-height: 0; }
+  .hero__scroll { flex: 0 0 auto; margin-top: clamp(0.5rem, 1.6vh, 1.1rem); }
+  .hero__figure { min-height: clamp(320px, 42vh, 520px); }
+
+  /* page-head: facts distribute down the column instead of leaving a void under them */
+  .page-head__grid { align-items: stretch; }
+  .page-head__aside { align-content: space-between; height: 100%; gap: 0.9rem; }
+  .page-head__fact:last-child { border-bottom: 1px solid var(--line); }
+}
