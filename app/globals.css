@@ -1083,3 +1083,9 @@ p, li { text-wrap: pretty; }
 
 /* ---------- pass 18b: the floating WhatsApp button steps aside when the footer (which carries the same contact route) is on screen ---------- */
 .wa-fab.is-out, .wa-fab.is-in.is-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
+
+/* ---------- pass 19: if the page script is slow or never runs, content still arrives (the reveal keeps its animation for anything the observer already watches) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.is-watched) { animation: reveal-net 0.5s var(--ease) 3.5s forwards; }
+}
+@keyframes reveal-net { to { opacity: 1; transform: none; } }

@@ -28,7 +28,10 @@ export default function Motion() {
         const r = el.getBoundingClientRect();
         if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add('is-in');
       });
-      revealEls.forEach((el) => io.observe(el));
+      revealEls.forEach((el) => {
+        el.classList.add('is-watched');
+        io.observe(el);
+      });
       cleanups.push(() => io.disconnect());
     }
 
