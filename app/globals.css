@@ -979,6 +979,7 @@ p, li { text-wrap: pretty; }
 /* ---------- pass 11b: mobile feature card arrow, footer room for the fab ---------- */
 @media (max-width: 900px) {
   .svc-card--feature .svc-card__go { display: none; }
-  .svc-card--feature .svc-card__n { position: absolute; inset-inline-start: auto; }
+  .svc-card--feature { grid-template-columns: 1fr; }
+  .svc-card--feature .svc-card__n { padding-bottom: 0.2rem; }
 }
 @media (max-width: 760px) { footer { padding-bottom: 6.5rem; } }
