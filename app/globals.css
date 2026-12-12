@@ -877,3 +877,11 @@ img { max-width: 100%; display: block; }
 @media (max-width: 760px) {
   footer { padding-bottom: 5.5rem; }
 }
+
+/* ---------- pass 5b: hero capped to viewport ---------- */
+.hero { max-height: 100svh; }
+.hero__layout { height: auto; align-items: end; }
+.hero__inner { padding-block: calc(var(--header-h) + 18px) 18px; }
+.hero__figure { height: auto; min-height: 0; max-height: calc(100svh - var(--header-h) - 6rem); aspect-ratio: 4 / 5; }
+.hero__card { bottom: 0.9rem; }
+.hero__scroll { margin-top: 0.6rem; }
