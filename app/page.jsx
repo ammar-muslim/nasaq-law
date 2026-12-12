@@ -14,52 +14,35 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero__media" data-parallax="0.1">
-          <img src={img('hero.jpg')} alt="واجهة مبنى تجاري حديث في جدة" width="1800" height="1200" />
-        </div>
-        <div className="hero__veil" />
-        <div className="hero__grid" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
+        <div className="hero__bg" aria-hidden="true">
+          <span className="hero__glow" />
+          <div className="hero__grid">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
 
         <div className="wrap hero__inner">
-          <span className="eyebrow">NASAQ — JEDDAH · EST. 2025</span>
-
           <div className="hero__layout">
-            <h1 className="display d1 hero__title">
-              <span className="ln">
-                <span style={{ '--i': 0 }}>قانون</span>
-              </span>
-              <span className="ln">
-                <span style={{ '--i': 1 }}>
-                  بلا مفاجآت<span className="accent">.</span>
+            <div className="hero__copy">
+              <span className="eyebrow">NASAQ — JEDDAH · EST. 2025</span>
+
+              <h1 className="display d1 hero__title">
+                <span className="ln">
+                  <span style={{ '--i': 0 }}>قانون</span>
                 </span>
-              </span>
-            </h1>
+                <span className="ln">
+                  <span style={{ '--i': 1 }}>
+                    بلا مفاجآت<span className="accent">.</span>
+                  </span>
+                </span>
+              </h1>
 
-            <div className="hero__card card glass" data-reveal>
-              <span className="eyebrow eyebrow-ar">قبل أي عمل</span>
-              <ul className="hero__list">
-                <li>ورقة نطاق مكتوبة</li>
-                <li>سعر محدد مقدمًا</li>
-                <li>رد في يوم عمل</li>
-              </ul>
-              <div className="rule" style={{ margin: '1rem 0' }} />
-              <p className="small" style={{ margin: 0 }}>
-                لا نبدأ ملفًا بلا نطاق موقّع، ولا نسلّم وثيقة بلا مذكرة تشرحها.
-              </p>
-            </div>
-          </div>
+              <p className="lede hero__lede">{site.intro}</p>
 
-          <div className="hero__foot">
-            <p className="lede" style={{ maxWidth: '46ch' }}>
-              {site.intro}
-            </p>
-            <div style={{ display: 'grid', gap: '1.1rem', justifyItems: 'start' }}>
-              <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
+              <div className="hero__cta">
                 <Link href="/contact" className="btn btn--solid">
                   احجز مكالمة ٢٠ دقيقة <span className="arr">←</span>
                 </Link>
@@ -67,6 +50,7 @@ export default function HomePage() {
                   استعرض الخدمات
                 </Link>
               </div>
+
               <div className="hero__stats">
                 <span className="chip">
                   <b>٨</b> خدمات محددة النطاق
@@ -74,12 +58,37 @@ export default function HomePage() {
                 <span className="chip">
                   <b>٤</b> مستشارون في الفريق
                 </span>
-                <span className="chip">جدة · حي الروضة</span>
+                <span className="chip">رد خلال يوم عمل</span>
+              </div>
+            </div>
+
+            <div className="hero__visual">
+              <figure className="hero__figure" data-parallax="0.05">
+                <img
+                  src={img('hero.jpg')}
+                  alt="واجهة مبنى إداري بضوء النهار"
+                  width="1200"
+                  height="1600"
+                />
+                <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
+              </figure>
+
+              <div className="hero__card card glass" data-reveal>
+                <span className="eyebrow eyebrow-ar">قبل أي عمل</span>
+                <ul className="hero__list">
+                  <li>ورقة نطاق مكتوبة</li>
+                  <li>سعر محدد مقدمًا</li>
+                  <li>رد في يوم عمل</li>
+                </ul>
+                <div className="rule" style={{ margin: '0.9rem 0' }} />
+                <p className="small" style={{ margin: 0 }}>
+                  لا نبدأ ملفًا بلا نطاق موقّع، ولا نسلّم وثيقة بلا مذكرة تشرحها.
+                </p>
               </div>
             </div>
           </div>
 
-          <div style={{ marginTop: 'clamp(28px, 5vh, 52px)' }}>
+          <div className="hero__scroll">
             <span className="scroll-cue">
               <i aria-hidden="true" />
               مرّر للأسفل
@@ -176,9 +185,10 @@ export default function HomePage() {
                     <p className="muted" style={{ margin: '0.6rem 0 0', maxWidth: '62ch' }}>
                       {s.excerpt}
                     </p>
-                    <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '1rem' }}>
+                    <div className="svc-card__meta">
                       <span className="tag">{s.group}</span>
                       <span className="tag">{s.days}</span>
+                      <span className="svc-card__out">{s.deliver}</span>
                     </div>
                   </div>
                   <span className="svc-card__go" aria-hidden="true">
