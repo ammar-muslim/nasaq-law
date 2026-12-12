@@ -36,6 +36,7 @@ export default function Scrolly({ steps }) {
           >
             <span className="step-n">{s.n} — {s.tag}</span>
             <h3 className="display d2" style={{ margin: '0.9rem 0 0' }}>{s.t}</h3>
+            <p className="lede scrolly__inline" style={{ maxWidth: '46ch', marginTop: '0.9rem' }}>{s.d}</p>
           </div>
         ))}
       </div>

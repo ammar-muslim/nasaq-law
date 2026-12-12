@@ -917,3 +917,5 @@ p, li { text-wrap: pretty; }
 .scrolly__step h3 { color: var(--sand); }
 .scrolly__panel { height: min(70vh, 560px); justify-content: space-between; }
 .scrolly__body p { font-size: 1rem; }
+.scrolly__inline { display: none; }
+@media (max-width: 1024px) { .scrolly__inline { display: block; } }
