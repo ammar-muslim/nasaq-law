@@ -175,23 +175,36 @@ export default function HomePage() {
                 className="svc-grid__item"
                 style={{ '--i': i }}
               >
-                <article className="card svc-card" data-glow>
+                <article
+                  className={`card svc-card${i === 0 || i === services.length - 1 ? ' svc-card--feature' : ''}`}
+                  data-glow
+                >
                   <span className="svc-card__n">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <div className="svc-card__t">
-                      <h3 className="d3" style={{ margin: 0 }}>
-                        {s.title}
-                      </h3>
-                      <span className="svc-card__en">{s.en}</span>
+                  <div className={i === 0 || i === services.length - 1 ? 'svc-card__body svc-card__body--feature' : undefined}>
+                    <div>
+                      <div className="svc-card__t">
+                        <h3 className="d3" style={{ margin: 0 }}>
+                          {s.title}
+                        </h3>
+                        <span className="svc-card__en">{s.en}</span>
+                      </div>
+                      <p className="muted" style={{ margin: '0.6rem 0 0', maxWidth: '62ch' }}>
+                        {s.excerpt}
+                      </p>
+                      <div className="svc-card__meta">
+                        <span className="tag">{s.group}</span>
+                        <span className="tag">{s.days}</span>
+                        <span className="svc-card__out">{s.deliver}</span>
+                      </div>
                     </div>
-                    <p className="muted" style={{ margin: '0.6rem 0 0', maxWidth: '62ch' }}>
-                      {s.excerpt}
-                    </p>
-                    <div className="svc-card__meta">
-                      <span className="tag">{s.group}</span>
-                      <span className="tag">{s.days}</span>
-                      <span className="svc-card__out">{s.deliver}</span>
-                    </div>
+                    {(i === 0 || i === services.length - 1) && (
+                      <ul className="svc-card__list">
+                        {s.items.slice(0, 3).map((it) => (
+                          <li key={it}>{it}</li>
+                        ))}
+                        <li className="svc-card__listmore">وثلاث نقاط أخرى داخل صفحة الخدمة</li>
+                      </ul>
+                    )}
                   </div>
                   <span className="svc-card__go" aria-hidden="true">
                     ↖

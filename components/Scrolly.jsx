@@ -52,8 +52,7 @@ export default function Scrolly({ steps }) {
         <div key={active} className="fade-swap">
           <div className="scrolly__num">{step.n}</div>
           <div className="scrolly__body" style={{ marginTop: '1.4rem' }}>
-            <div className="d3" style={{ margin: 0 }}>{step.t}</div>
-            <p className="muted" style={{ margin: 0, lineHeight: 1.9, maxWidth: '40ch' }}>{step.d}</p>
+            <p className="muted" style={{ margin: 0, lineHeight: 1.95, maxWidth: '38ch', fontSize: '1.02rem' }}>{step.d}</p>
           </div>
         </div>
 
