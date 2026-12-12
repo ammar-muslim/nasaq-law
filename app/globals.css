@@ -1046,3 +1046,16 @@ p, li { text-wrap: pretty; }
   .page-head__aside { align-content: space-between; height: 100%; gap: 0.9rem; }
   .page-head__fact:last-child { border-bottom: 1px solid var(--line); }
 }
+
+/* ---------- pass 13c: home services grid gets an asymmetric rhythm instead of a checkerboard ---------- */
+@media (min-width: 901px) {
+  .svc-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .svc-grid > .svc-grid__item:nth-child(2),
+  .svc-grid > .svc-grid__item:nth-child(5) { grid-column: span 7; }
+  .svc-grid > .svc-grid__item:nth-child(3),
+  .svc-grid > .svc-grid__item:nth-child(4) { grid-column: span 5; }
+  .svc-grid > .svc-grid__item:nth-child(6),
+  .svc-grid > .svc-grid__item:nth-child(7) { grid-column: span 6; }
+  .svc-card { transition: transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease); }
+  .svc-card:hover { transform: translateY(-3px); }
+}
