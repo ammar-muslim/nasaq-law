@@ -1059,3 +1059,11 @@ p, li { text-wrap: pretty; }
   .svc-card { transition: transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease); }
   .svc-card:hover { transform: translateY(-3px); }
 }
+
+/* ---------- pass 15: two more later rules were re-forcing multi-column layouts on mobile ---------- */
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-grid > .svc-grid__item:first-child,
+  .svc-grid > .svc-grid__item:last-child { grid-column: auto; }
+}
