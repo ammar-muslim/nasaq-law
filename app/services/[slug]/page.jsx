@@ -23,6 +23,9 @@ export default async function ServicePage({ params }) {
 
   const idx = services.findIndex((x) => x.slug === slug);
   const next = services[(idx + 1) % services.length];
+  const related = services.filter((x) => x.slug !== slug && x.group === s.group).slice(0, 3);
+  const fill = services.filter((x) => x.slug !== slug && x.group !== s.group).slice(0, 3 - related.length);
+  const alsoSee = [...related, ...fill];
 
   return (
     <>
@@ -77,6 +80,20 @@ export default async function ServicePage({ params }) {
               <a href={site.whatsapp} className="btn" style={{ justifyContent: 'center' }} target="_blank" rel="noopener noreferrer">
                 اسأل على واتساب
               </a>
+            </div>
+
+            <div className="card aside-card">
+              <span className="eyebrow eyebrow-ar">خدمات قريبة من هذه</span>
+              <ul className="aside-links">
+                {alsoSee.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/services/${r.slug}`}>
+                      <span>{r.title}</span>
+                      <span className="aside-links__days">{r.days}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="card aside-card">

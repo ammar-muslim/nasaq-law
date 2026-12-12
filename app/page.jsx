@@ -167,12 +167,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="stack">
+          <div className="svc-grid">
             {services.map((s, i) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className="stack__item"
+                className="svc-grid__item"
                 style={{ '--i': i }}
               >
                 <article className="card svc-card" data-glow>

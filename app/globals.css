@@ -926,3 +926,34 @@ p, li { text-wrap: pretty; }
 
 /* ---------- pass 9: service row index sits at the top ---------- */
 .svc-card__n { align-self: start; padding-top: 0.1rem; }
+
+/* ---------- pass 10: services rhythm, aside fill, fab reveal ---------- */
+.svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.svc-grid__item { display: block; height: 100%; }
+.svc-grid > .svc-grid__item:first-child,
+.svc-grid > .svc-grid__item:last-child { grid-column: 1 / -1; }
+.svc-grid > .svc-grid__item:first-child .svc-card,
+.svc-grid > .svc-grid__item:last-child .svc-card {
+  padding: clamp(1.5rem, 2.6vw, 2.3rem);
+  background: linear-gradient(140deg, #241E19, #17130F 72%);
+}
+.svc-grid > .svc-grid__item:first-child .d3,
+.svc-grid > .svc-grid__item:last-child .d3 { font-size: clamp(1.35rem, 2.3vw, 1.95rem); }
+.svc-grid > .svc-grid__item:first-child .svc-card p,
+.svc-grid > .svc-grid__item:last-child .svc-card p { max-width: 68ch !important; font-size: 0.96rem; }
+.svc-grid > .svc-grid__item:first-child .svc-card__n,
+.svc-grid > .svc-grid__item:last-child .svc-card__n { font-size: clamp(2rem, 3.4vw, 3rem); }
+.svc-grid .svc-card { height: 100%; }
+@media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr; } }
+
+.aside-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.aside-links a { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; padding: 0.62rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; color: var(--sand-80); transition: color 0.3s; }
+.aside-links a:hover { color: var(--ember); }
+.aside-links__days { font-size: 0.72rem; color: var(--sand-45); flex: none; }
+
+.wa-fab { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.wa-fab.is-in { opacity: 1; transform: none; pointer-events: auto; }
+.wa-fab.is-in:hover { transform: translateY(-3px); }
+@media (max-width: 760px) {
+  .wa-fab { inset-inline-end: 14px; bottom: max(14px, env(safe-area-inset-bottom)); background: rgba(20, 17, 15, 0.96); }
+}

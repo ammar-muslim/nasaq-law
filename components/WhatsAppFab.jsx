@@ -1,11 +1,22 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
 const DEFAULT_MSG =
   'السلام عليكم، وصلت لموقع نَسَق وأحتاج أتكلم مع المكتب بخصوص مسألة قانونية.';
 
 export default function WhatsAppFab({ message = DEFAULT_MSG }) {
   const href = `https://wa.me/201029167957?text=${encodeURIComponent(message)}`;
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > 320);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   return (
     <a
-      className="wa-fab"
+      className={`wa-fab${shown ? ' is-in' : ''}`}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
