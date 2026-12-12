@@ -1089,3 +1089,6 @@ p, li { text-wrap: pretty; }
   [data-reveal]:not(.is-watched) { animation: reveal-net 0.5s var(--ease) 3.5s forwards; }
 }
 @keyframes reveal-net { to { opacity: 1; transform: none; } }
+
+/* ---------- pass 20: row hover reads from the right in RTL ---------- */
+.svc-row:hover { background: linear-gradient(270deg, rgba(255, 91, 46, 0.05), transparent 60%); }

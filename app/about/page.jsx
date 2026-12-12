@@ -29,7 +29,7 @@ export default function AboutPage() {
       <section className="section--tight">
         <div className="wrap">
           <div className="band-inline" data-reveal="clip">
-            <img src={img('office.jpg')} alt="مدخل مبنى إداري بضوء طبيعي" width="1600" height="900" />
+            <img src={img('office.jpg')} alt="مدخل مبنى إداري بضوء طبيعي" width="1600" height="900" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

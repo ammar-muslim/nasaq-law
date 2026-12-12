@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }) {
 
         <div className="wrap">
           <div className="article-cover" data-reveal="clip">
-            <img src={img(p.cover)} alt="" width="1600" height="900" />
+            <img src={img(p.cover)} alt="" width="1600" height="900" decoding="async" fetchPriority="high" />
           </div>
         </div>
 

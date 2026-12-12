@@ -68,8 +68,10 @@ export default function HomePage() {
                 <img
                   src={img('hero.jpg')}
                   alt="واجهة مبنى إداري بضوء النهار"
-                  width="1200"
-                  height="1600"
+                  width="1400"
+                  height="1786"
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
               </figure>
@@ -272,7 +274,7 @@ export default function HomePage() {
 
       <section className="band">
         <div className="band__media" data-parallax="0.14">
-          <img src={img('band.jpg')} alt="تفاصيل معمارية داخل مبنى إداري" width="1800" height="1000" />
+          <img src={img('band.jpg')} alt="تفاصيل معمارية داخل مبنى إداري" width="1800" height="1000" loading="lazy" decoding="async" />
         </div>
         <div className="wrap band__inner">
           <p className="display d2" data-reveal style={{ maxWidth: '24ch' }}>
