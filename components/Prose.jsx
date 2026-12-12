@@ -22,6 +22,15 @@ export default function Prose({ items }) {
     } else if (raw.startsWith('### ')) {
       flush(i);
       out.push(<h3 key={i}>{raw.slice(4)}</h3>);
+    } else if (raw.startsWith('!figure:')) {
+      flush(i);
+      const [file, cap] = raw.slice(8).split('|');
+      out.push(
+        <figure className="prose-figure" key={i}>
+          <img src={`/nasaq-law/images/${file}`} alt={cap || ''} width="1600" height="900" loading="lazy" />
+          {cap ? <figcaption>{cap}</figcaption> : null}
+        </figure>
+      );
     } else if (raw.startsWith('- ')) {
       list.push(raw.slice(2));
     } else {
