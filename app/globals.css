@@ -828,3 +828,14 @@ img { max-width: 100%; display: block; }
   .hero__figure { min-height: 0; }
   .hero__card { position: static; width: 100%; margin-top: 0.9rem; }
 }
+
+/* ---------- pass 5d: hero fills the viewport, page-head title width ---------- */
+.hero { align-items: stretch; padding-bottom: 0; }
+.hero__layout { align-items: stretch; height: 100%; }
+.hero__copy { align-content: center; padding-block: clamp(1.6rem, 4vh, 3rem); }
+.hero__visual { padding-bottom: 0; }
+.hero__figure { height: 100%; min-height: clamp(420px, calc(100svh - var(--header-h) - 2rem), 760px); }
+.hero__card { bottom: clamp(1.2rem, 3vh, 2.4rem); }
+.page-head__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); }
+.page-title-block { max-width: 30ch; }
+@media (max-width: 900px) { .hero__figure { min-height: 0; } }
