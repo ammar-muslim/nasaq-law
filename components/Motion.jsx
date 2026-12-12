@@ -23,6 +23,11 @@ export default function Motion() {
         },
         { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
       );
+      // anything already on screen (or above it) shows immediately, without waiting on the observer
+      revealEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add('is-in');
+      });
       revealEls.forEach((el) => io.observe(el));
       cleanups.push(() => io.disconnect());
     }

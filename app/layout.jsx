@@ -33,6 +33,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
       <body>
+        <noscript>
+          <style>{`[data-reveal],[data-reveal="clip"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
         <a href="#main" className="skip-link">
           تخطَّ إلى المحتوى
         </a>
