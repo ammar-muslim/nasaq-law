@@ -919,3 +919,7 @@ p, li { text-wrap: pretty; }
 .scrolly__body p { font-size: 1rem; }
 .scrolly__inline { display: none; }
 @media (max-width: 1024px) { .scrolly__inline { display: block; } }
+
+/* ---------- pass 8c: full opacity on mobile, tighter step rhythm ---------- */
+@media (max-width: 1024px) { .scrolly__step { opacity: 1; } }
+.scrolly__step { min-height: 58vh; }
