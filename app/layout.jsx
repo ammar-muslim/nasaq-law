@@ -40,6 +40,10 @@ export default function RootLayout({ children }) {
           تخطَّ إلى المحتوى
         </a>
         <div className="grain" aria-hidden="true" />
+        <div className="demo-bar" role="note">
+          <span className="demo-bar__dot" aria-hidden="true" />
+          <span>نموذج تصميمي — أسماء وبيانات افتراضية</span>
+        </div>
         <Header />
         <main id="main">{children}</main>
         <Footer />

@@ -34,9 +34,9 @@ export default function CtaBand({
             </div>
           </div>
 
-          <a className="cta__call" href={site.phoneHref}>
-            <span className="cta__call-k">أو اتصل مباشرة</span>
-            <span className="cta__call-n" dir="ltr">{site.phone}</span>
+          <a className="cta__call" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            <span className="cta__call-k">أو راسل على واتساب</span>
+            <span className="cta__call-n" dir="ltr">+20 102 916 7957</span>
             <span className="cta__call-h">{site.hours}</span>
           </a>
         </div>

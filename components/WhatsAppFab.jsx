@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-const DEFAULT_MSG =
-  'السلام عليكم، وصلت لموقع نَسَق وأحتاج أتكلم مع المكتب بخصوص مسألة قانونية.';
+const DEFAULT_MSG = 'مرحبًا، بشوف النموذج التصميمي لموقع نَسَق للمحاماة وعايز أستفسر عنه.';
 
 export default function WhatsAppFab({ message = DEFAULT_MSG }) {
   const href = `https://wa.me/201029167957?text=${encodeURIComponent(message)}`;

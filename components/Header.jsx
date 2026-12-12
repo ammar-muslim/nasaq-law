@@ -91,9 +91,6 @@ export default function Header() {
           ))}
         </nav>
         <div style={{ display: 'grid', gap: '0.6rem' }}>
-          <a href={site.phoneHref} className="small" dir="ltr" tabIndex={open ? 0 : -1}>
-            {site.phone}
-          </a>
           <a href={site.emailHref} className="small" tabIndex={open ? 0 : -1}>
             {site.email}
           </a>

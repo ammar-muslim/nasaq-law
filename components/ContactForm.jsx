@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { site } from '../lib/site';
 
 const topics = ['تأسيس شركة', 'مراجعة عقد', 'علاقات عمل', 'امتثال وحماية بيانات', 'علامة تجارية', 'مطالبة أو نزاع', 'أمر آخر'];
 
@@ -9,17 +8,14 @@ export default function ContactForm() {
   const [name, setName] = useState('');
   const [topic, setTopic] = useState(topics[0]);
   const [body, setBody] = useState('');
-
-  const href = `${site.emailHref}?subject=${encodeURIComponent('استفسار — ' + topic)}&body=${encodeURIComponent(
-    `الاسم: ${name}\nالموضوع: ${topic}\n\n${body}`
-  )}`;
+  const [tried, setTried] = useState(false);
 
   return (
     <form
       className="contact-form card"
       onSubmit={(e) => {
         e.preventDefault();
-        window.location.href = href;
+        setTried(true);
       }}
     >
       <div className="field">
@@ -43,15 +39,22 @@ export default function ContactForm() {
           rows={5}
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="اكتب ثلاث نقاط: ما حدث، وما المستندات الموجودة، وما تريد أن يحدث."
+          placeholder="استفسار عام عن الخدمات أو التصميم. لا تكتب تفاصيل قضية حقيقية."
         />
       </div>
       <button type="submit" className="btn btn--solid" style={{ width: '100%', justifyContent: 'center' }}>
-        افتح البريد وأرسل <span className="arr">←</span>
+        إرسال <span className="arr">←</span>
       </button>
-      <p className="small" style={{ margin: 0 }}>
-        يفتح هذا الزر برنامج البريد لديك برسالة جاهزة. لا يُرسل شيء تلقائيًا.
-      </p>
+      {tried ? (
+        <p className="small" style={{ margin: 0, color: 'var(--ember)' }}>
+          لم يُرسل شيء: هذا نموذج تصميمي ولا يصل إلى أي مكتب. للتواصل الفعلي استخدم واتساب أو البريد في
+          العمود المجاور.
+        </p>
+      ) : (
+        <p className="small" style={{ margin: 0 }}>
+          نموذج تصميمي: الإرسال هنا لا يخرج من الصفحة ولا يصل إلى أحد.
+        </p>
+      )}
     </form>
   );
 }
