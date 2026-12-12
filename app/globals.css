@@ -1117,3 +1117,18 @@ p, li { text-wrap: pretty; }
 }
 .demo-bar__dot { width: 5px; height: 5px; border-radius: 999px; background: var(--ember); flex: none; }
 @media (max-width: 760px) { .demo-bar { font-size: 0.66rem; padding: 0.36rem 0.8rem; } }
+
+/* ---------- pass 22b: the notice bar owns the top strip, the fixed header starts below it ---------- */
+:root { --demo-h: 30px; --header-h: 108px; }
+@media (max-width: 900px) { :root { --demo-h: 26px; --header-h: 92px; } }
+.demo-bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: var(--demo-h);
+  padding: 0 1rem;
+  line-height: 1;
+  z-index: 75;
+  background: #0E0C0A;
+}
+.site-header { top: var(--demo-h); height: calc(var(--header-h) - var(--demo-h)); }
