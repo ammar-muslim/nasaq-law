@@ -35,8 +35,7 @@ export default function Scrolly({ steps }) {
             ref={(el) => (stepRefs.current[i] = el)}
           >
             <span className="step-n">{s.n} — {s.tag}</span>
-            <h3 className="display d3" style={{ margin: '0.9rem 0 0.8rem' }}>{s.t}</h3>
-            <p className="lede" style={{ maxWidth: '46ch' }}>{s.d}</p>
+            <h3 className="display d2" style={{ margin: '0.9rem 0 0' }}>{s.t}</h3>
           </div>
         ))}
       </div>

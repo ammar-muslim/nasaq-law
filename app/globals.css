@@ -909,3 +909,11 @@ img { max-width: 100%; display: block; }
 }
 h1, h2, h3, .display { text-wrap: balance; }
 p, li { text-wrap: pretty; }
+
+/* ---------- pass 8: scrolly reads once, active step stands out ---------- */
+.scrolly__step { opacity: 0.4; transition: opacity 0.5s var(--ease), border-color 0.5s var(--ease); }
+.scrolly__step.is-active { opacity: 1; }
+.scrolly__step.is-active .step-n { color: var(--ember); }
+.scrolly__step h3 { color: var(--sand); }
+.scrolly__panel { height: min(70vh, 560px); justify-content: space-between; }
+.scrolly__body p { font-size: 1rem; }
