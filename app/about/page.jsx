@@ -1,64 +1,152 @@
 import Link from 'next/link';
-import { site } from '../../lib/site';
-import { principles, steps } from '../../lib/data';
+import PageHead from '../../components/PageHead';
+import CtaBand from '../../components/CtaBand';
+import Marquee from '../../components/Marquee';
+import { principles, steps, segments, site, img } from '../../lib/site';
 
-export const metadata = { title: 'من نحن' };
+export const metadata = {
+  title: 'كيف نعمل',
+  description:
+    'منهج العمل: نطاق مكتوب، سعر معلوم، رد في يوم عمل، وتسليم مفهوم. أربع خطوات من المكالمة الأولى إلى المتابعة بعد التسليم.',
+};
 
-export default function About() {
+export default function AboutPage() {
   return (
     <>
-      <section className="border-b-2 border-carbon">
-        <div className="wrap py-14 lg:py-16">
-          <p className="label mb-5">تأسست {site.founded} · {site.city}</p>
-          <h1 className="h1 max-w-3xl mb-6">بدأنا لأن التكليف القانوني كان غامضًا أكثر من اللازم.</h1>
-          <p className="p max-w-2xl">
-            {site.name} شركة محاماة حديثة. لا نعمل بنموذج «الساعة» ولا بفاتورة مفتوحة. نعمل بورقة
-            نطاق: العمل، المدة، السعر، وما نحتاجه منك.
-          </p>
+      <PageHead
+        eyebrow="كيف نعمل"
+        title={
+          <>
+            الوضوح ليس
+            <br />
+            خدمة إضافية.
+          </>
+        }
+        lede="المكتب تأسس في ٢٠٢٥ ليعمل مع المؤسسين وأصحاب المنشآت الصغيرة في جدة. الفكرة بسيطة: أن تعرف قبل البدء ما ستحصل عليه، ومتى، وبكم."
+      />
+
+      <section className="section--tight">
+        <div className="wrap">
+          <div className="band-inline" data-reveal="clip">
+            <img src={img('office.jpg')} alt="مدخل مبنى إداري بضوء طبيعي" width="1600" height="900" />
+          </div>
         </div>
       </section>
 
-      <section className="wrap grid gap-12 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div className="prose max-w-2xl">
-            <h2>ما نفعله فعلًا</h2>
-            <p>نتعامل مع المسائل التي تتكرر في حياة المنشآت الصغيرة: عقد مع عميل، عقد عمل، شراكة، علامة تجارية، مطالبة سداد. هذه المسائل ليست معقدة، لكنها مكلفة حين تُترك بلا صياغة.</p>
-            <h2>ما لا نفعله</h2>
-            <p>لا نتعامل مع القضايا الجنائية أو الأسرية، ولا ندّعي خبرة في قطاعات لا نعرفها. إذا كانت مسألتك خارج نطاقنا، نحيلك إلى زميل متخصص ونقول ذلك من أول مكالمة.</p>
-            <h2>اللغات والترخيص</h2>
-            <p>نعمل بالعربية والإنجليزية. المحامون المرافعون في الشركة مقيّدون في جدول المحامين المشتغلين، وبيانات الترخيص تُضاف عند التسليم.</p>
+      <section className="section">
+        <div className="wrap split">
+          <div className="sticky-col">
+            <span className="eyebrow">المبدأ</span>
+            <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+              نبيع الوضوح،
+              <br />
+              <span style={{ color: 'var(--sand-45)' }}>لا الطمأنينة.</span>
+            </h2>
           </div>
-        </div>
-        <div className="lg:col-span-5">
-          <div className="box p-6">
-            <p className="label mb-4">أربعة التزامات</p>
-            <ul className="divide-y divide-line">
-              {principles.map((p) => (
-                <li key={p.n} className="py-3">
-                  <p className="text-[14px] font-medium">{p.t}</p>
-                  <p className="mt-0.5 text-[12px] text-smoke">{p.d}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="prose">
+            <p>
+              الطمأنينة تُباع بجملة: «لا تقلق، الأمر بسيط». نحن لا نبيعها. نقول لك ما نعرفه، وما لا نعرفه، وما يعتمد على
+              أطراف أخرى. وإذا كانت مسألتك لا تحتاج محاميًا، نقول ذلك ونعطيك ما تحتاجه للتقدم بنفسك.
+            </p>
+            <p>
+              هذا ليس تواضعًا، بل طريقة عمل. المنشأة الصغيرة لا تحتمل فاتورة غير متوقعة، ولا مسارًا قانونيًا يستهلك
+              أشهرًا بلا نتيجة واضحة. لذلك كل خدمة عندنا تبدأ بورقة نطاق: ما نعمله، وما لا نعمله، والمدة، والسعر، وما
+              نحتاجه منك.
+            </p>
+            <p>
+              نعمل بفريق صغير ومحدد التخصص، ونرفض الملفات التي لا تناسب نطاق عملنا ونحوّل صاحبها إلى جهة أنسب. هذا
+              يبدو خسارة في البداية، لكنه السبب في أن أغلب عملائنا يأتون بتحويل من عميل سابق.
+            </p>
           </div>
-          <Link href="/contact" className="btn-dark mt-5 w-full">احجز مكالمة</Link>
         </div>
       </section>
 
-      <section className="border-y-2 border-carbon bg-paper2">
-        <div className="wrap py-16">
-          <h2 className="h2 mb-10">كيف تسير المكالمة الأولى</h2>
-          <div className="grid gap-px bg-carbon md:grid-cols-4">
-            {steps.map((s) => (
-              <div key={s.n} className="bg-paper2 p-6">
-                <p className="font-mono text-[11px] text-flame">{s.n}</p>
-                <h3 className="mt-2 text-[15px] font-medium">{s.t}</h3>
-                <p className="mt-1 text-[12px] leading-[1.9] text-smoke">{s.d}</p>
+      <Marquee items={['نطاق مكتوب', 'سعر معلوم', 'رد في يوم عمل', 'تسليم مفهوم']} reverse label="مبادئ العمل" />
+
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <span className="eyebrow">المبادئ الأربعة</span>
+              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+                ما نتعهد به،
+                <br />
+                وما يمكنك محاسبتنا عليه.
+              </h2>
+            </div>
+          </div>
+          <div className="principles">
+            {principles.map((p, i) => (
+              <article className="card principle" key={p.n} data-glow data-reveal style={{ '--d': `${i * 70}ms` }}>
+                <span className="num-latin principle__n">{p.n}</span>
+                <h3 className="d4" style={{ margin: '0 0 0.5rem' }}>{p.t}</h3>
+                <p className="muted" style={{ margin: 0, lineHeight: 1.85 }}>{p.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <span className="eyebrow">الخطوات</span>
+              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+                من المكالمة
+                <br />
+                إلى المتابعة.
+              </h2>
+            </div>
+          </div>
+          <div className="steps-grid">
+            {steps.map((s, i) => (
+              <article className="step-card" key={s.n} data-reveal style={{ '--d': `${i * 60}ms` }}>
+                <span className="num-latin step-card__n">{s.n}</span>
+                <h3 className="d4" style={{ margin: '0 0 0.6rem' }}>{s.t}</h3>
+                <p className="muted" style={{ margin: 0, lineHeight: 1.85 }}>{s.d}</p>
+                <span className="tag" style={{ marginTop: '1rem' }}>{s.tag}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap split">
+          <div className="sticky-col">
+            <span className="eyebrow">من نعمل معه</span>
+            <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+              أربع فئات،
+              <br />
+              وحدود واضحة.
+            </h2>
+            <p className="lede" style={{ marginTop: '1.3rem', maxWidth: '30ch' }}>
+              نعمل مع من يحتاج قرارًا مكتوبًا يتخذه اليوم، لا مع من يبحث عن رأي عام.
+            </p>
+          </div>
+          <div className="segments-list">
+            {segments.map((s) => (
+              <div className="segment-row" key={s.t}>
+                <h3 className="d4" style={{ margin: '0 0 0.35rem' }}>{s.t}</h3>
+                <p className="muted" style={{ margin: 0 }}>{s.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      <section className="section--tight">
+        <div className="wrap">
+          <div className="rule" style={{ marginBottom: '1.4rem' }} />
+          <p className="small" style={{ maxWidth: '80ch', margin: 0 }}>
+            {site.full} — {site.address}. المحتوى المنشور على هذا الموقع معلومات عامة عن الأنظمة والإجراءات، ولا يُعد
+            استشارة قانونية لحالة بعينها. <Link href="/faq" className="link-u" style={{ borderBottom: 0 }}>اقرأ الأسئلة الشائعة</Link>.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand />
     </>
   );
 }

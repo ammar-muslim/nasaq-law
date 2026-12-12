@@ -1,53 +1,76 @@
 import Link from 'next/link';
-import { articles } from '../../../lib/data';
+import { notFound } from 'next/navigation';
+import { articles } from '../../../lib/articles';
+import Prose from '../../../components/Prose';
+import CtaBand from '../../../components/CtaBand';
+import { img } from '../../../lib/site';
 
-export const dynamicParams = false;
-export function generateStaticParams() { return articles.map((x) => ({ slug: x.slug })); }
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const x = articles.find((a) => a.slug === slug);
-  return { title: x ? x.title : 'مقال' };
+export function generateStaticParams() {
+  return articles.map((p) => ({ slug: p.slug }));
 }
 
-export default async function Article({ params }) {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const x = articles.find((a) => a.slug === slug);
-  const more = articles.filter((a) => a.slug !== slug);
+  const p = articles.find((x) => x.slug === slug);
+  if (!p) return {};
+  return { title: p.title, description: p.excerpt };
+}
+
+export default async function ArticlePage({ params }) {
+  const { slug } = await params;
+  const p = articles.find((x) => x.slug === slug);
+  if (!p) notFound();
+
   return (
     <>
-      <section className="border-b-2 border-carbon">
-        <div className="wrap py-14">
-          <div className="mb-5 flex items-center gap-2 font-mono text-[10.5px] text-smoke">
-            <Link href="/insights" className="hover:text-flame">NOTES</Link><span>/</span><span>{x.date}</span>
+      <article>
+        <header className="page-head">
+          <div className="page-head__bg" aria-hidden="true" />
+          <div className="wrap">
+            <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="tag">{p.tag}</span>
+              <span className="small num-latin">{p.dateISO}</span>
+              <span className="small">{p.read}</span>
+            </div>
+            <h1 className="display d2" style={{ margin: '1.2rem 0 1.1rem', maxWidth: '26ch' }}>
+              {p.title}
+            </h1>
+            <p className="lede" style={{ maxWidth: '58ch' }}>
+              {p.excerpt}
+            </p>
           </div>
-          <h1 className="h1 max-w-3xl mb-5">{x.title}</h1>
-          <p className="font-mono text-[10.5px] text-smoke">{x.author} · {x.minutes} MIN READ</p>
+        </header>
+
+        <div className="wrap">
+          <div className="article-cover" data-reveal="clip">
+            <img src={img(p.cover)} alt="" width="1600" height="900" />
+          </div>
         </div>
-      </section>
-      <article className="wrap grid gap-10 py-14 lg:grid-cols-12">
-        <div className="lg:col-span-8 lg:col-start-3">
-          <p className="mb-9 border-s-2 border-flame ps-5 text-[17px] font-medium leading-[1.9]">{x.excerpt}</p>
-          <div className="prose">
-            {x.body.map((s) => (<div key={s.h}><h2>{s.h}</h2><p>{s.p}</p></div>))}
+
+        <div className="wrap article-body">
+          <Prose items={p.body} />
+          <div className="article-foot">
+            <Link href="/insights" className="link-u">
+              كل المقالات <span>←</span>
+            </Link>
+            <p className="small" style={{ margin: 0 }}>
+              ما ورد في هذا المقال معلومات عامة عن الأنظمة والإجراءات، ولا يُعد استشارة قانونية لحالة بعينها.
+            </p>
           </div>
-          <p className="mt-10 rounded-xl2 border border-line bg-white/50 p-5 text-[12.5px] leading-[2] text-carbon/70">
-            محتوى تعريفي عام، ولا يُعد استشارة قانونية. الأنظمة تتغير، ويجب التحقق من النص الساري وقت العمل.
-          </p>
         </div>
       </article>
-      <section className="border-t-2 border-carbon">
-        <div className="wrap py-12">
-          <h2 className="h3 mb-6">مقالات أخرى</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {more.map((m) => (
-              <Link key={m.slug} href={`/insights/${m.slug}`} className="group box-soft p-5 hover:border-carbon">
-                <p className="font-mono text-[10px] text-smoke">{m.date}</p>
-                <h3 className="mt-2 text-[15px] font-medium leading-snug group-hover:text-flame">{m.title}</h3>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+
+      <CtaBand
+        eyebrow="هل مسألتك مشابهة؟"
+        title={
+          <>
+            ابدأ بمكالمة،
+            <br />
+            لا باستشارة طويلة.
+          </>
+        }
+        text="عشرون دقيقة تكفي لنعرف نوع المسألة وما تحتاجه، ونقول لك إن كانت تحتاج عملًا مكتوبًا أم جوابًا سريعًا."
+      />
     </>
   );
 }

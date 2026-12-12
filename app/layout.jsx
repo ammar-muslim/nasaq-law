@@ -1,27 +1,47 @@
+import './fonts.css';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Motion from '../components/Motion';
+import WhatsAppFab from '../components/WhatsAppFab';
 import { site } from '../lib/site';
 
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#111111' };
-
 export const metadata = {
-  title: { default: `${site.full} | ${site.line}`, template: `%s | ${site.name}` },
+  metadataBase: new URL('https://ammar-muslim.github.io'),
+  title: {
+    default: `${site.full} — ${site.line}`,
+    template: `%s — ${site.name}`,
+  },
   description: site.intro,
+  keywords: ['محاماة', 'جدة', 'تأسيس شركات', 'عقود تجارية', 'علاقات عمل', 'امتثال', 'علامات تجارية'],
+  openGraph: {
+    title: `${site.full} — ${site.line}`,
+    description: site.intro,
+    type: 'website',
+    locale: 'ar_SA',
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport = {
+  themeColor: '#14110F',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-      </head>
       <body>
+        <a href="#main" className="skip-link">
+          تخطَّ إلى المحتوى
+        </a>
+        <div className="grain" aria-hidden="true" />
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
+        <WhatsAppFab />
+        <Motion />
       </body>
     </html>
   );

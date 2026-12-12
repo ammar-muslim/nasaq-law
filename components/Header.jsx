@@ -1,44 +1,105 @@
 'use client';
-import { useState } from 'react';
-import Link from 'next/link';
-import { site } from '../lib/site';
 
-const nav = [
-  { href: '/', label: 'الرئيسية' },
-  { href: '/services', label: 'الخدمات' },
-  { href: '/team', label: 'الفريق' },
-  { href: '/insights', label: 'مقالات' },
-  { href: '/faq', label: 'أسئلة' },
-  { href: '/contact', label: 'تواصل' },
-];
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { nav, site } from '../lib/site';
+import Logo from './Logo';
 
 export default function Header() {
+  const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() || '/';
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const isCurrent = (href) => pathname === href || (href !== '/' && pathname.startsWith(href));
+
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-carbon bg-paper">
-      <div className="wrap flex h-[68px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-display text-2xl font-medium">{site.name}</span>
-          <span className="font-mono text-[10px] tracking-[0.18em] text-smoke">{site.en}</span>
-        </Link>
-        <nav className="hidden items-center gap-6 lg:flex">
-          {nav.map((n) => <Link key={n.href} href={n.href} className="text-[13px] hover:text-flame">{n.label}</Link>)}
-        </nav>
-        <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/contact" className="btn-dark px-5 py-2 text-[12.5px]">احجز مكالمة</Link>
-        </div>
-        <button onClick={() => setOpen(!open)} aria-label="القائمة" className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border-2 border-carbon lg:hidden">
-          <span className="block h-[2px] w-4 bg-carbon" /><span className="block h-[2px] w-4 bg-carbon" />
-        </button>
-      </div>
-      {open && (
-        <div className="border-t-2 border-carbon lg:hidden">
-          <div className="wrap flex flex-col py-2">
-            {nav.map((n) => (<Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-line py-3 text-sm">{n.label}</Link>))}
-            <Link href="/contact" onClick={() => setOpen(false)} className="btn-dark mt-4 mb-4">احجز مكالمة</Link>
+    <>
+      <header className={`site-header${stuck ? ' is-stuck' : ''}`}>
+        <div className="wrap site-header__inner">
+          <Link href="/" className="brand" aria-label={`${site.full} — الصفحة الرئيسية`}>
+            <Logo />
+            <span>
+              {site.name}
+              <span className="brand__en">{site.en}</span>
+            </span>
+          </Link>
+
+          <nav className="nav" aria-label="القائمة الرئيسية">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav__link"
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+            <Link href="/contact" className="btn btn--sm" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1}>
+              مكالمة
+            </Link>
+            <Link href="/contact" className="btn btn--sm">
+              احجز مكالمة
+            </Link>
+            <button
+              type="button"
+              className={`burger${open ? ' is-open' : ''}`}
+              aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span />
+            </button>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+
+      <div className={`mobile-menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
+        <nav aria-label="قائمة الجوال">
+          {nav.map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="m-link"
+              style={{ '--i': i }}
+              tabIndex={open ? 0 : -1}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div style={{ display: 'grid', gap: '0.6rem' }}>
+          <a href={site.phoneHref} className="small" tabIndex={open ? 0 : -1}>
+            {site.phone}
+          </a>
+          <a href={site.emailHref} className="small" tabIndex={open ? 0 : -1}>
+            {site.email}
+          </a>
+          <span className="small">{site.hours}</span>
+        </div>
+      </div>
+    </>
   );
 }

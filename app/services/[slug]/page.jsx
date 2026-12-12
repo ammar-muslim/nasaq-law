@@ -1,66 +1,120 @@
 import Link from 'next/link';
-import { services, team } from '../../../lib/data';
+import { notFound } from 'next/navigation';
+import { services } from '../../../lib/services';
+import Prose from '../../../components/Prose';
+import CtaBand from '../../../components/CtaBand';
 import { site } from '../../../lib/site';
 
-export const dynamicParams = false;
-export function generateStaticParams() { return services.map((s) => ({ slug: s.slug })); }
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  return { title: s ? s.title : 'خدمة' };
+  if (!s) return {};
+  return { title: s.title, description: s.excerpt };
 }
 
-export default async function Service({ params }) {
+export default async function ServicePage({ params }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  const lead = team.find((m) => m.practice.includes(s.title.split(' ')[0])) || team[0];
+  if (!s) notFound();
+
+  const idx = services.findIndex((x) => x.slug === slug);
+  const next = services[(idx + 1) % services.length];
+
   return (
     <>
-      <section className="border-b-2 border-carbon">
-        <div className="wrap py-12">
-          <div className="mb-5 flex items-center gap-2 font-mono text-[10.5px] text-smoke">
-            <Link href="/services" className="hover:text-flame">SERVICES</Link>
-            <span>/</span><span>{s.en}</span>
+      <header className="page-head">
+        <div className="page-head__bg" aria-hidden="true" />
+        <div className="wrap">
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="eyebrow">{s.en}</span>
+            <span className="tag">{s.group}</span>
           </div>
-          <h1 className="h1 max-w-3xl mb-6">{s.title}</h1>
-          <p className="p max-w-2xl">{s.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <span className="chip bg-carbon text-paper">{s.group}</span>
-            <span className="chip">{s.days}</span>
-            <span className="chip">المسؤول: {lead.name}</span>
+          <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem', maxWidth: '22ch' }}>
+            {s.title}
+          </h1>
+          <p className="lede" style={{ maxWidth: '52ch' }}>
+            {s.lead}
+          </p>
+        </div>
+      </header>
+
+      <section style={{ paddingBottom: 'clamp(56px, 8vw, 100px)' }}>
+        <div className="wrap detail-grid">
+          <Prose items={s.body} />
+
+          <aside className="detail-aside">
+            <div className="card aside-card">
+              <span className="eyebrow eyebrow-ar">ماذا يشمله النطاق</span>
+              <ul className="checklist">
+                {s.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="card aside-card">
+              <dl style={{ margin: 0 }}>
+                <div className="kv">
+                  <dt>المخرجات</dt>
+                  <dd style={{ textAlign: 'left' }}>{s.deliver}</dd>
+                </div>
+                <div className="kv">
+                  <dt>مدة التسليم</dt>
+                  <dd>{s.days}</dd>
+                </div>
+                <div className="kv">
+                  <dt>السعر</dt>
+                  <dd>يُحدد بعد المكالمة</dd>
+                </div>
+              </dl>
+              <Link href="/contact" className="btn btn--solid" style={{ justifyContent: 'center' }}>
+                اطلب هذه الخدمة <span className="arr">←</span>
+              </Link>
+              <a href={site.whatsapp} className="btn" style={{ justifyContent: 'center' }} target="_blank" rel="noopener noreferrer">
+                اسأل على واتساب
+              </a>
+            </div>
+
+            <div className="card aside-card">
+              <span className="eyebrow eyebrow-ar">متى تحتاجها</span>
+              <ul className="checklist checklist--dash">
+                {s.when.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section--tight">
+        <div className="wrap">
+          <div className="rule" style={{ marginBottom: '1.6rem' }} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+            <Link href="/services" className="link-u">
+              كل الخدمات <span>←</span>
+            </Link>
+            <Link href={`/services/${next.slug}`} className="link-u">
+              الخدمة التالية: {next.title} <span>←</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="wrap grid gap-12 py-14 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="h3 mb-5">ما يشمله العمل</h2>
-          <ul className="grid gap-px bg-carbon sm:grid-cols-2">
-            {s.items.map((it) => <li key={it} className="bg-paper p-4 text-[13.5px] leading-[1.8]">{it}</li>)}
-          </ul>
-          <h2 className="h3 mt-10 mb-4">متى تحتاج هذه الخدمة</h2>
-          <ul className="space-y-3">
-            {s.when.map((w) => (
-              <li key={w} className="flex gap-3 text-[13.5px] leading-[1.95] text-carbon/75">
-                <span className="text-flame" aria-hidden>■</span><span>{w}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="lg:col-span-5">
-          <div className="box p-6">
-            <p className="label mb-3">ماذا تستلم</p>
-            <p className="text-[14px] leading-[1.9]">{s.get}</p>
-            <p className="label mt-6 mb-3">المدة التقديرية</p>
-            <p className="text-[14px]">{s.days}</p>
-            <p className="label mt-6 mb-3">السعر</p>
-            <p className="text-[13px] leading-[1.9] text-carbon/70">يُرسل في ورقة نطاق بعد المكالمة الأولى، مبلغًا ثابتًا أو مراحل مرتبطة بالتسليم.</p>
-            <Link href="/contact" className="btn-flame mt-6 w-full">اطلب ورقة نطاق</Link>
-            <a href={site.whatsapp} className="btn-ghost mt-2 w-full">اسأل على واتساب</a>
-          </div>
-          <p className="mt-4 text-[11px] leading-[1.9] text-smoke">المدة تقديرية وتتغير بحسب جاهزية المستندات من طرفك.</p>
-        </div>
-      </section>
+      <CtaBand
+        title={
+          <>
+            نطاق وسعر
+            <br />
+            قبل أي عمل.
+          </>
+        }
+        text="أرسل وصفًا قصيرًا لمسألتك، ونرد بورقة نطاق تحدد ما نعمله، والمدة، والسعر، وما نحتاجه منك."
+      />
     </>
   );
 }

@@ -1,35 +1,59 @@
 import Link from 'next/link';
-import { articles } from '../../lib/data';
+import PageHead from '../../components/PageHead';
+import CtaBand from '../../components/CtaBand';
+import { articles } from '../../lib/articles';
+import { img } from '../../lib/site';
 
-export const metadata = { title: 'مقالات' };
+export const metadata = {
+  title: 'مقالات',
+  description: 'مقالات عن العقود، والتأسيس، وعلاقات العمل: ما نراه فعليًا في ملفات المنشآت الصغيرة.',
+};
 
-export default function Insights() {
+export default function InsightsPage() {
   return (
     <>
-      <section className="border-b-2 border-carbon">
-        <div className="wrap py-14">
-          <p className="label mb-5">مقالات</p>
-          <h1 className="h1 max-w-2xl mb-6">ما نكتبه، بلا حشو.</h1>
-          <p className="p max-w-xl">محتوى تعريفي عام، وليس استشارة قانونية.</p>
+      <PageHead
+        eyebrow="مقالات"
+        title={
+          <>
+            ما نكتبه،
+            <br />
+            وما نراه في الملفات.
+          </>
+        }
+        lede="ثلاثة مقالات مكتوبة من أسئلة متكررة في المكالمات الأولى، لا من قوالب تسويقية."
+      />
+
+      <section style={{ paddingBottom: 'clamp(56px, 8vw, 100px)' }}>
+        <div className="wrap">
+          <div className="articles-grid">
+            {articles.map((p, i) => (
+              <Link key={p.slug} href={`/insights/${p.slug}`} className="article-card" data-reveal style={{ '--d': `${i * 70}ms` }}>
+                <div className="article-card__media">
+                  <img src={img(p.cover)} alt="" width="900" height="600" loading="lazy" />
+                </div>
+                <div className="article-card__body">
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <span className="tag">{p.tag}</span>
+                    <span className="small num-latin">{p.dateISO}</span>
+                  </div>
+                  <h2 className="d4" style={{ margin: '0.9rem 0 0.5rem' }}>
+                    {p.title}
+                  </h2>
+                  <p className="muted" style={{ margin: 0, lineHeight: 1.85 }}>
+                    {p.excerpt}
+                  </p>
+                  <span className="small" style={{ marginTop: '1rem', display: 'block' }}>
+                    {p.read}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <div className="wrap py-14">
-        <div className="divide-y-2 divide-carbon border-y-2 border-carbon">
-          {articles.map((x) => (
-            <Link key={x.slug} href={`/insights/${x.slug}`} className="group grid gap-4 py-7 md:grid-cols-12">
-              <div className="md:col-span-3">
-                <p className="font-mono text-[10.5px] text-smoke">{x.date}</p>
-                <p className="mt-1 font-mono text-[10.5px] text-smoke">{x.minutes} MIN</p>
-              </div>
-              <div className="md:col-span-9">
-                <h2 className="text-[19px] font-medium leading-[1.6] group-hover:text-flame">{x.title}</h2>
-                <p className="mt-2 max-w-2xl text-[13px] leading-[1.95] text-carbon/70">{x.excerpt}</p>
-                <p className="mt-3 font-mono text-[10.5px] text-smoke">{x.author}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+
+      <CtaBand />
     </>
   );
 }

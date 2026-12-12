@@ -1,20 +1,57 @@
-import ServiceFilter from '../../components/ServiceFilter';
+import Link from 'next/link';
+import { services } from '../../lib/services';
+import PageHead from '../../components/PageHead';
+import CtaBand from '../../components/CtaBand';
 
-export const metadata = { title: 'الخدمات' };
+export const metadata = {
+  title: 'الخدمات',
+  description:
+    'ثماني خدمات محددة النطاق للمؤسسين والمنشآت الصغيرة: التأسيس، اتفاقيات الشركاء، العقود، علاقات العمل، الامتثال، العلامات التجارية، المطالبات، والمنازعات.',
+};
 
-export default function Services() {
+export default function ServicesPage() {
   return (
     <>
-      <section className="border-b-2 border-carbon">
-        <div className="wrap py-14">
-          <p className="label mb-5">الخدمات</p>
-          <h1 className="h1 max-w-2xl mb-6">ست خدمات، كل واحدة بنطاق ووقت معلن.</h1>
-          <p className="p max-w-xl">اختر ما يقرب من مسألتك، وستجد في صفحة الخدمة ما نقدمه، وما نحتاجه منك، والمدة التقديرية.</p>
+      <PageHead
+        eyebrow="الخدمات"
+        title={
+          <>
+            ثماني خدمات،
+            <br />
+            كل واحدة بنطاق مكتوب.
+          </>
+        }
+        lede="لكل خدمة مدة تسليم ومخرجات تعرفها قبل البدء، وما لا يشمله النطاق مكتوب أيضًا. الأسعار تُحدد بعد المكالمة الأولى لأن تقديرها قبل معرفة النطاق تخمين."
+      />
+
+      <section className="section--tight" style={{ paddingBottom: 'clamp(56px, 8vw, 100px)' }}>
+        <div className="wrap">
+          <div className="svc-index">
+            {services.map((s, i) => (
+              <Link key={s.slug} href={`/services/${s.slug}`} className="svc-row" data-reveal>
+                <span className="svc-row__n num-latin">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2 className="d3" style={{ margin: '0 0 0.55rem' }}>
+                    {s.title}
+                  </h2>
+                  <p className="muted" style={{ margin: 0, maxWidth: '62ch' }}>
+                    {s.excerpt}
+                  </p>
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.9rem' }}>
+                    <span className="tag">{s.group}</span>
+                    <span className="tag">{s.days}</span>
+                  </div>
+                </div>
+                <span className="svc-row__go" aria-hidden="true">
+                  ↖
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      <div className="wrap py-14">
-        <ServiceFilter />
-      </div>
+
+      <CtaBand />
     </>
   );
 }

@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
-  basePath: '/law-demo-modern',
+  basePath: '/nasaq-law',
   images: { unoptimized: true },
 };
 export default nextConfig;
