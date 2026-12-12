@@ -975,3 +975,10 @@ p, li { text-wrap: pretty; }
 @media (max-width: 1024px) { .scrolly__inline { display: block; } }
 .scrolly__panel .scrolly__body { margin-top: auto; }
 .scrolly__num { margin-top: 0.2rem; }
+
+/* ---------- pass 11b: mobile feature card arrow, footer room for the fab ---------- */
+@media (max-width: 900px) {
+  .svc-card--feature .svc-card__go { display: none; }
+  .svc-card--feature .svc-card__n { position: absolute; inset-inline-start: auto; }
+}
+@media (max-width: 760px) { footer { padding-bottom: 6.5rem; } }
