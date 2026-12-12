@@ -885,3 +885,18 @@ img { max-width: 100%; display: block; }
 .hero__figure { height: auto; min-height: 0; max-height: calc(100svh - var(--header-h) - 6rem); aspect-ratio: 4 / 5; }
 .hero__card { bottom: 0.9rem; }
 .hero__scroll { margin-top: 0.6rem; }
+
+/* ---------- pass 6: article layout with sticky index ---------- */
+.article-layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 0.85fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: start; }
+.article-main { min-width: 0; }
+.article-toc { position: sticky; top: calc(var(--header-h) + 28px); display: grid; gap: 0.7rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+.article-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; counter-reset: toc; }
+.article-toc li { counter-increment: toc; display: flex; gap: 0.6rem; align-items: baseline; }
+.article-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-latin); font-size: 0.66rem; color: var(--ember); opacity: 0.8; }
+.article-toc a { font-size: 0.86rem; color: var(--sand-65); line-height: 1.55; transition: color 0.3s; }
+.article-toc a:hover { color: var(--sand); }
+.article-toc__foot { display: flex; justify-content: space-between; gap: 0.6rem; border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.3rem; color: var(--sand-45); }
+@media (max-width: 1024px) {
+  .article-layout { grid-template-columns: 1fr; }
+  .article-toc { position: static; order: 2; }
+}

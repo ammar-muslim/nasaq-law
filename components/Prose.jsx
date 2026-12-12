@@ -18,10 +18,18 @@ export default function Prose({ items }) {
   items.forEach((raw, i) => {
     if (raw.startsWith('## ')) {
       flush(i);
-      out.push(<h2 key={i}>{raw.slice(3)}</h2>);
+      out.push(
+        <h2 key={i} id={`h-${i}`}>
+          {raw.slice(3)}
+        </h2>
+      );
     } else if (raw.startsWith('### ')) {
       flush(i);
-      out.push(<h3 key={i}>{raw.slice(4)}</h3>);
+      out.push(
+        <h3 key={i} id={`h-${i}`}>
+          {raw.slice(4)}
+        </h3>
+      );
     } else if (raw.startsWith('!figure:')) {
       flush(i);
       const [file, cap] = raw.slice(8).split('|');

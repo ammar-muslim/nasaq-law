@@ -47,8 +47,28 @@ export default async function ArticlePage({ params }) {
           </div>
         </div>
 
-        <div className="wrap article-body">
-          <Prose items={p.body} />
+        <div className="wrap article-body article-layout">
+          <div className="article-main">
+            <Prose items={p.body} />
+          </div>
+
+          <aside className="article-toc">
+            <span className="small" style={{ letterSpacing: '0.14em' }}>المحتوى</span>
+            <ol>
+              {p.body
+                .map((raw, i) => ({ raw, i }))
+                .filter(({ raw }) => raw.startsWith('## '))
+                .map(({ raw, i }) => (
+                  <li key={i}>
+                    <a href={`#h-${i}`}>{raw.slice(3)}</a>
+                  </li>
+                ))}
+            </ol>
+            <div className="article-toc__foot">
+              <span className="small num-latin">{p.dateISO}</span>
+              <span className="small">{p.read}</span>
+            </div>
+          </aside>
           <div className="article-foot">
             <Link href="/insights" className="link-u">
               كل المقالات <span>←</span>
