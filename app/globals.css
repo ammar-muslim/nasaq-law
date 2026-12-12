@@ -900,3 +900,12 @@ img { max-width: 100%; display: block; }
   .article-layout { grid-template-columns: 1fr; }
   .article-toc { position: static; order: 2; }
 }
+
+/* ---------- pass 7: tablet hero card, balanced headline wrapping ---------- */
+@media (max-width: 1024px) {
+  .hero__card { display: grid; position: static; width: 100%; margin-top: 1rem; background: rgba(31, 26, 22, 0.9); }
+  .hero__visual { padding-left: 0; }
+  .hero__figure { max-height: none; aspect-ratio: 16 / 10; }
+}
+h1, h2, h3, .display { text-wrap: balance; }
+p, li { text-wrap: pretty; }
