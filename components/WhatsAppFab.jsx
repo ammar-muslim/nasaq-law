@@ -9,11 +9,30 @@ export default function WhatsAppFab({ message = DEFAULT_MSG }) {
   const href = `https://wa.me/201029167957?text=${encodeURIComponent(message)}`;
   const [shown, setShown] = useState(false);
   const [atFooter, setAtFooter] = useState(false);
+  const [reading, setReading] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > 320);
+    let lastY = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        setShown(y > 320);
+        // on narrow screens the docked bar would sit on the line being read, so it steps aside while the page moves down
+        const delta = y - lastY;
+        if (Math.abs(delta) > 6) {
+          setReading(delta > 0 && y > 460);
+          lastY = y;
+        }
+      });
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   useEffect(() => {
     const footer = document.querySelector('footer');
@@ -27,7 +46,7 @@ export default function WhatsAppFab({ message = DEFAULT_MSG }) {
   }, []);
   return (
     <a
-      className={`wa-fab${shown ? ' is-in' : ''}${atFooter ? ' is-out' : ''}`}
+      className={`wa-fab${shown ? ' is-in' : ''}${atFooter ? ' is-out' : ''}${reading ? ' is-reading' : ''}`}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
