@@ -16,24 +16,29 @@ export default function CtaBand({
     <section className="section">
       <div className="wrap">
         <div className="cta" data-reveal>
-          <span className="eyebrow">{eyebrow}</span>
-          <h2 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }}>
-            {title}
-          </h2>
-          <p className="lede" style={{ maxWidth: '54ch' }}>
-            {text}
-          </p>
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '2.1rem' }}>
-            <Link href="/contact" className="btn btn--solid">
-              احجز مكالمة <span className="arr">←</span>
-            </Link>
-            <a href={site.whatsapp} className="btn" target="_blank" rel="noopener noreferrer">
-              واتساب
-            </a>
-            <a href={site.phoneHref} className="btn">
-              {site.phone}
-            </a>
+          <div className="cta__body">
+            <span className="eyebrow">{eyebrow}</span>
+            <h2 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }}>
+              {title}
+            </h2>
+            <p className="lede" style={{ maxWidth: '54ch' }}>
+              {text}
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '2.1rem' }}>
+              <Link href="/contact" className="btn btn--solid">
+                احجز مكالمة <span className="arr">←</span>
+              </Link>
+              <a href={site.whatsapp} className="btn" target="_blank" rel="noopener noreferrer">
+                واتساب
+              </a>
+            </div>
           </div>
+
+          <a className="cta__call" href={site.phoneHref}>
+            <span className="cta__call-k">أو اتصل مباشرة</span>
+            <span className="cta__call-n" dir="ltr">{site.phone}</span>
+            <span className="cta__call-h">{site.hours}</span>
+          </a>
         </div>
       </div>
     </section>
