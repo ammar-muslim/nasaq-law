@@ -80,9 +80,8 @@ export default function HomePage() {
                   <li>سعر محدد مقدمًا</li>
                   <li>رد في يوم عمل</li>
                 </ul>
-                <div className="rule" style={{ margin: '0.9rem 0' }} />
-                <p className="small" style={{ margin: 0 }}>
-                  لا نبدأ ملفًا بلا نطاق موقّع، ولا نسلّم وثيقة بلا مذكرة تشرحها.
+                <p className="small hero__cardnote">
+                  لا نبدأ ملفًا بلا نطاق موقّع.
                 </p>
               </div>
             </div>

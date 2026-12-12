@@ -44,7 +44,7 @@ export default function Scrolly({ steps }) {
       <div className="scrolly__panel" aria-hidden="true">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <span className="eyebrow" style={{ direction: 'rtl' }}>كيف نعمل</span>
-          <span className="small num-latin">
+          <span className="small num-latin" dir="ltr">
             {String(active + 1).padStart(2, '0')} / {String(steps.length).padStart(2, '0')}
           </span>
         </div>

@@ -736,3 +736,8 @@ img { max-width: 100%; display: block; }
   .hero__card { position: static; width: 100%; margin-top: 0.9rem; }
   .hero__grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- pass 4: fix sticky stack overlap, hero card ---------- */
+.stack__item { position: static; }
+.hero__card { bottom: 2.4rem; }
+.hero__cardnote { margin: 0.75rem 0 0; line-height: 1.7; }
