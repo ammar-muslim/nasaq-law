@@ -840,3 +840,11 @@ img { max-width: 100%; display: block; }
 .page-title-block { max-width: 30ch; }
 @media (max-width: 900px) { .hero__figure { min-height: 0; } }
 .page-head__grid { grid-template-columns: minmax(0, 2.25fr) minmax(0, 0.75fr); }
+
+/* ---------- pass 4d: single top padding, tighter hero copy ---------- */
+.hero { padding-top: 0; }
+.hero__inner { padding-block: calc(var(--header-h) + 22px) 30px; }
+.hero__title { font-size: clamp(2.7rem, 7.4vw, 6.5rem); }
+.hero__copy { gap: clamp(0.7rem, 1.6vh, 1.15rem); }
+.hero__lede { max-width: 46ch; }
+.hero__figure { min-height: clamp(400px, calc(100svh - var(--header-h) - 3.5rem), 720px); }
