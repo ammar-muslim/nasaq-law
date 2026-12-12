@@ -40,7 +40,7 @@ export default function Footer() {
           <div>
             <div className="eyebrow eyebrow-ar" style={{ marginBottom: '0.9rem' }}>التواصل</div>
             <div className="footer-links">
-              <a href={site.phoneHref}>{site.phone}</a>
+              <a href={site.phoneHref} dir="ltr" style={{ display: 'inline-block' }}>{site.phone}</a>
               <a href={site.emailHref}>{site.email}</a>
               <span style={{ color: 'var(--sand-65)' }}>{site.address}</span>
               <span style={{ color: 'var(--sand-65)' }}>{site.hours}</span>

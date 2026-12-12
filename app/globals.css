@@ -788,3 +788,21 @@ img { max-width: 100%; display: block; }
   .hero__rail, .hero__quote { display: none; }
   .team-row__facts, .team-row__detail { grid-column: 1; }
 }
+
+/* ---------- pass 5b: hero quote placement ---------- */
+.hero__visual { display: grid; gap: 0.85rem; align-content: center; padding-left: 2.6rem; padding-bottom: 1.6rem; }
+.hero__quote {
+  position: static;
+  width: 100%;
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hero__quote p { font-size: 0.9rem; font-weight: 700; line-height: 1.6; margin: 0; color: var(--sand-80); }
+.hero__quote figcaption { font-size: 0.68rem; letter-spacing: 0.12em; color: var(--sand-45); white-space: nowrap; }
+.hero__figure { max-height: 62vh; }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); }

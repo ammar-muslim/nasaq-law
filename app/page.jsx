@@ -63,6 +63,11 @@ export default function HomePage() {
             </div>
 
             <div className="hero__visual">
+              <figure className="hero__quote">
+                <p>«الوضوح أرخص من الخلاف، وأسرع من الدعوى.»</p>
+                <figcaption>مبدأ العمل</figcaption>
+              </figure>
+
               <figure className="hero__figure" data-parallax="0.05">
                 <img
                   src={img('hero.jpg')}
@@ -74,11 +79,6 @@ export default function HomePage() {
               </figure>
 
               <span className="hero__rail" aria-hidden="true">NASAQ — EST. 2025 — JEDDAH</span>
-
-              <figure className="hero__quote">
-                <p>«الوضوح أرخص من الخلاف، وأسرع من الدعوى.»</p>
-                <figcaption>مبدأ العمل</figcaption>
-              </figure>
 
               <div className="hero__card card glass" data-reveal>
                 <span className="eyebrow eyebrow-ar">قبل أي عمل</span>

@@ -24,6 +24,8 @@ export default function ContactPage() {
 
       <section style={{ paddingBottom: 'clamp(56px, 8vw, 100px)' }}>
         <div className="wrap contact-grid">
+          <ContactForm />
+
           <div style={{ display: 'grid', gap: '1.1rem' }}>
             <div className="card aside-card">
               <span className="eyebrow eyebrow-ar">المكتب</span>
@@ -34,7 +36,7 @@ export default function ContactPage() {
                 <div className="kv">
                   <dt>هاتف</dt>
                   <dd>
-                    <a href={site.phoneHref} className="link-u" style={{ borderBottom: 0 }}>
+                    <a href={site.phoneHref} className="link-u" style={{ borderBottom: 0 }} dir="ltr">
                       {site.phone}
                     </a>
                   </dd>
@@ -74,8 +76,6 @@ export default function ContactPage() {
               </p>
             </div>
           </div>
-
-          <ContactForm />
         </div>
       </section>
     </>
