@@ -19,7 +19,7 @@ export default async function Member({ params }) {
         <div className="wrap grid gap-10 py-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="grid aspect-[4/5] place-items-center rounded-xl2 border-2 border-carbon bg-paper2">
-              <span className="font-display text-5xl text-carbon/25">{m.initials}</span>
+              <span className="font-display text-5xl text-carbon/45">{m.initials}</span>
             </div>
           </div>
           <div className="lg:col-span-8">

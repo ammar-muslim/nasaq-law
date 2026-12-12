@@ -17,7 +17,7 @@ export default function Team() {
         {team.map((m) => (
           <Link key={m.slug} href={`/team/${m.slug}`} className="group box p-5 transition hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#FF4A1C]">
             <div className="mb-4 grid aspect-[4/5] place-items-center rounded-xl2 border border-line bg-paper2">
-              <span className="font-display text-3xl text-carbon/25">{m.initials}</span>
+              <span className="font-display text-3xl text-carbon/45">{m.initials}</span>
             </div>
             <h2 className="text-[15.5px] font-medium group-hover:text-flame">{m.name}</h2>
             <p className="text-[12px] text-smoke">{m.role}</p>

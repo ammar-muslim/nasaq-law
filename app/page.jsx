@@ -188,7 +188,7 @@ export default function Home() {
           {team.map((m) => (
             <Link key={m.slug} href={`/team/${m.slug}`} className="group">
               <div className="mb-4 grid aspect-[4/5] place-items-center rounded-xl2 border-2 border-carbon bg-paper2 transition group-hover:bg-carbon">
-                <span className="font-display text-3xl text-carbon/30 transition group-hover:text-paper/60">{m.initials}</span>
+                <span className="font-display text-3xl text-carbon/45 transition group-hover:text-paper/60">{m.initials}</span>
               </div>
               <h3 className="text-[15.5px] font-medium group-hover:text-flame">{m.name}</h3>
               <p className="text-[12px] text-smoke">{m.role}</p>
