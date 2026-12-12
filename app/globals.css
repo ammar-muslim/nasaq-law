@@ -923,3 +923,6 @@ p, li { text-wrap: pretty; }
 /* ---------- pass 8c: full opacity on mobile, tighter step rhythm ---------- */
 @media (max-width: 1024px) { .scrolly__step { opacity: 1; } }
 .scrolly__step { min-height: 58vh; }
+
+/* ---------- pass 9: service row index sits at the top ---------- */
+.svc-card__n { align-self: start; padding-top: 0.1rem; }
