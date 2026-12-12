@@ -1132,3 +1132,6 @@ p, li { text-wrap: pretty; }
   background: #0E0C0A;
 }
 .site-header { top: var(--demo-h); height: calc(var(--header-h) - var(--demo-h)); }
+
+/* ---------- pass 23: the stuck header reads as a solid band, so big type never shows through it ---------- */
+.site-header.is-stuck { background: rgba(14, 12, 10, 0.94); }
