@@ -1067,3 +1067,8 @@ p, li { text-wrap: pretty; }
   .svc-grid > .svc-grid__item:first-child,
   .svc-grid > .svc-grid__item:last-child { grid-column: auto; }
 }
+
+/* ---------- pass 17: tablet hero image no longer swallows the fold ---------- */
+@media (min-width: 561px) and (max-width: 900px) {
+  .hero__figure { aspect-ratio: 4 / 3; }
+}
