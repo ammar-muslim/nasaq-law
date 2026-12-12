@@ -1024,3 +1024,12 @@ p, li { text-wrap: pretty; }
   .wa-fab__icon { width: 26px; height: 26px; }
   footer { padding-bottom: 7.5rem; }
 }
+
+/* ---------- pass 13: page-head must collapse on mobile (later rules had re-set 2 columns) ---------- */
+@media (max-width: 900px) {
+  .page-head__grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .page-head__aside { grid-template-columns: 1fr; margin-top: 0.2rem; }
+  .page-head__fact { padding-bottom: 0.6rem; }
+  .page-head__fact dd { font-size: 0.9rem; }
+  .page-title-block { max-width: none; }
+}
