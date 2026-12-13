@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { site, img, principles, steps, segments } from '../lib/site';
+import { site, img, principles, steps, segments, stats, quotes } from '../lib/site';
 import { services } from '../lib/services';
+import { cases } from '../lib/cases';
 import { team } from '../lib/team';
 import { articles } from '../lib/articles';
 import { faqs } from '../lib/faqs';
@@ -27,7 +28,7 @@ export default function HomePage() {
         <div className="wrap hero__inner">
           <div className="hero__layout">
             <div className="hero__copy">
-              <span className="eyebrow">NASAQ — JEDDAH · EST. 2025</span>
+              <span className="eyebrow">NASAQ — JEDDAH · EST. 2014</span>
 
               <h1 className="display d1 hero__title">
                 <span className="ln">
@@ -53,10 +54,10 @@ export default function HomePage() {
 
               <div className="hero__stats">
                 <span className="chip">
-                  <b>٨</b> خدمات محددة النطاق
+                  <b>١١</b> سنة خبرة
                 </span>
                 <span className="chip">
-                  <b>٤</b> مستشارون في الفريق
+                  <b>٤٨٠</b> ملفًا منجزًا
                 </span>
                 <span className="chip">رد خلال يوم عمل</span>
               </div>
@@ -76,7 +77,7 @@ export default function HomePage() {
                 <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
               </figure>
 
-              <span className="hero__rail" aria-hidden="true">NASAQ — EST. 2025 — JEDDAH</span>
+              <span className="hero__rail" aria-hidden="true">NASAQ — EST. 2014 — JEDDAH</span>
 
               <div className="hero__card card glass" data-reveal>
                 <span className="eyebrow eyebrow-ar">قبل أي عمل</span>
@@ -102,6 +103,23 @@ export default function HomePage() {
       </section>
 
       <Marquee items={serviceNames} label="خدمات المكتب" />
+
+      <section className="stats-band" aria-label="أرقام المكتب">
+        <div className="wrap">
+          <div className="stats">
+            {stats.map((s) => (
+              <div className="stat" key={s.t} data-reveal>
+                <div className="stat__n">
+                  <b data-count={s.n}>٠</b>
+                  <em>{s.suffix}</em>
+                </div>
+                <div className="stat__t">{s.t}</div>
+                <div className="stat__d">{s.d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section" id="logic">
         <div className="wrap split">
@@ -224,11 +242,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section" id="cases">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <span className="eyebrow">03 — ملفات</span>
+              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+                ثلاثة ملفات،
+                <br />
+                وما انتهت إليه.
+              </h2>
+            </div>
+            <p className="lede" style={{ maxWidth: '36ch' }}>
+              بلا أسماء عملاء وبلا أرقام قضايا: نوع المسألة، وحجمها، ومدتها، والنتيجة كما وردت في
+              المستندات.
+            </p>
+          </div>
+
+          <div className="case-grid">
+            {cases.map((c) => (
+              <Link key={c.slug} href="/cases" className="card case-card" data-reveal>
+                <span className="eyebrow eyebrow-ar">{c.sector}</span>
+                <h3 className="d3" style={{ margin: 0 }}>
+                  {c.title}
+                </h3>
+                <p className="small muted" style={{ margin: 0 }}>
+                  {c.summary}
+                </p>
+                <div className="case-card__meta">
+                  <span className="tag">{c.duration}</span>
+                  <span className="tag">{c.size}</span>
+                </div>
+                <p className="case-card__res">{c.result}</p>
+                <span className="case-card__go">
+                  اقرأ الملف <span>←</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '2.4rem' }}>
+            <Link href="/cases" className="link-u">
+              كل الملفات <span>←</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section" id="how">
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="eyebrow">03 — كيف نعمل</span>
+              <span className="eyebrow">04 — كيف نعمل</span>
               <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
                 أربع خطوات،
                 <br />
@@ -289,7 +354,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="eyebrow">04 — الفريق</span>
+              <span className="eyebrow">05 — الفريق</span>
               <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
                 أربعة أشخاص،
                 <br />
@@ -329,7 +394,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="eyebrow">05 — من نعمل معه</span>
+              <span className="eyebrow">06 — من نعمل معه</span>
               <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
                 أربع فئات،
                 <br />
@@ -357,7 +422,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <span className="eyebrow">06 — مقالات</span>
+              <span className="eyebrow">08 — مقالات</span>
               <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
                 ما نكتبه،
                 <br />
@@ -381,10 +446,42 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section" id="quotes">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <span className="eyebrow">07 — آراء</span>
+              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
+                ما يقوله
+                <br />
+                من عمل معنا.
+              </h2>
+            </div>
+            <p className="lede" style={{ maxWidth: '34ch' }}>
+              بلا أسماء، بحسب القطاع والدور. النصوص كما وردت، بعد حذف ما يعرّف بصاحبها.
+            </p>
+          </div>
+          <div className="quotes">
+            {quotes.map((q) => (
+              <figure className="card quote" key={q.who + q.org} data-reveal>
+                <span className="quote__mark" aria-hidden="true">
+                  ”
+                </span>
+                <blockquote>{q.q}</blockquote>
+                <figcaption>
+                  <b>{q.who}</b>
+                  <span>{q.org}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section" id="faq">
         <div className="wrap split">
           <div className="sticky-col">
-            <span className="eyebrow">07 — أسئلة</span>
+            <span className="eyebrow">09 — أسئلة</span>
             <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
               أسئلة تُسأل
               <br />

@@ -1099,39 +1099,73 @@ p, li { text-wrap: pretty; }
   .wa-fab.is-in.is-reading, .wa-fab.is-in.is-reading.is-out { opacity: 0; transform: translateY(130%); pointer-events: none; }
 }
 
-/* ---------- pass 22: no landline, and the mockup says so on every page ---------- */
-.demo-bar {
-  position: relative;
-  z-index: 95;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.42rem 1rem;
-  background: #0E0C0A;
-  border-bottom: 1px solid var(--line);
-  color: var(--sand-65);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-.demo-bar__dot { width: 5px; height: 5px; border-radius: 999px; background: var(--ember); flex: none; }
-@media (max-width: 760px) { .demo-bar { font-size: 0.66rem; padding: 0.36rem 0.8rem; } }
-
-/* ---------- pass 22b: the notice bar owns the top strip, the fixed header starts below it ---------- */
-:root { --demo-h: 30px; --header-h: 108px; }
-@media (max-width: 900px) { :root { --demo-h: 26px; --header-h: 92px; } }
-.demo-bar {
-  position: fixed;
-  top: 0;
-  inset-inline: 0;
-  height: var(--demo-h);
-  padding: 0 1rem;
-  line-height: 1;
-  z-index: 75;
-  background: #0E0C0A;
-}
-.site-header { top: var(--demo-h); height: calc(var(--header-h) - var(--demo-h)); }
+/* ---------- pass 24: the mockup notice is gone; the header owns the top strip again ---------- */
 
 /* ---------- pass 23: the stuck header reads as a solid band, so big type never shows through it ---------- */
 .site-header.is-stuck { background: rgba(14, 12, 10, 0.94); }
+
+/* ---------- pass 24: numbers band, case files, quotes, map card ---------- */
+.stats-band { padding: clamp(2.4rem, 5vw, 4rem) 0 0; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.stat { background: #14110F; padding: clamp(1.3rem, 2.4vw, 2rem) clamp(1rem, 2vw, 1.5rem); display: grid; gap: 0.55rem; align-content: start; }
+.stat__n { display: flex; align-items: baseline; gap: 0.3rem; color: var(--sand); font-weight: 800; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -0.02em; }
+.stat__n em { font-style: normal; font-size: 0.42em; color: var(--ember); font-weight: 700; letter-spacing: 0; }
+.stat__t { font-size: 0.92rem; color: var(--sand-80); }
+.stat__d { font-size: 0.78rem; color: var(--sand-45); line-height: 1.75; }
+
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.case-card { padding: 1.5rem; display: grid; gap: 0.8rem; align-content: start; transition: border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+.case-card:hover { border-color: rgba(255, 91, 46, 0.35); transform: translateY(-3px); }
+.case-card__meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.case-card__res { margin: 0; font-size: 0.86rem; line-height: 1.8; color: var(--sand-80); border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.case-card__go { font-size: 0.8rem; color: var(--ember); display: inline-flex; gap: 0.4rem; }
+
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.quote { padding: 1.6rem; display: grid; gap: 1rem; align-content: space-between; margin: 0; }
+.quote__mark { color: var(--ember); font-size: 2rem; line-height: 0.6; }
+.quote blockquote { margin: 0; font-size: 1.02rem; line-height: 1.95; color: var(--sand); }
+.quote figcaption { display: grid; gap: 0.15rem; font-size: 0.8rem; color: var(--sand-45); border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.quote figcaption b { color: var(--sand-80); font-weight: 700; }
+
+.case-list { display: grid; gap: clamp(2.4rem, 5vw, 4rem); }
+.case-item { border-top: 1px solid var(--line); padding-top: clamp(1.6rem, 3vw, 2.4rem); display: grid; gap: 1.3rem; }
+.case-item__head { display: flex; gap: 1.1rem; align-items: flex-start; }
+.case-item__n { font-size: 0.9rem; color: var(--sand-45); padding-top: 0.35rem; }
+.case-item__sector { margin: 0; font-size: 0.82rem; color: var(--ember); letter-spacing: 0.02em; }
+.case-item__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.case-item__facts dt { font-size: 0.74rem; color: var(--sand-45); margin-bottom: 0.35rem; }
+.case-item__facts dd { margin: 0; font-size: 0.9rem; line-height: 1.75; color: var(--sand-80); }
+.case-item__sum { margin: 0; font-size: 1.02rem; line-height: 1.9; color: var(--sand); max-width: 68ch; }
+.case-item__body { display: grid; gap: 0.9rem; max-width: 68ch; }
+.case-item__body p { margin: 0; font-size: 0.95rem; line-height: 1.95; color: var(--sand-80); }
+.case-item__did { display: grid; gap: 0.7rem; max-width: 68ch; }
+.case-item__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.case-item__list li { position: relative; padding-inline-start: 1.2rem; font-size: 0.9rem; color: var(--sand-65); }
+.case-item__list li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 999px; background: var(--ember); }
+
+.team-row__prior { margin: 0 0 0.7rem; font-size: 0.84rem; color: var(--sand-65); line-height: 1.85; }
+
+.map-card { padding: 0.6rem; display: grid; gap: 0.7rem; }
+.map-card iframe { width: 100%; height: 200px; border: 0; border-radius: 12px; filter: invert(0.92) hue-rotate(180deg) saturate(0.45) brightness(0.92) contrast(0.9); background: #1B1713; }
+.map-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0 0.4rem 0.4rem; }
+
+.form-done { gap: 0.8rem; }
+.form-done__t { margin: 0; font-size: 1.1rem; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .case-grid, .quotes { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-item__facts { grid-template-columns: 1fr; gap: 0.7rem; }
+}
+@media (max-width: 760px) {
+  .stat__n { font-size: 1.9rem; }
+  .stats { border-radius: 14px; }
+}

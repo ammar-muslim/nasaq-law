@@ -12,7 +12,7 @@ export default function TeamPage() {
   return (
     <>
       <PageHead
-        meta={[['الفريق', '٤ مستشارين'], ['اللغات', 'العربية · الإنجليزية'], ['المجال', 'تأسيس · عقود · عمل']]}
+        meta={[['الفريق', '٤ مستشارين'], ['اللغات', 'العربية · الإنجليزية'], ['الخبرة', '١٠ سنوات متوسط']]}
         eyebrow="الفريق"
         title={
           <>
@@ -46,6 +46,8 @@ export default function TeamPage() {
                   <span>{p.langs}</span>
                   <span>{p.focus}</span>
                 </div>
+
+                <p className="team-row__prior">{p.prior}</p>
 
                 <p className="team-row__detail muted">{p.detail}</p>
               </article>
