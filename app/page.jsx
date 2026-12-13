@@ -17,25 +17,17 @@ export default function HomePage() {
         <div className="hero__glow" aria-hidden="true" />
         <div className="hero__lines" aria-hidden="true" />
         <div className="wrap hero__inner">
-          <div className="hero__top">
-            <span className="eyebrow">NASAQ — JEDDAH</span>
-            <div className="hero__badge" aria-hidden="true">
-              <svg viewBox="0 0 104 104">
-                <circle cx="52" cy="52" r="50" fill="none" stroke="rgba(216,255,62,.35)" strokeDasharray="3 7" />
-                <circle cx="52" cy="52" r="34" fill="none" stroke="rgba(237,237,230,.16)" />
-              </svg>
-              <b>مكتب<br />محاماة<br />جدة</b>
-            </div>
-          </div>
-
-          <h1 className="display d1 hero__title">
-            <span className="hero__line"><span style={{ '--i': 0 }}>قانون</span></span>
-            <span className="hero__line"><span style={{ '--i': 1 }}>بلا<span className="accent">.</span></span></span>
-            <span className="hero__line"><span style={{ '--i': 2 }}>مفاجآت<span className="accent">.</span></span></span>
-          </h1>
-
           <div className="hero__grid">
-            <div>
+            <div className="hero__col">
+              <span className="eyebrow">NASAQ — JEDDAH</span>
+              <h1 className="display d1 hero__title">
+                <span className="hero__line"><span style={{ '--i': 0 }}>قانون</span></span>
+                <span className="hero__line"><span style={{ '--i': 1 }}>بلا<span className="accent">.</span></span></span>
+                <span className="hero__line"><span style={{ '--i': 2 }}>مفاجآت<span className="accent">.</span></span></span>
+              </h1>
+            </div>
+
+            <div className="hero__col hero__col--side">
               <p className="lede">{site.intro}</p>
               <div className="hero__cta">
                 <Link href="/contact" className="btn btn--solid">احجز مكالمة ٢٠ دقيقة <span className="arr">←</span></Link>
@@ -46,13 +38,20 @@ export default function HomePage() {
                 <span className="chip"><b>٣</b> مكاتب</span>
                 <span className="chip">رد خلال يوم عمل</span>
               </div>
+              <div className="hero__badge" aria-hidden="true">
+                <svg viewBox="0 0 104 104">
+                  <circle cx="52" cy="52" r="50" fill="none" stroke="rgba(216,255,62,.35)" strokeDasharray="3 7" />
+                  <circle cx="52" cy="52" r="34" fill="none" stroke="rgba(237,237,230,.16)" />
+                </svg>
+                <b>مكتب<br />محاماة<br />جدة</b>
+              </div>
             </div>
-
-            <figure className="hero__figure" data-parallax="0.04" data-clip>
-              <img src={img('hero.jpg')} alt="مبنى إداري في جدة بضوء النهار" width="1400" height="1000" fetchPriority="high" decoding="async" />
-              <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
-            </figure>
           </div>
+
+          <figure className="hero__figure" data-parallax="0.03" data-clip>
+            <img src={img('hero.jpg')} alt="مبنى إداري في جدة بضوء النهار" width="1400" height="1000" fetchPriority="high" decoding="async" />
+            <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
+          </figure>
 
           <div className="hero__scroll">
             <i aria-hidden="true" />
