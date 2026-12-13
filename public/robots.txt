@@ -1,2 +1,2 @@
-User-agent: *
-Disallow: /
+# robots.txt
+# الزحف مسموح؛ المنع يتم عبر <meta name="robots" content="noindex, nofollow"> في كل صفحة.
