@@ -16,7 +16,7 @@ export default function Scrolly({ steps, eyebrow = 'كيف نعمل' }) {
 
       <div className="steps">
         {steps.map((s, i) => (
-          <article className={`step${i === 0 ? ' is-on' : ''}`} data-step={i} data-n={s.n} data-t={s.t} key={s.n}>
+          <article className={`step${i === 0 ? ' is-on' : ''}`} data-step={i} data-n={s.n} data-t={s.t} data-reveal style={{ '--i': i }} key={s.n}>
             <span className="step__tag">{s.tag}</span>
             <h3 className="d3">{s.t}</h3>
             <p>{s.d}</p>
