@@ -11,8 +11,8 @@ module.exports = {
         ember: '#FF5B2E',
       },
       fontFamily: {
-        display: ['var(--font-tajawal)', 'system-ui', 'sans-serif'],
-        sans: ['var(--font-tajawal)', 'system-ui', 'sans-serif'],
+        display: ['var(--f-display)', 'system-ui', 'sans-serif'],
+        sans: ['var(--f-display)', 'system-ui', 'sans-serif'],
         latin: ['var(--font-rubik)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { wrap: '1320px' },
