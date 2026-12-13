@@ -7,49 +7,53 @@ export default function Motion() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cleanups = [];
 
-    // scroll reveal
-    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    document.body.classList.add('is-loaded');
+
+    // progress bar
+    const bar = document.querySelector('.progress');
+    if (bar) {
+      const onScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      cleanups.push(() => window.removeEventListener('scroll', onScroll));
+    }
+
+    // reveal + clip
+    const els = Array.from(document.querySelectorAll('[data-reveal],[data-clip]'));
     if (reduce || !('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('is-in'));
+      els.forEach((el) => el.classList.add('is-in'));
     } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) {
-              en.target.classList.add('is-in');
-              io.unobserve(en.target);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
-      );
-      // anything already on screen (or above it) shows immediately, without waiting on the observer
-      revealEls.forEach((el) => {
+      els.forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add('is-in');
+        if (r.top < window.innerHeight * 0.95 && r.bottom > 0) el.classList.add('is-in');
       });
-      revealEls.forEach((el) => {
-        el.classList.add('is-watched');
-        io.observe(el);
-      });
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        }),
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+      els.forEach((el) => { if (!el.classList.contains('is-in')) io.observe(el); });
       cleanups.push(() => io.disconnect());
     }
 
-    // light parallax
-    const pxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-    if (!reduce && pxEls.length) {
+    // light parallax on images
+    const px = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (!reduce && px.length) {
       let raf = 0;
       const onScroll = () => {
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
           const vh = window.innerHeight;
-          pxEls.forEach((el) => {
+          px.forEach((el) => {
             const r = el.getBoundingClientRect();
-            if (r.bottom < -240 || r.top > vh + 240) return;
-            const speed = parseFloat(el.dataset.parallax) || 0.1;
-            const off = (r.top + r.height / 2 - vh / 2) * -speed;
-            el.style.setProperty('--py', off.toFixed(1) + 'px');
+            if (r.bottom < -200 || r.top > vh + 200) return;
+            const speed = parseFloat(el.dataset.parallax) || 0.06;
+            el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -speed).toFixed(1) + 'px');
           });
         });
       };
@@ -62,57 +66,49 @@ export default function Motion() {
       });
     }
 
-    // pointer glow on cards
-    if (!reduce && window.matchMedia('(hover: hover)').matches) {
-      let last = null;
-      const onMove = (e) => {
-        const card = e.target.closest?.('[data-glow]');
-        if (!card || card === last) return;
-        last = card;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-      };
-      window.addEventListener('pointermove', onMove, { passive: true });
-      cleanups.push(() => window.removeEventListener('pointermove', onMove));
-    }
-
     // counters
-    const counters = Array.from(document.querySelectorAll('[data-count]'));
     const fmt = (v) => Math.round(v).toLocaleString('ar-EG');
+    const counters = Array.from(document.querySelectorAll('[data-count]'));
     const run = (el) => {
       const target = parseFloat(el.dataset.count);
-      if (reduce) {
-        el.textContent = fmt(target);
-        return;
-      }
-      const dur = 1500;
-      const start = performance.now();
-      const step = (t) => {
-        const p = Math.min(1, (t - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(target * eased);
-        if (p < 1) requestAnimationFrame(step);
+      if (reduce) { el.textContent = fmt(target); return; }
+      const dur = 1400;
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
       };
-      requestAnimationFrame(step);
+      requestAnimationFrame(tick);
     };
     if (counters.length) {
       if (!('IntersectionObserver' in window)) counters.forEach(run);
       else {
-        const io2 = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((en) => {
-              if (en.isIntersecting) {
-                run(en.target);
-                io2.unobserve(en.target);
-              }
-            });
-          },
-          { threshold: 0.5 }
-        );
+        const io2 = new IntersectionObserver((es) => es.forEach((en) => {
+          if (en.isIntersecting) { run(en.target); io2.unobserve(en.target); }
+        }), { threshold: 0.6 });
         counters.forEach((c) => io2.observe(c));
         cleanups.push(() => io2.disconnect());
       }
+    }
+
+    // scrollytelling steps drive the sticky panel
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
+    const big = document.querySelector('[data-big]');
+    const label = document.querySelector('[data-label]');
+    if (steps.length && ('IntersectionObserver' in window)) {
+      const io3 = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const el = en.target;
+            steps.forEach((s) => s.classList.toggle('is-on', s === el));
+            if (big) big.textContent = el.dataset.n || '';
+            if (label) label.textContent = el.dataset.t || '';
+          }
+        });
+      }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+      steps.forEach((s) => io3.observe(s));
+      cleanups.push(() => io3.disconnect());
     }
 
     return () => cleanups.forEach((fn) => fn());

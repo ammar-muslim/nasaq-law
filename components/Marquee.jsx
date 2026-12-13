@@ -1,19 +1,11 @@
-export default function Marquee({ items, reverse = false, dark = false, label }) {
-  const track = (
-    <div className="marquee__track">
-      {items.map((t, i) => (
-        <span className="marquee__item" key={i}>
-          {t}
-        </span>
-      ))}
-    </div>
-  );
-
+export default function Marquee({ items, label, reverse = false, lime = false }) {
+  const row = [...items, ...items];
   return (
-    <div className={`marquee-band${dark ? ' marquee-band--dark' : ''}`} aria-label={label}>
-      <div className={`marquee${reverse ? ' marquee--rev' : ''}`} aria-hidden={label ? undefined : 'true'}>
-        {track}
-        {track}
+    <div className={`marquee${reverse ? ' marquee--rev' : ''}${lime ? ' marquee--lime' : ''}`} aria-label={label || undefined}>
+      <div className="marquee__track">
+        {row.map((t, i) => (
+          <span className="marquee__item" key={`${t}-${i}`}>{t}</span>
+        ))}
       </div>
     </div>
   );

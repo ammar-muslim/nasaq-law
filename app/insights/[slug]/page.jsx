@@ -1,95 +1,72 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { articles } from '../../../lib/articles';
-import Prose from '../../../components/Prose';
+import { site } from '../../../lib/site';
 import CtaBand from '../../../components/CtaBand';
-import { img } from '../../../lib/site';
 
 export function generateStaticParams() {
-  return articles.map((p) => ({ slug: p.slug }));
+  return articles.map((x) => ({ slug: x.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const p = articles.find((x) => x.slug === slug);
-  if (!p) return {};
-  return { title: p.title, description: p.excerpt };
+  const ar = articles.find((x) => x.slug === slug);
+  if (!ar) return {};
+  return { title: ar.title, description: ar.excerpt };
 }
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
-  const p = articles.find((x) => x.slug === slug);
-  if (!p) notFound();
+  const ar = articles.find((x) => x.slug === slug);
+  if (!ar) notFound();
+  const others = articles.filter((x) => x.slug !== slug);
 
   return (
     <>
       <article>
         <header className="page-head">
           <div className="page-head__bg" aria-hidden="true" />
-          <div className="wrap">
-            <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
-              <span className="tag">{p.tag}</span>
-              <span className="small num-latin">{p.dateISO}</span>
-              <span className="small">{p.read}</span>
+          <div className="wrap" style={{ position: 'relative' }}>
+            <span className="eyebrow">{ar.tag}</span>
+            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem', maxWidth: '26ch' }} data-reveal>{ar.title}</h1>
+            <p className="lede" data-reveal>{ar.excerpt}</p>
+            <div className="post-card__meta" style={{ marginTop: '1.2rem' }}>
+              <span>{ar.date}</span><span>·</span><span>{ar.read}</span><span>·</span><span>{site.name}</span>
             </div>
-            <h1 className="display d2" style={{ margin: '1.2rem 0 1.1rem', maxWidth: '26ch' }}>
-              {p.title}
-            </h1>
-            <p className="lede" style={{ maxWidth: '58ch' }}>
-              {p.excerpt}
-            </p>
           </div>
         </header>
 
-        <div className="wrap">
-          <div className="article-cover" data-reveal="clip">
-            <img src={img(p.cover)} alt="" width="1600" height="900" decoding="async" fetchPriority="high" />
-          </div>
-        </div>
-
-        <div className="wrap article-body article-layout">
-          <div className="article-main">
-            <Prose items={p.body} />
-          </div>
-
-          <aside className="article-toc">
-            <span className="small" style={{ letterSpacing: '0.14em' }}>المحتوى</span>
-            <ol>
-              {p.body
-                .map((raw, i) => ({ raw, i }))
-                .filter(({ raw }) => raw.startsWith('## '))
-                .map(({ raw, i }) => (
-                  <li key={i}>
-                    <a href={`#h-${i}`}>{raw.slice(3)}</a>
-                  </li>
-                ))}
-            </ol>
-            <div className="article-toc__foot">
-              <span className="small num-latin">{p.dateISO}</span>
-              <span className="small">{p.read}</span>
+        <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
+          <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,.75fr)', gap: 'clamp(1.4rem,4vw,3rem)', alignItems: 'start' }}>
+            <div className="prose" data-reveal>
+              {ar.body.map((l, i) => (l.startsWith('## ') ? <h2 key={i}>{l.slice(3)}</h2> : <p key={i}>{l}</p>))}
             </div>
-          </aside>
-          <div className="article-foot">
-            <Link href="/insights" className="link-u">
-              كل المقالات <span>←</span>
-            </Link>
-            <p className="small" style={{ margin: 0 }}>
-              ما ورد في هذا المقال معلومات عامة عن الأنظمة والإجراءات، ولا يُعد استشارة قانونية لحالة بعينها.
-            </p>
+
+            <aside style={{ display: 'grid', gap: '1rem', position: 'sticky', top: 'calc(var(--header-h) + 30px)' }} data-reveal>
+              <div className="card">
+                <span className="eyebrow eyebrow-ar">مقالات أخرى</span>
+                <div style={{ display: 'grid', gap: '.8rem', marginTop: '.9rem' }}>
+                  {others.map((o) => (
+                    <Link key={o.slug} href={`/insights/${o.slug}`} style={{ display: 'grid', gap: '.2rem' }}>
+                      <span style={{ fontSize: '.92rem', fontWeight: 600 }}>{o.title}</span>
+                      <span style={{ fontSize: '.74rem', color: 'var(--fg-45)' }}>{o.read}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div className="card">
+                <span className="eyebrow eyebrow-ar">مسألة مشابهة؟</span>
+                <p className="small" style={{ marginTop: '.7rem' }}>مكالمة عشرون دقيقة، وقرار مكتوب بعدها.</p>
+                <Link href="/contact" className="btn btn--solid" style={{ justifyContent: 'center', marginTop: '.9rem' }}>احجز مكالمة <span className="arr">←</span></Link>
+              </div>
+            </aside>
           </div>
-        </div>
+        </section>
       </article>
 
       <CtaBand
-        eyebrow="هل مسألتك مشابهة؟"
-        title={
-          <>
-            ابدأ بمكالمة،
-            <br />
-            لا باستشارة طويلة.
-          </>
-        }
-        text="عشرون دقيقة تكفي لنعرف نوع المسألة وما تحتاجه، ونقول لك إن كانت تحتاج عملًا مكتوبًا أم جوابًا سريعًا."
+        title={<>المقال يشرح.<br />الملف يحتاج قرارًا.</>}
+        text="لو كان في مقالك سؤال يخص ملفك، اكتبه في المكالمة الأولى. نجيب بصراحة حتى لو كان الجواب «لا تحتاج محاميًا»."
       />
     </>
   );

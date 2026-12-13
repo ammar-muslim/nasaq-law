@@ -4,103 +4,71 @@ import CtaBand from '../../components/CtaBand';
 import { cases } from '../../lib/cases';
 
 export const metadata = {
-  title: 'ملفات',
-  description:
-    'ثلاثة ملفات موثقة بلا أسماء: نوع النزاع، وحجمه، ومدته، والنتيجة. عمل حقيقي من مكاتب الشركات والعقود وعلاقات العمل.',
+  title: 'الملفات',
+  description: 'ثلاثة ملفات موثقة بلا أسماء: نوع النزاع، وحجمه، ومدته، والنتيجة.',
 };
 
 export default function CasesPage() {
   return (
     <>
       <PageHead
-        meta={[
-          ['الملفات', '٣ ملفات'],
-          ['المدة', '٤ – ٧ أسابيع'],
-          ['البيانات', 'بلا أسماء عملاء'],
-        ]}
-        eyebrow="ملفات"
-        title={
-          <>
-            ما حدث فعلًا،
-            <br />
-            بلا أسماء.
-          </>
-        }
+        eyebrow="الملفات"
+        title={<>ما حدث فعلًا،<br />بلا أسماء.</>}
         lede="لا ننشر أسماء عملاء ولا أرقام قضايا. ننشر ما يهم من يقرأ: نوع المسألة، وحجمها، وكم أخذت من وقت، وكيف انتهت."
+        meta={[['الملفات', '٣'], ['المدة', '٤ – ٧ أسابيع'], ['البيانات', 'بلا أسماء']]}
       />
 
-      <section style={{ paddingBottom: 'clamp(48px, 7vw, 90px)' }}>
-        <div className="wrap">
-          <div className="case-list">
-            {cases.map((c, i) => (
-              <article className="case-item" key={c.slug} data-reveal>
-                <div className="case-item__head">
-                  <span className="num-latin case-item__n">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <h2 className="d3" style={{ margin: '0 0 0.5rem' }}>
-                      {c.title}
-                    </h2>
-                    <p className="case-item__sector">{c.sector}</p>
-                  </div>
+      <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
+        <div className="wrap" style={{ display: 'grid', gap: 'clamp(1.6rem,4vw,3rem)' }}>
+          {cases.map((c, i) => (
+            <article key={c.slug} className="card" data-reveal style={{ '--i': i, padding: 'clamp(1.3rem,3vw,2.2rem)' }}>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                <span className="num-latin" style={{ color: 'var(--lime)', fontSize: '.8rem', paddingTop: '.4rem' }}>0{i + 1}</span>
+                <div style={{ flex: '1 1 260px' }}>
+                  <h2 className="d3" style={{ margin: '0 0 .4rem' }}>{c.title}</h2>
+                  <p className="small" style={{ margin: 0, color: 'var(--lime)' }}>{c.sector}</p>
                 </div>
+              </div>
 
-                <dl className="case-item__facts">
-                  <div>
-                    <dt>الحجم</dt>
-                    <dd>{c.size}</dd>
-                  </div>
-                  <div>
-                    <dt>المدة</dt>
-                    <dd>{c.duration}</dd>
-                  </div>
-                  <div>
-                    <dt>النتيجة</dt>
-                    <dd>{c.result}</dd>
-                  </div>
-                </dl>
+              <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '1rem', margin: '1.4rem 0 0' }}>
+                <div><dt className="small" style={{ color: 'var(--fg-45)' }}>الحجم</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.size}</dd></div>
+                <div><dt className="small" style={{ color: 'var(--fg-45)' }}>المدة</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.duration}</dd></div>
+                <div><dt className="small" style={{ color: 'var(--fg-45)' }}>النتيجة</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.result}</dd></div>
+              </dl>
 
-                <p className="case-item__sum">{c.summary}</p>
+              <p style={{ margin: '1.4rem 0 0', fontSize: '1.02rem', lineHeight: 1.9, color: 'var(--fg)' }}>{c.summary}</p>
 
-                <div className="case-item__body">
-                  {c.body.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
+              <div className="prose" style={{ marginTop: '1rem' }}>
+                {c.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+              </div>
+
+              <div style={{ marginTop: '1rem' }}>
+                <span className="eyebrow eyebrow-ar">ما عملناه</span>
+                <ul style={{ listStyle: 'none', margin: '.8rem 0 0', padding: 0, display: 'grid', gap: '.5rem' }}>
+                  {c.did.map((d) => (
+                    <li key={d} style={{ display: 'flex', gap: '.5rem', fontSize: '.9rem', color: 'var(--fg-70)' }}>
+                      <span style={{ width: 6, height: 6, background: 'var(--lime)', borderRadius: 1, flex: 'none', marginTop: '.6em' }} />
+                      {d}
+                    </li>
                   ))}
-                </div>
+                </ul>
+              </div>
+            </article>
+          ))}
 
-                <div className="case-item__did">
-                  <span className="eyebrow eyebrow-ar">ما عملناه</span>
-                  <ul className="case-item__list">
-                    {c.did.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="small" style={{ marginTop: '2rem', maxWidth: '60ch', color: 'var(--sand-45)' }}>
-            الملفات معروضة بموافقة أصحابها وبإخفاء ما يمكن أن يعرّف بهم. الأرقام كما وردت في مستندات كل
-            ملف، ولم تُعدّل للعرض.
+          <p className="small" style={{ maxWidth: '62ch', color: 'var(--fg-45)' }}>
+            الملفات معروضة بموافقة أصحابها وبإخفاء ما يمكن أن يعرّف بهم. الأرقام كما وردت في مستندات كل ملف، ولم تُعدّل للعرض.
           </p>
 
-          <div style={{ marginTop: '1.4rem' }}>
-            <Link href="/contact" className="link-u">
-              ناقش مسألة مشابهة <span>←</span>
-            </Link>
+          <div>
+            <Link href="/contact" className="link-u">ناقش مسألة مشابهة <span>←</span></Link>
           </div>
         </div>
       </section>
 
       <CtaBand
-        title={
-          <>
-            ملفك ليس
-            <br />
-            نسخة من غيره.
-          </>
-        }
-        text="في المكالمة الأولى نسمع تفاصيل مسألتك، ونقول لك بصراحة إن كان لدينا ما يفيدك أو أن الأفضل لك جهة أخرى."
+        title={<>ملفك ليس<br />نسخة من غيره.</>}
+        text="في المكالمة الأولى نسمع تفاصيل مسألتك، ونقول بصراحة إن كان لدينا ما يفيدك أو أن الأفضل لك جهة أخرى."
       />
     </>
   );

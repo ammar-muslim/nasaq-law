@@ -3,46 +3,45 @@ import { site, nav } from '../lib/site';
 import { services } from '../lib/services';
 
 export default function Footer() {
-  const year = '٢٠٢٦';
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="d4" style={{ marginBottom: '0.7rem' }}>{site.full}</div>
-            <p className="small" style={{ maxWidth: '34ch', lineHeight: 1.9 }}>
+            <div className="d4" style={{ marginBottom: '.7rem' }}>{site.full}</div>
+            <p className="small" style={{ maxWidth: '34ch' }}>
               {site.line}. نعمل من {site.city} مع المؤسسين وأصحاب المنشآت الصغيرة في المملكة.
+            </p>
+            <p className="small" style={{ marginTop: '.8rem' }}>
+              <a href={site.emailHref} className="link-u">{site.email}</a>
             </p>
           </div>
 
           <div>
-            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '0.9rem' }}>الموقع</div>
+            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '.9rem' }}>الصفحات</div>
             <div className="footer-links">
-              {nav.map((item) => (
-                <Link key={item.href} href={item.href}>
-                  {item.label}
-                </Link>
-              ))}
+              {nav.map((i) => <Link key={i.href} href={i.href}>{i.label}</Link>)}
+              <Link href="/careers">وظائف</Link>
+              <Link href="/privacy">سياسة الخصوصية</Link>
             </div>
           </div>
 
           <div>
-            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '0.9rem' }}>خدمات</div>
+            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '.9rem' }}>مجالات العمل</div>
             <div className="footer-links">
               {services.slice(0, 5).map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`}>
-                  {s.title}
-                </Link>
+                <Link key={s.slug} href={`/services/${s.slug}`}>{s.title}</Link>
               ))}
             </div>
           </div>
 
           <div>
-            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '0.9rem' }}>التواصل</div>
+            <div className="eyebrow eyebrow-ar" style={{ marginBottom: '.9rem' }}>المكتب</div>
             <div className="footer-links">
-              <a href={site.emailHref}>{site.email}</a>
-              <span style={{ color: 'var(--sand-65)' }}>{site.address}</span>
-              <span style={{ color: 'var(--sand-65)' }}>{site.hours}</span>
+              <span>{site.address}</span>
+              <span>{site.hours}</span>
+              <span>{site.hoursNote}</span>
+              <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">الخريطة</a>
             </div>
           </div>
         </div>
@@ -50,12 +49,8 @@ export default function Footer() {
         <div className="footer-mark" aria-hidden="true">{site.name}</div>
 
         <div className="footer-bottom">
-          <span>
-            © {year} {site.full} — جميع الحقوق محفوظة.
-          </span>
-          <span>
-            المحتوى المنشور معلومات عامة عن الأنظمة والإجراءات، ولا يُعد استشارة قانونية لحالة بعينها.
-          </span>
+          <span>© ٢٠٢٦ {site.full} — جميع الحقوق محفوظة.</span>
+          <span>المحتوى المنشور معلومات عامة عن الأنظمة والإجراءات، ولا يُعد استشارة قانونية لحالة بعينها.</span>
         </div>
       </div>
     </footer>

@@ -20,7 +20,7 @@ export const metadata = {
     type: 'website',
     locale: 'ar_SA',
   },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false, nocache: true },
 };
 
 export const viewport = {
@@ -40,6 +40,7 @@ export default function RootLayout({ children }) {
           تخطَّ إلى المحتوى
         </a>
         <div className="grain" aria-hidden="true" />
+        <div className="progress" aria-hidden="true" />
         <Header />
         <main id="main">{children}</main>
         <Footer />

@@ -12,21 +12,16 @@ export default function Header() {
   const pathname = usePathname() || '/';
 
   useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 24);
+    const onScroll = () => setStuck(window.scrollY > 18);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
+  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
+    return () => { document.body.style.overflow = ''; };
   }, [open]);
 
   const isCurrent = (href) => pathname === href || (href !== '/' && pathname.startsWith(href));
@@ -45,57 +40,32 @@ export default function Header() {
 
           <nav className="nav" aria-label="القائمة الرئيسية">
             {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="nav__link"
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-              >
+              <Link key={item.href} href={item.href} className="nav__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-            <Link href="/contact" className="btn btn--sm" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1}>
-              مكالمة
+          <div className="header__cta">
+            <Link href="/contact" className="btn btn--solid btn--sm">
+              احجز مكالمة <span className="arr">←</span>
             </Link>
-            <Link href="/contact" className="btn btn--sm">
-              احجز مكالمة
-            </Link>
-            <button
-              type="button"
-              className={`burger${open ? ' is-open' : ''}`}
-              aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span />
+            <button className="burger" aria-label="القائمة" aria-expanded={open} onClick={() => setOpen(true)}>
+              <span /><span /><span />
             </button>
           </div>
         </div>
       </header>
 
-      <div className={`mobile-menu${open ? ' is-open' : ''}`} aria-hidden={!open}>
-        <nav aria-label="قائمة الجوال">
-          {nav.map((item, i) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="m-link"
-              style={{ '--i': i }}
-              tabIndex={open ? 0 : -1}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div style={{ display: 'grid', gap: '0.6rem' }}>
-          <a href={site.emailHref} className="small" tabIndex={open ? 0 : -1}>
-            {site.email}
-          </a>
-          <span className="small">{site.hours}</span>
-        </div>
+      <div className={`sheet${open ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-label="القائمة">
+        <button className="sheet__close" onClick={() => setOpen(false)}>إغلاق</button>
+        {nav.map((item) => (
+          <Link key={item.href} href={item.href}>{item.label}</Link>
+        ))}
+        <Link href="/careers">وظائف</Link>
+        <Link href="/faq">أسئلة شائعة</Link>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--lime)' }}>واتساب</a>
+        <span className="small" style={{ marginTop: 'auto' }}>{site.email}</span>
       </div>
     </>
   );

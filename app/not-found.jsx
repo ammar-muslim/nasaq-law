@@ -1,24 +1,30 @@
 import Link from 'next/link';
+import { site } from '../lib/site';
 
 export const metadata = { title: 'الصفحة غير موجودة' };
 
 export default function NotFound() {
   return (
-    <section className="section" style={{ paddingTop: 'calc(var(--header-h) + 80px)', minHeight: '70vh' }}>
-      <div className="wrap">
-        <span className="eyebrow">404</span>
-        <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }}>
-          هذه الصفحة
+    <section className="section" style={{ paddingTop: 'calc(var(--header-h) + clamp(3rem,10vw,7rem))', minHeight: '78vh' }}>
+      <div className="hero__glow" aria-hidden="true" />
+      <div className="wrap" style={{ position: 'relative' }}>
+        <span className="eyebrow">خطأ ٤٠٤</span>
+        <h1 className="display d1" style={{ margin: '1rem 0 1.2rem' }}>
+          الصفحة
           <br />
-          غير موجودة.
+          غير موجودة<span className="accent">.</span>
         </h1>
-        <p className="lede" style={{ maxWidth: '46ch' }}>
-          ربما تغيّر الرابط أو حُذفت الصفحة. يمكنك العودة إلى الرئيسية أو استعراض الخدمات.
+        <p className="lede" style={{ maxWidth: '44ch' }}>
+          الرابط قديم أو مكتوب خطأ. من هنا تصل إلى ما تبحث عنه: المجالات، أو الملفات، أو صفحة التواصل.
         </p>
-        <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+        <div className="hero__cta">
           <Link href="/" className="btn btn--solid">الرئيسية <span className="arr">←</span></Link>
-          <Link href="/services" className="btn">الخدمات</Link>
+          <Link href="/services" className="btn">المجالات</Link>
+          <Link href="/contact" className="btn">تواصل</Link>
         </div>
+        <p className="small" style={{ marginTop: '2rem', color: 'var(--fg-45)' }}>
+          أو راسلنا مباشرة: <a href={site.emailHref} className="link-u">{site.email}</a>
+        </p>
       </div>
     </section>
   );

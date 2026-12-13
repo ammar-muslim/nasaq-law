@@ -1,172 +1,78 @@
 import Link from 'next/link';
-import { site, img, principles, steps, segments, stats, quotes } from '../lib/site';
+import { site, img, stats, principles, steps } from '../lib/site';
 import { services } from '../lib/services';
 import { cases } from '../lib/cases';
 import { team } from '../lib/team';
 import { articles } from '../lib/articles';
 import { faqs } from '../lib/faqs';
+import { awards, clients, whyus } from '../lib/firm';
 import Marquee from '../components/Marquee';
 import Scrolly from '../components/Scrolly';
 import CtaBand from '../components/CtaBand';
-
-const serviceNames = services.map((s) => s.title);
 
 export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero__bg" aria-hidden="true">
-          <span className="hero__glow" />
-          <div className="hero__grid">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-
+        <div className="hero__glow" aria-hidden="true" />
+        <div className="hero__lines" aria-hidden="true" />
         <div className="wrap hero__inner">
-          <div className="hero__layout">
-            <div className="hero__copy">
-              <span className="eyebrow">NASAQ — JEDDAH · EST. 2014</span>
+          <div className="hero__top">
+            <span className="eyebrow">NASAQ — JEDDAH</span>
+            <div className="hero__badge" aria-hidden="true">
+              <svg viewBox="0 0 104 104">
+                <circle cx="52" cy="52" r="50" fill="none" stroke="rgba(216,255,62,.35)" strokeDasharray="3 7" />
+                <circle cx="52" cy="52" r="34" fill="none" stroke="rgba(237,237,230,.16)" />
+              </svg>
+              <b>مكتب<br />محاماة<br />جدة</b>
+            </div>
+          </div>
 
-              <h1 className="display d1 hero__title">
-                <span className="ln">
-                  <span style={{ '--i': 0 }}>قانون</span>
-                </span>
-                <span className="ln">
-                  <span style={{ '--i': 1 }}>
-                    بلا مفاجآت<span className="accent">.</span>
-                  </span>
-                </span>
-              </h1>
+          <h1 className="display d1 hero__title">
+            <span className="hero__line"><span style={{ '--i': 0 }}>قانون</span></span>
+            <span className="hero__line"><span style={{ '--i': 1 }}>بلا<span className="accent">.</span></span></span>
+            <span className="hero__line"><span style={{ '--i': 2 }}>مفاجآت<span className="accent">.</span></span></span>
+          </h1>
 
-              <p className="lede hero__lede">{site.intro}</p>
-
+          <div className="hero__grid">
+            <div>
+              <p className="lede">{site.intro}</p>
               <div className="hero__cta">
-                <Link href="/contact" className="btn btn--solid">
-                  احجز مكالمة ٢٠ دقيقة <span className="arr">←</span>
-                </Link>
-                <Link href="/services" className="btn">
-                  استعرض الخدمات
-                </Link>
+                <Link href="/contact" className="btn btn--solid">احجز مكالمة ٢٠ دقيقة <span className="arr">←</span></Link>
+                <Link href="/services" className="btn">استعرض المجالات</Link>
               </div>
-
               <div className="hero__stats">
-                <span className="chip">
-                  <b>١١</b> سنة خبرة
-                </span>
-                <span className="chip">
-                  <b>٤٨٠</b> ملفًا منجزًا
-                </span>
+                <span className="chip"><b>٨</b> مجالات محددة النطاق</span>
+                <span className="chip"><b>٣</b> مكاتب</span>
                 <span className="chip">رد خلال يوم عمل</span>
               </div>
             </div>
 
-            <div className="hero__visual">
-
-              <figure className="hero__figure" data-parallax="0.05">
-                <img
-                  src={img('hero.jpg')}
-                  alt="واجهة مبنى إداري بضوء النهار"
-                  width="1400"
-                  height="1786"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
-              </figure>
-
-              <span className="hero__rail" aria-hidden="true">NASAQ — EST. 2014 — JEDDAH</span>
-
-              <div className="hero__card card glass" data-reveal>
-                <span className="eyebrow eyebrow-ar">قبل أي عمل</span>
-                <ul className="hero__list">
-                  <li>ورقة نطاق مكتوبة</li>
-                  <li>سعر محدد مقدمًا</li>
-                  <li>رد في يوم عمل</li>
-                </ul>
-                <p className="small hero__cardnote">
-                  لا نبدأ ملفًا بلا نطاق موقّع.
-                </p>
-              </div>
-            </div>
+            <figure className="hero__figure" data-parallax="0.04" data-clip>
+              <img src={img('hero.jpg')} alt="مبنى إداري في جدة بضوء النهار" width="1400" height="1000" fetchPriority="high" decoding="async" />
+              <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
+            </figure>
           </div>
 
           <div className="hero__scroll">
-            <span className="scroll-cue">
-              <i aria-hidden="true" />
-              مرّر للأسفل
-            </span>
+            <i aria-hidden="true" />
+            مرّر للأسفل
           </div>
         </div>
       </section>
 
-      <Marquee items={serviceNames} label="خدمات المكتب" />
+      <Marquee items={services.map((s) => s.title)} label="مجالات العمل" />
 
-      <section className="stats-band" aria-label="أرقام المكتب">
+      <section className="section" aria-label="أرقام المكتب">
         <div className="wrap">
-          <div className="stats">
+          <div className="figures" data-reveal>
             {stats.map((s) => (
-              <div className="stat" key={s.t} data-reveal>
-                <div className="stat__n">
-                  <b data-count={s.n}>٠</b>
-                  <em>{s.suffix}</em>
-                </div>
-                <div className="stat__t">{s.t}</div>
-                <div className="stat__d">{s.d}</div>
+              <div className="figure" key={s.t}>
+                <div className="figure__n"><span data-count={s.n}>٠</span><em>{s.suffix}</em></div>
+                <div className="figure__t">{s.t}</div>
+                <div className="figure__d">{s.d}</div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="logic">
-        <div className="wrap split">
-          <div className="sticky-col">
-            <span className="eyebrow">01 — الفكرة</span>
-            <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-              المشكلة ليست
-              <br />
-              القانون،
-              <br />
-              <span style={{ color: 'var(--sand-45)' }}>بل الغموض.</span>
-            </h2>
-            <p className="lede" style={{ marginTop: '1.4rem', maxWidth: '34ch' }}>
-              منشأة صغيرة لا تحتاج مكتبًا ضخمًا، بل تحتاج أن تعرف ماذا سيحدث، ومتى، وبكم.
-            </p>
-          </div>
-
-          <div>
-            <p className="d3" data-reveal style={{ margin: '0 0 2.4rem', maxWidth: '30ch' }}>
-              نبيع الوضوح: نطاق مكتوب، وسعر معلوم، وتسليم تقرأه مرة وتفهمه.
-            </p>
-
-            <div className="principles">
-              {principles.map((p, i) => (
-                <article
-                  className="card principle"
-                  key={p.n}
-                  data-glow
-                  data-reveal
-                  style={{ '--d': `${i * 80}ms` }}
-                >
-                  <span className="num-latin principle__n">{p.n}</span>
-                  <h3 className="d4" style={{ margin: '0 0 0.5rem' }}>
-                    {p.t}
-                  </h3>
-                  <p className="muted" style={{ margin: 0, lineHeight: 1.85 }}>
-                    {p.d}
-                  </p>
-                </article>
-              ))}
-            </div>
-
-            <div style={{ marginTop: '2.4rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <Link href="/about" className="link-u">
-                كيف نعمل بالتفصيل <span>←</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -174,344 +80,206 @@ export default function HomePage() {
       <section className="section" id="services">
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <span className="eyebrow">02 — الخدمات</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                ثماني خدمات،
-                <br />
-                كل واحدة بنطاق مكتوب.
-              </h2>
+            <div className="sec-head__r">
+              <span className="eyebrow">01 — المجالات</span>
+              <h2 className="display d2" data-reveal>ثماني مجالات،<br />كل واحدة بنطاق مكتوب.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '36ch' }}>
-              لكل خدمة مدة تسليم ومخرجات تعرفها قبل البدء، وما لا يشمله النطاق مكتوب أيضًا.
+            <p className="lede" style={{ maxWidth: '38ch' }} data-reveal>
+              لكل مجال مدة تسليم ومخرجات تعرفها قبل البدء، وما لا يشمله النطاق مكتوب أيضًا.
             </p>
           </div>
 
-          <div className="svc-grid">
+          <div className="svc-list">
             {services.map((s, i) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                className="svc-grid__item"
-                style={{ '--i': i }}
-              >
-                <article
-                  className={`card svc-card${i === 0 || i === services.length - 1 ? ' svc-card--feature' : ''}`}
-                  data-glow
-                >
-                  <span className="svc-card__n">{String(i + 1).padStart(2, '0')}</span>
-                  <div className={i === 0 || i === services.length - 1 ? 'svc-card__body svc-card__body--feature' : undefined}>
-                    <div>
-                      <div className="svc-card__t">
-                        <h3 className="d3" style={{ margin: 0 }}>
-                          {s.title}
-                        </h3>
-                        <span className="svc-card__en">{s.en}</span>
-                      </div>
-                      <p className="muted" style={{ margin: '0.6rem 0 0', maxWidth: '62ch' }}>
-                        {s.excerpt}
-                      </p>
-                      <div className="svc-card__meta">
-                        <span className="tag">{s.group}</span>
-                        <span className="tag">{s.days}</span>
-                        <span className="svc-card__out">{s.deliver}</span>
-                      </div>
-                    </div>
-                    {(i === 0 || i === services.length - 1) && (
-                      <ul className="svc-card__list">
-                        {s.items.slice(0, 3).map((it) => (
-                          <li key={it}>{it}</li>
-                        ))}
-                        <li className="svc-card__listmore">وثلاث نقاط أخرى داخل صفحة الخدمة</li>
-                      </ul>
-                    )}
-                  </div>
-                  <span className="svc-card__go" aria-hidden="true">
-                    ↖
-                  </span>
-                </article>
+              <Link href={`/services/${s.slug}`} className="svc-row" key={s.slug} data-reveal style={{ '--i': i }}>
+                <span className="svc-row__n">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span className="svc-row__t">{s.title}</span>
+                  <span className="svc-row__en" style={{ display: 'block', marginTop: '.3rem' }}>{s.en}</span>
+                </span>
+                <span className="svc-row__meta">
+                  <span className="tag">{s.group}</span>
+                  <span className="tag">{s.days}</span>
+                </span>
+                <span className="svc-row__go" aria-hidden="true">↖</span>
               </Link>
             ))}
           </div>
 
-          <div style={{ marginTop: '2.4rem' }}>
-            <Link href="/services" className="link-u">
-              كل الخدمات ومخرجاتها <span>←</span>
-            </Link>
+          <div style={{ marginTop: '2rem' }}>
+            <Link href="/services" className="link-u">كل المجالات ومخرجاتها <span>←</span></Link>
           </div>
         </div>
+      </section>
+
+      <section className="section" id="how" style={{ background: 'var(--ink-2)', borderBlock: '1px solid var(--line)' }}>
+        <Scrolly steps={steps} />
       </section>
 
       <section className="section" id="cases">
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <span className="eyebrow">03 — ملفات</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                ثلاثة ملفات،
-                <br />
-                وما انتهت إليه.
-              </h2>
+            <div className="sec-head__r">
+              <span className="eyebrow">02 — الملفات</span>
+              <h2 className="display d2" data-reveal>ثلاثة ملفات،<br />وما انتهت إليه.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '36ch' }}>
-              بلا أسماء عملاء وبلا أرقام قضايا: نوع المسألة، وحجمها، ومدتها، والنتيجة كما وردت في
-              المستندات.
+            <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
+              بلا أسماء عملاء وبلا أرقام قضايا: نوع المسألة، وحجمها، ومدتها، والنتيجة.
             </p>
           </div>
 
-          <div className="case-grid">
+          <div className="case-strip">
             {cases.map((c) => (
-              <Link key={c.slug} href="/cases" className="card case-card" data-reveal>
-                <span className="eyebrow eyebrow-ar">{c.sector}</span>
-                <h3 className="d3" style={{ margin: 0 }}>
-                  {c.title}
-                </h3>
-                <p className="small muted" style={{ margin: 0 }}>
-                  {c.summary}
-                </p>
+              <Link href="/cases" className="case-card" key={c.slug} data-reveal>
+                <span className="case-card__sector">{c.sector}</span>
+                <h3 className="d3" style={{ margin: 0 }}>{c.title}</h3>
+                <p className="small" style={{ margin: 0 }}>{c.summary}</p>
                 <div className="case-card__meta">
                   <span className="tag">{c.duration}</span>
                   <span className="tag">{c.size}</span>
                 </div>
                 <p className="case-card__res">{c.result}</p>
-                <span className="case-card__go">
-                  اقرأ الملف <span>←</span>
-                </span>
               </Link>
             ))}
           </div>
 
-          <div style={{ marginTop: '2.4rem' }}>
-            <Link href="/cases" className="link-u">
-              كل الملفات <span>←</span>
-            </Link>
+          <div style={{ marginTop: '1.8rem' }}>
+            <Link href="/cases" className="link-u">كل الملفات <span>←</span></Link>
           </div>
         </div>
       </section>
 
-      <section className="section" id="how">
+      <section className="section" id="why" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <span className="eyebrow">04 — كيف نعمل</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                أربع خطوات،
-                <br />
-                ولكل خطوة مخرج.
-              </h2>
+            <div className="sec-head__r">
+              <span className="eyebrow">03 — لماذا نَسَق</span>
+              <h2 className="display d2" data-reveal>أربعة أسباب<br />يمكن التحقق منها.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '36ch' }}>
-              العمل يمرّ بأربع مراحل واضحة. تعرف في كل مرحلة ما تستلمه، وما هو مطلوب منك.
-            </p>
           </div>
-          <Scrolly steps={steps} />
-        </div>
-      </section>
-
-      <section className="section--tight">
-        <div className="wrap">
-          <div className="stats" data-reveal>
-            <div className="stat">
-              <div className="stat__num">
-                <span data-count="8">٠</span>
-              </div>
-              <div className="small">خدمات محددة النطاق</div>
-            </div>
-            <div className="stat">
-              <div className="stat__num">
-                <span data-count="4">٠</span>
-              </div>
-              <div className="small">مستشارون في الفريق</div>
-            </div>
-            <div className="stat">
-              <div className="stat__num">
-                <span data-count="3">٠</span>
-              </div>
-              <div className="small">مقالات منشورة</div>
-            </div>
-            <div className="stat">
-              <div className="stat__num">٢٠٢٥</div>
-              <div className="small">سنة تأسيس المكتب</div>
-            </div>
+          <div className="posts" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))' }}>
+            {whyus.map((w, i) => (
+              <article className="card" key={w.t} data-reveal style={{ '--i': i }}>
+                <span className="num-latin" style={{ color: 'var(--lime)', fontSize: '.78rem' }}>0{i + 1}</span>
+                <h3 className="d3" style={{ margin: '.6rem 0 .7rem' }}>{w.t}</h3>
+                <p className="small" style={{ margin: 0 }}>{w.d}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="band__media" data-parallax="0.14">
-          <img src={img('band.jpg')} alt="تفاصيل معمارية داخل مبنى إداري" width="1800" height="1000" loading="lazy" decoding="async" />
-        </div>
-        <div className="wrap band__inner">
-          <p className="display d2" data-reveal style={{ maxWidth: '24ch' }}>
-            الوضوح ليس خدمة إضافية،
-            <br />
-            <span className="accent">بل هو الخدمة.</span>
-          </p>
-        </div>
-      </section>
-
-      <section className="section" id="team">
+      <section className="section" id="team" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-head">
-            <div>
-              <span className="eyebrow">05 — الفريق</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                أربعة أشخاص،
-                <br />
-                ومجال لكل واحد.
-              </h2>
+            <div className="sec-head__r">
+              <span className="eyebrow">04 — الفريق</span>
+              <h2 className="display d2" data-reveal>أربعة أشخاص،<br />ومجال لكل واحد.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '36ch' }}>
-              نعمل بفريق صغير ومحدد التخصص بدلًا من مكتب يعد بعشرين تخصصًا. من يبدأ ملفك هو من ينهيه.
+            <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
+              من يبدأ ملفك هو من ينهيه. تعرف من تتحدث معه ومجال عمله قبل المكالمة.
             </p>
           </div>
 
-          <div className="team-strip">
+          <div className="team-list">
             {team.map((p, i) => (
-              <div className="team-strip__row" key={p.slug} data-reveal style={{ '--d': `${i * 60}ms` }}>
-                <span className="num-latin team-strip__n">{String(i + 1).padStart(2, '0')}</span>
-                <div className="team-strip__name">
-                  <h3 className="d4" style={{ margin: 0 }}>
-                    {p.name}
-                  </h3>
-                  <span className="person__role">{p.role}</span>
-                </div>
-                <span className="team-strip__meta">{p.years}</span>
-                <span className="team-strip__meta">{p.langs}</span>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop: '2.4rem' }}>
-            <Link href="/team" className="link-u">
-              تعرّف على الفريق <span>←</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="segments">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <span className="eyebrow">06 — من نعمل معه</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                أربع فئات،
-                <br />
-                وحدود واضحة.
-              </h2>
-            </div>
-          </div>
-          <div className="segments">
-            {segments.map((s, i) => (
-              <div className="segment" key={s.t} data-reveal style={{ '--d': `${i * 60}ms` }}>
-                <span className="num-latin segment__n">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="d4" style={{ margin: '0 0 0.4rem' }}>
-                  {s.t}
-                </h3>
-                <p className="muted" style={{ margin: 0, lineHeight: 1.85 }}>
-                  {s.d}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="insights">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <span className="eyebrow">08 — مقالات</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                ما نكتبه،
-                <br />
-                وما نراه في الملفات.
-              </h2>
-            </div>
-            <Link href="/insights" className="link-u">
-              كل المقالات <span>←</span>
-            </Link>
-          </div>
-
-          <div className="post-list">
-            {articles.map((p) => (
-              <Link key={p.slug} href={`/insights/${p.slug}`} className="post-row">
-                <span className="post-row__date num-latin">{p.dateISO}</span>
-                <h3 className="post-row__title">{p.title}</h3>
-                <span className="tag">{p.tag}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="quotes">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <span className="eyebrow">07 — آراء</span>
-              <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-                ما يقوله
-                <br />
-                من عمل معنا.
-              </h2>
-            </div>
-            <p className="lede" style={{ maxWidth: '34ch' }}>
-              بلا أسماء، بحسب القطاع والدور. النصوص كما وردت، بعد حذف ما يعرّف بصاحبها.
-            </p>
-          </div>
-          <div className="quotes">
-            {quotes.map((q) => (
-              <figure className="card quote" key={q.who + q.org} data-reveal>
-                <span className="quote__mark" aria-hidden="true">
-                  ”
+              <Link href={`/team/${p.slug}`} className="person" key={p.slug} data-reveal style={{ '--i': i }}>
+                <span className="person__n">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span className="person__name">{p.name}</span>
+                  <span className="person__role" style={{ display: 'block' }}>{p.role}</span>
                 </span>
-                <blockquote>{q.q}</blockquote>
-                <figcaption>
-                  <b>{q.who}</b>
-                  <span>{q.org}</span>
-                </figcaption>
-              </figure>
+                <span className="person__meta">
+                  <span className="tag">{p.years}</span>
+                  <span className="tag">{p.langs}</span>
+                </span>
+                <span className="person__go">البروفايل ←</span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" id="faq">
-        <div className="wrap split">
-          <div className="sticky-col">
-            <span className="eyebrow">09 — أسئلة</span>
-            <h2 className="display d2" style={{ marginTop: '1.1rem' }}>
-              أسئلة تُسأل
-              <br />
-              في أول مكالمة.
-            </h2>
-            <p className="lede" style={{ marginTop: '1.3rem', maxWidth: '30ch' }}>
-              إجابات مختصرة عن المدة، واللائحة، والمستحقات، والأتعاب.
-            </p>
-            <div style={{ marginTop: '1.6rem' }}>
-              <Link href="/faq" className="link-u">
-                كل الأسئلة <span>←</span>
+      <section className="section" id="insights" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="sec-head__r">
+              <span className="eyebrow">05 — مقالات</span>
+              <h2 className="display d2" data-reveal>ما نكتبه،<br />وما نراه في الملفات.</h2>
+            </div>
+            <p className="lede" style={{ maxWidth: '32ch' }} data-reveal>مقالات من عملنا اليومي، لا من نشرات قانونية عامة.</p>
+          </div>
+
+          <div className="posts">
+            {articles.map((ar, i) => (
+              <Link href={`/insights/${ar.slug}`} className="post-card" key={ar.slug} data-reveal style={{ '--i': i }}>
+                <span className="post-card__meta">
+                  <span>{ar.tag}</span>
+                  <span>·</span>
+                  <span>{ar.read}</span>
+                </span>
+                <h3>{ar.title}</h3>
+                <p className="small" style={{ margin: 0 }}>{ar.excerpt}</p>
+                <span className="link-u" style={{ alignSelf: 'start', marginTop: '.4rem' }}>اقرأ المقال <span>←</span></span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="proof" style={{ paddingTop: 0 }}>
+        <div className="wrap" style={{ display: 'grid', gap: 'clamp(1.6rem,4vw,3rem)' }}>
+          <div>
+            <span className="eyebrow" style={{ marginBottom: '1.2rem', display: 'inline-flex' }}>06 — اعتمادات وتصنيفات</span>
+            <div className="awards">
+              {awards.map((aw, i) => (
+                <div className="award" key={aw.t} data-reveal style={{ '--i': i }}>
+                  <span className="award__y">{aw.y}</span>
+                  <span className="award__t">{aw.t}</span>
+                  <span className="award__b">{aw.b}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="faq">
+          <div>
+            <span className="eyebrow" style={{ marginBottom: '1rem', display: 'inline-flex' }}>07 — القطاعات التي نعمل معها</span>
+            <div className="clients">
+              {clients.map((c) => <span className="client-chip" key={c}>{c}</span>)}
+            </div>
+            <p className="small" style={{ marginTop: '.9rem', color: 'var(--fg-45)' }}>
+              نعرض القطاعات لا أسماء العملاء. أسماء الملفات وأرقامها لا تُنشر.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="faq" style={{ paddingTop: 0 }}>
+        <div className="wrap" style={{ display: 'grid', gap: '1.6rem', gridTemplateColumns: 'minmax(0,.8fr) minmax(0,1.2fr)' }}>
+          <div>
+            <span className="eyebrow">08 — أسئلة</span>
+            <h2 className="display d2" style={{ marginTop: '1rem' }} data-reveal>أسئلة تُسأل<br />في أول مكالمة.</h2>
+            <div style={{ marginTop: '1.4rem' }}>
+              <Link href="/faq" className="link-u">كل الأسئلة <span>←</span></Link>
+            </div>
+          </div>
+          <div className="acc">
             {faqs.slice(0, 6).map((f, i) => (
-              <details className="faq__item" key={f.q} open={i === 0}>
-                <summary>
-                  <span>{f.q}</span>
-                  <span className="faq__icon" aria-hidden="true" />
-                </summary>
-                <div className="faq__a">{f.a}</div>
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}<i aria-hidden="true">+</i></summary>
+                <div className="acc__body"><div><p>{f.a}</p></div></div>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand
+        title={<>قرار واحد<br />تعرفه قبل البدء.</>}
+        text="مكالمة عشرون دقيقة، ثم ورقة نطاق وسعر مكتوبة. لا يبدأ أي عمل قبل موافقتك عليها."
+      />
+
+      <Marquee items={principles.map((p) => p.t)} label="مبادئ العمل" reverse lime />
     </>
   );
 }

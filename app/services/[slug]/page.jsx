@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { services } from '../../../lib/services';
-import Prose from '../../../components/Prose';
-import CtaBand from '../../../components/CtaBand';
 import { site } from '../../../lib/site';
+import CtaBand from '../../../components/CtaBand';
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -16,121 +15,107 @@ export async function generateMetadata({ params }) {
   return { title: s.title, description: s.excerpt };
 }
 
+function Body({ lines }) {
+  return (
+    <div className="prose">
+      {lines.map((l, i) => (l.startsWith('## ') ? <h2 key={i}>{l.slice(3)}</h2> : <p key={i}>{l}</p>))}
+    </div>
+  );
+}
+
 export default async function ServicePage({ params }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
 
   const idx = services.findIndex((x) => x.slug === slug);
+  const others = services.filter((x) => x.slug !== slug);
+  const related = [...others.filter((x) => x.group === s.group), ...others.filter((x) => x.group !== s.group)].slice(0, 3);
   const next = services[(idx + 1) % services.length];
-  const related = services.filter((x) => x.slug !== slug && x.group === s.group).slice(0, 3);
-  const fill = services.filter((x) => x.slug !== slug && x.group !== s.group).slice(0, 3 - related.length);
-  const alsoSee = [...related, ...fill];
 
   return (
     <>
       <header className="page-head">
         <div className="page-head__bg" aria-hidden="true" />
-        <div className="wrap">
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span className="eyebrow">{s.en}</span>
-            <span className="tag">{s.group}</span>
+        <div className="wrap page-head__grid">
+          <div>
+            <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <span className="eyebrow">{s.en}</span>
+              <span className="tag">{s.group}</span>
+            </div>
+            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem', maxWidth: '22ch' }} data-reveal>{s.title}</h1>
+            <p className="lede" data-reveal>{s.lead}</p>
           </div>
-          <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem', maxWidth: '22ch' }}>
-            {s.title}
-          </h1>
-          <p className="lede" style={{ maxWidth: '52ch' }}>
-            {s.lead}
-          </p>
+          <dl className="page-head__facts" data-reveal>
+            <div className="page-head__fact"><dt>المدة</dt><dd>{s.days}</dd></div>
+            <div className="page-head__fact"><dt>المخرجات</dt><dd>{s.deliver}</dd></div>
+            <div className="page-head__fact"><dt>السعر</dt><dd>يحدد بعد المكالمة</dd></div>
+          </dl>
         </div>
       </header>
 
-      <section style={{ paddingBottom: 'clamp(56px, 8vw, 100px)' }}>
-        <div className="wrap detail-grid">
-          <Prose items={s.body} />
+      <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
+        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.35fr) minmax(0,.65fr)', gap: 'clamp(1.4rem,4vw,3rem)', alignItems: 'start' }}>
+          <div data-reveal><Body lines={s.body} /></div>
 
-          <aside className="detail-aside">
-            <div className="card aside-card">
-              <span className="eyebrow eyebrow-ar">ماذا يشمله النطاق</span>
-              <ul className="checklist">
+          <aside style={{ display: 'grid', gap: '1rem', position: 'sticky', top: 'calc(var(--header-h) + 30px)' }} data-reveal>
+            <div className="card">
+              <span className="eyebrow eyebrow-ar">ماذا يشمل النطاق</span>
+              <ul style={{ listStyle: 'none', margin: '.9rem 0 0', padding: 0, display: 'grid', gap: '.55rem' }}>
                 {s.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="card aside-card">
-              <dl style={{ margin: 0 }}>
-                <div className="kv">
-                  <dt>المخرجات</dt>
-                  <dd style={{ textAlign: 'left' }}>{s.deliver}</dd>
-                </div>
-                <div className="kv">
-                  <dt>مدة التسليم</dt>
-                  <dd>{s.days}</dd>
-                </div>
-                <div className="kv">
-                  <dt>السعر</dt>
-                  <dd>يُحدد بعد المكالمة</dd>
-                </div>
-              </dl>
-              <Link href="/contact" className="btn btn--solid" style={{ justifyContent: 'center' }}>
-                اطلب هذه الخدمة <span className="arr">←</span>
-              </Link>
-              <a href={site.whatsapp} className="btn" style={{ justifyContent: 'center' }} target="_blank" rel="noopener noreferrer">
-                اسأل على واتساب
-              </a>
-            </div>
-
-            <div className="card aside-card">
-              <span className="eyebrow eyebrow-ar">خدمات قريبة من هذه</span>
-              <ul className="aside-links">
-                {alsoSee.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={`/services/${r.slug}`}>
-                      <span>{r.title}</span>
-                      <span className="aside-links__days">{r.days}</span>
-                    </Link>
+                  <li key={it} style={{ display: 'flex', gap: '.5rem', fontSize: '.88rem', color: 'var(--fg-70)' }}>
+                    <span style={{ width: 6, height: 6, background: 'var(--lime)', borderRadius: 1, flex: 'none', marginTop: '.62em' }} />
+                    {it}
                   </li>
                 ))}
               </ul>
+              <div className="rule" style={{ margin: '1.1rem 0' }} />
+              <div className="kv"><dt>التسليم</dt><dd>{s.days}</dd></div>
+              <div className="kv"><dt>السعر</dt><dd>يحدد بعد المكالمة</dd></div>
+              <div style={{ display: 'grid', gap: '.5rem', marginTop: '1rem' }}>
+                <Link href="/contact" className="btn btn--solid" style={{ justifyContent: 'center' }}>اطلب هذه الخدمة <span className="arr">←</span></Link>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn" style={{ justifyContent: 'center' }}>اسأل على واتساب</a>
+              </div>
             </div>
 
-            <div className="card aside-card">
+            <div className="card">
               <span className="eyebrow eyebrow-ar">متى تحتاجها</span>
-              <ul className="checklist checklist--dash">
-                {s.when.map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-              </ul>
+              <p className="small" style={{ marginTop: '.8rem' }}>{Array.isArray(s.when) ? s.when.join(' · ') : s.when}</p>
             </div>
           </aside>
         </div>
       </section>
 
-      <section className="section--tight">
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="rule" style={{ marginBottom: '1.6rem' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link href="/services" className="link-u">
-              كل الخدمات <span>←</span>
-            </Link>
-            <Link href={`/services/${next.slug}`} className="link-u">
-              الخدمة التالية: {next.title} <span>←</span>
-            </Link>
+          <div className="sec-head">
+            <div className="sec-head__r">
+              <span className="eyebrow">مجالات قريبة</span>
+              <h2 className="display d2" data-reveal>قد تحتاج<br />واحدة من هذه.</h2>
+            </div>
           </div>
+          <div className="posts">
+            {related.map((r, i) => (
+              <Link href={`/services/${r.slug}`} className="card" key={r.slug} data-reveal style={{ '--i': i }}>
+                <span className="tag">{r.group}</span>
+                <h3 className="d3" style={{ margin: '.7rem 0 .6rem' }}>{r.title}</h3>
+                <p className="small" style={{ margin: 0 }}>{r.excerpt}</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', fontSize: '.78rem', color: 'var(--fg-45)' }}>
+                  <span>{r.days}</span>
+                  <span>التفاصيل ←</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="small" style={{ marginTop: '1.6rem' }}>
+            المجال التالي في القائمة: <Link href={`/services/${next.slug}`} className="link-u">{next.title} <span>←</span></Link>
+          </p>
         </div>
       </section>
 
       <CtaBand
-        title={
-          <>
-            نطاق وسعر
-            <br />
-            قبل أي عمل.
-          </>
-        }
-        text="أرسل وصفًا قصيرًا لمسألتك، ونرد بورقة نطاق تحدد ما نعمله، والمدة، والسعر، وما نحتاجه منك."
+        title={<>نطاق مكتوب<br />قبل أي عمل.</>}
+        text="مكالمة عشرون دقيقة تحدد إن كانت المسألة داخل نطاق عملنا، ثم تستلم ورقة نطاق وسعر قبل البدء."
       />
     </>
   );
