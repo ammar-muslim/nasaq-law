@@ -37,12 +37,12 @@ export default async function ArticlePage({ params }) {
         </header>
 
         <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
-          <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,.75fr)', gap: 'clamp(1.4rem,4vw,3rem)', alignItems: 'start' }}>
+          <div className="wrap detail-grid detail-grid--post">
             <div className="prose" data-reveal>
               {ar.body.map((l, i) => (l.startsWith('## ') ? <h2 key={i}>{l.slice(3)}</h2> : <p key={i}>{l}</p>))}
             </div>
 
-            <aside style={{ display: 'grid', gap: '1rem', position: 'sticky', top: 'calc(var(--header-h) + 30px)' }} data-reveal>
+            <aside className="detail-aside" data-reveal>
               <div className="card">
                 <span className="eyebrow eyebrow-ar">مقالات أخرى</span>
                 <div style={{ display: 'grid', gap: '.8rem', marginTop: '.9rem' }}>

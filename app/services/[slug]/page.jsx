@@ -15,33 +15,10 @@ export async function generateMetadata({ params }) {
   return { title: s.title, description: s.excerpt };
 }
 
-function Body({ lines = [] }) {
-  const blocks = [];
-  let list = [];
-  const flush = () => {
-    if (list.length) {
-      blocks.push({ type: 'list', items: [...list] });
-      list = [];
-    }
-  };
-  for (const line of lines) {
-    if (line.startsWith('- ')) {
-      list.push(line.slice(2));
-      continue;
-    }
-    flush();
-    if (line.startsWith('## ')) blocks.push({ type: 'heading', text: line.slice(3) });
-    else if (line.trim()) blocks.push({ type: 'paragraph', text: line });
-  }
-  flush();
-  if (!blocks.length) return <p className="small">تفاصيل هذه الخدمة قيد الإعداد.</p>;
+function Body({ lines }) {
   return (
-    <div className="prose service-prose">
-      {blocks.map((block, i) => {
-        if (block.type === 'heading') return <h2 key={i}>{block.text}</h2>;
-        if (block.type === 'list') return <ul key={i}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
-        return <p key={i}>{block.text}</p>;
-      })}
+    <div className="prose">
+      {lines.map((l, i) => (l.startsWith('## ') ? <h2 key={i}>{l.slice(3)}</h2> : <p key={i}>{l}</p>))}
     </div>
   );
 }
@@ -78,10 +55,10 @@ export default async function ServicePage({ params }) {
       </header>
 
       <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
-        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.35fr) minmax(0,.65fr)', gap: 'clamp(1.4rem,4vw,3rem)', alignItems: 'start' }}>
+        <div className="wrap detail-grid">
           <div data-reveal><Body lines={s.body} /></div>
 
-          <aside style={{ display: 'grid', gap: '1rem', position: 'sticky', top: 'calc(var(--header-h) + 30px)' }} data-reveal>
+          <aside className="detail-aside" data-reveal>
             <div className="card">
               <span className="eyebrow eyebrow-ar">ماذا يشمل النطاق</span>
               <ul style={{ listStyle: 'none', margin: '.9rem 0 0', padding: 0, display: 'grid', gap: '.55rem' }}>

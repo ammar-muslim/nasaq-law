@@ -40,7 +40,7 @@ export default async function PersonPage({ params }) {
       </header>
 
       <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
-        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.3fr) minmax(0,.7fr)', gap: 'clamp(1.4rem,4vw,3rem)', alignItems: 'start' }}>
+        <div className="wrap detail-grid detail-grid--team">
           <div className="prose" data-reveal>
             <p>{p.bio}</p>
             <h2>ما يتولاه في الملفات</h2>
@@ -49,7 +49,7 @@ export default async function PersonPage({ params }) {
             <p>{p.prior}</p>
           </div>
 
-          <aside style={{ display: 'grid', gap: '1rem', position: 'sticky', top: 'calc(var(--header-h) + 30px)' }} data-reveal>
+          <aside className="detail-aside" data-reveal>
             <div className="card">
               <span className="eyebrow eyebrow-ar">تواصل مباشر</span>
               <p className="small" style={{ marginTop: '.8rem' }}>المكالمة الأولى مع من سيتولى الملف، لا مع موظف استقبال.</p>

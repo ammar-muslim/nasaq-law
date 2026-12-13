@@ -14,7 +14,7 @@ export default function CasesPage() {
       <PageHead
         eyebrow="الملفات"
         title={<>ما حدث فعلًا،<br />بلا أسماء.</>}
-        lede="لا ننشر أسماء عملاء ولا أرقام قضايا. ننشر ما يهم من يقرأ: نوع المسألة، وحجمها، وكم أخذت من وقت، وكيف انتهت."
+        lede="لا ننشر أسماء عملاء ولا أرقام ملفات. ننشر ما يهم من يقرأ: نوع المسألة، وحجمها، وكم أخذت من وقت، وكيف انتهت."
         meta={[['الملفات', '٣'], ['المدة', '٤ – ٧ أسابيع'], ['البيانات', 'بلا أسماء']]}
       />
 
@@ -30,7 +30,7 @@ export default function CasesPage() {
                 </div>
               </div>
 
-              <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '1rem', margin: '1.4rem 0 0' }}>
+              <dl className="case-facts">
                 <div><dt className="small" style={{ color: 'var(--fg-45)' }}>الحجم</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.size}</dd></div>
                 <div><dt className="small" style={{ color: 'var(--fg-45)' }}>المدة</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.duration}</dd></div>
                 <div><dt className="small" style={{ color: 'var(--fg-45)' }}>النتيجة</dt><dd className="small" style={{ margin: '.3rem 0 0', color: 'var(--fg)' }}>{c.result}</dd></div>
@@ -52,6 +52,9 @@ export default function CasesPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+              <div style={{ marginTop: '1.3rem' }}>
+                <Link href={`/cases/${c.slug}`} className="link-u">الملف كامل بالسرد <span>←</span></Link>
               </div>
             </article>
           ))}

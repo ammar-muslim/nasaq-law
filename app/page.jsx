@@ -123,7 +123,7 @@ export default function HomePage() {
               <h2 className="display d2" data-reveal>ثلاثة ملفات،<br />وما انتهت إليه.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              بلا أسماء عملاء وبلا أرقام قضايا: نوع المسألة، وحجمها، ومدتها، والنتيجة.
+              بلا أسماء عملاء وبلا أرقام ملفات: نوع المسألة، وحجمها، ومدتها، والنتيجة.
             </p>
           </div>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
               <h2 className="display d2" data-reveal>أربعة أسباب<br />يمكن التحقق منها.</h2>
             </div>
           </div>
-          <div className="posts" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))' }}>
+          <div className="posts posts--2">
             {whyus.map((w, i) => (
               <article className="card" key={w.t} data-reveal style={{ '--i': i }}>
                 <span className="num-latin" style={{ color: 'var(--lime)', fontSize: '.78rem' }}>0{i + 1}</span>
@@ -254,7 +254,7 @@ export default function HomePage() {
       </section>
 
       <section className="section" id="faq" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ display: 'grid', gap: '1.6rem', gridTemplateColumns: 'minmax(0,.8fr) minmax(0,1.2fr)' }}>
+        <div className="wrap split-8-12">
           <div>
             <span className="eyebrow">08 — أسئلة</span>
             <h2 className="display d2" style={{ marginTop: '1rem' }} data-reveal>أسئلة تُسأل<br />في أول مكالمة.</h2>

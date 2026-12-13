@@ -1,0 +1,91 @@
+import Link from 'next/link';
+import PageHead from '../../../components/PageHead';
+import CtaBand from '../../../components/CtaBand';
+import { cases, caseBySlug } from '../../../lib/cases';
+
+export function generateStaticParams() {
+  return cases.map((c) => ({ slug: c.slug }));
+}
+
+export function generateMetadata({ params }) {
+  const c = caseBySlug(params.slug);
+  if (!c) return { title: 'ملف' };
+  return {
+    title: c.title,
+    description: c.summary,
+  };
+}
+
+export default function CasePage({ params }) {
+  const c = caseBySlug(params.slug);
+  const i = cases.findIndex((x) => x.slug === params.slug);
+  const prev = cases[i - 1];
+  const next = cases[i + 1];
+
+  if (!c) {
+    return (
+      <section className="section">
+        <div className="wrap">
+          <h1 className="display d2">الملف غير موجود.</h1>
+          <p className="lede">ربما تغيّر الرابط. <Link href="/cases" className="link-u">ارجع إلى الملفات</Link>.</p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <>
+      <PageHead
+        eyebrow={`ملف ${String(i + 1).padStart(2, '0')} · ${c.sector}`}
+        title={c.title}
+        lede={c.summary}
+        meta={[['الحجم', c.size], ['المدة', c.duration], ['البيانات', 'بلا أسماء']]}
+      />
+
+      <section style={{ paddingBottom: 'clamp(2rem,4vw,3rem)' }}>
+        <div className="wrap">
+          <div className="prose" data-reveal style={{ maxWidth: '72ch' }}>
+            {c.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="step-detail" data-reveal>
+            <div>
+              <span className="eyebrow eyebrow-ar">ما عملناه</span>
+              <ul className="price-list" style={{ marginTop: '.8rem' }}>
+                {c.did.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+            </div>
+            <div>
+              <span className="eyebrow eyebrow-ar">ما لم نفعله</span>
+              <ul className="price-list price-list--no" style={{ marginTop: '.8rem' }}>
+                {c.limits.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div className="case-nav" style={{ marginTop: 'clamp(1.6rem,4vw,2.6rem)' }}>
+            {prev ? (
+              <Link href={`/cases/${prev.slug}`} className="link-u">← الملف السابق: {prev.title}</Link>
+            ) : <Link href="/cases" className="link-u">← كل الملفات</Link>}
+            {next ? (
+              <Link href={`/cases/${next.slug}`} className="link-u">الملف التالي: {next.title} ←</Link>
+            ) : <Link href="/cases" className="link-u">كل الملفات ←</Link>}
+          </div>
+
+          <p className="small" style={{ marginTop: '1.6rem', maxWidth: '62ch', color: 'var(--fg-45)' }}>
+            الملف معروض بموافقة صاحبه وبإخفاء كل ما يمكن أن يعرّف به. التفاصيل كما وردت في مستندات الملف، ولم تُعدّل للعرض.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand
+        title={<>مسألتك تشبه<br />أحد هذه الملفات؟</>}
+        text="في المكالمة الأولى نقول بصراحة إن كان لدينا ما يفيدك، أو أن الأفضل لك جهة أخرى."
+      />
+    </>
+  );
+}

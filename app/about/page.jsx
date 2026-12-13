@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PageHead from '../../components/PageHead';
 import CtaBand from '../../components/CtaBand';
 import Marquee from '../../components/Marquee';
-import { site, stats, principles } from '../../lib/site';
+import { site, stats, principles, quotes } from '../../lib/site';
 import { offices, awards, timeline, whyus } from '../../lib/firm';
 import { team } from '../../lib/team';
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
       />
 
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 'clamp(1.6rem,4vw,3.4rem)' }}>
+        <div className="wrap two-col">
           <div className="prose" data-reveal>
             <h2 style={{ marginTop: 0 }}>لماذا بدأ المكتب</h2>
             <p>
@@ -109,7 +109,7 @@ export default function AboutPage() {
               <h2 className="display d2" data-reveal>أربعة أسباب<br />يمكن التحقق منها.</h2>
             </div>
           </div>
-          <div className="posts" style={{ gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>
+          <div className="posts posts--2">
             {whyus.map((w, i) => (
               <article className="card" key={w.t} data-reveal style={{ '--i': i }}>
                 <h3 className="d3" style={{ margin: '0 0 .6rem' }}>{w.t}</h3>
@@ -117,6 +117,28 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="sec-head__r">
+              <span className="eyebrow">آراء مجهولة</span>
+              <h2 className="display d2" data-reveal>ما يقوله<br />من عمل معنا.</h2>
+            </div>
+          </div>
+          <div className="posts">
+            {quotes.map((q, i) => (
+              <figure className="card" key={`${q.who}-${i}`} data-reveal style={{ '--i': i, margin: 0 }}>
+                <blockquote style={{ margin: 0, fontSize: '.98rem', lineHeight: 1.9 }}>{q.q}</blockquote>
+                <figcaption className="small" style={{ marginTop: '1rem', color: 'var(--lime)' }}>{q.who} · {q.org}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="small" style={{ marginTop: '1.2rem', maxWidth: '62ch', color: 'var(--fg-45)' }}>
+            الآراء منشورة بلا أسماء، بموافقة أصحابها، كما وصلتنا.
+          </p>
         </div>
       </section>
 
