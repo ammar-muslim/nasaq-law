@@ -20,6 +20,11 @@ export default function Header() {
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
+    const onKeyDown = (event) => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+  useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [open]);
@@ -50,20 +55,20 @@ export default function Header() {
             <Link href="/contact" className="btn btn--solid btn--sm">
               احجز مكالمة <span className="arr">←</span>
             </Link>
-            <button className="burger" aria-label="القائمة" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button type="button" className="burger" aria-label={open ? "إغلاق القائمة" : "فتح القائمة"} aria-expanded={open} aria-controls="nasaq-mobile-nav" onClick={() => setOpen((value) => !value)}>
               <span /><span /><span />
             </button>
           </div>
         </div>
       </header>
 
-      <div className={`sheet${open ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-label="القائمة">
+      <div className={`sheet${open ? ' is-open' : ''}`} id="nasaq-mobile-nav" role="dialog" aria-modal="true" aria-label="القائمة" aria-hidden={!open}>
         <button className="sheet__close" onClick={() => setOpen(false)}>إغلاق</button>
         {nav.map((item) => (
-          <Link key={item.href} href={item.href}>{item.label}</Link>
+          <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>
         ))}
-        <Link href="/careers">وظائف</Link>
-        <Link href="/faq">أسئلة شائعة</Link>
+        <Link href="/careers" onClick={() => setOpen(false)}>وظائف</Link>
+        <Link href="/faq" onClick={() => setOpen(false)}>أسئلة شائعة</Link>
         <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--lime)' }}>واتساب</a>
         <span className="small" style={{ marginTop: 'auto' }}>{site.email}</span>
       </div>
