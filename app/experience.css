@@ -60,3 +60,13 @@ h1,h2,h3,h4,.display{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;
 @media(max-width:900px){.hero{min-height:auto}.hero__title{font-size:clamp(3.2rem,13vw,5.8rem)}.hero__figure{aspect-ratio:16/8;max-height:290px}}
 @media(max-width:560px){.hero__title{font-size:clamp(2.9rem,14vw,4.5rem)}.hero__figure{aspect-ratio:5/3;max-height:230px}.section{padding-block:3.6rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero__col>*,.hero__figure{animation:none!important}[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+
+/* Detail-page readability and horizontal-track cleanup */
+.service-prose{max-width:74ch}
+.service-prose h2{padding-top:.6rem;border-top:1px solid var(--line)}
+.service-prose ul{display:grid;gap:.55rem;padding-inline-start:1.25rem;margin-block:1.2rem 1.8rem}
+.service-prose li{padding-inline-start:.2rem}
+.service-prose li::marker{color:var(--lime)}
+.case-strip{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.case-strip::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){.case-card,.svc-row,.person,.card,.post-card{transition:none}}
