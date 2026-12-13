@@ -15,10 +15,33 @@ export async function generateMetadata({ params }) {
   return { title: s.title, description: s.excerpt };
 }
 
-function Body({ lines }) {
+function Body({ lines = [] }) {
+  const blocks = [];
+  let list = [];
+  const flush = () => {
+    if (list.length) {
+      blocks.push({ type: 'list', items: [...list] });
+      list = [];
+    }
+  };
+  for (const line of lines) {
+    if (line.startsWith('- ')) {
+      list.push(line.slice(2));
+      continue;
+    }
+    flush();
+    if (line.startsWith('## ')) blocks.push({ type: 'heading', text: line.slice(3) });
+    else if (line.trim()) blocks.push({ type: 'paragraph', text: line });
+  }
+  flush();
+  if (!blocks.length) return <p className="small">تفاصيل هذه الخدمة قيد الإعداد.</p>;
   return (
-    <div className="prose">
-      {lines.map((l, i) => (l.startsWith('## ') ? <h2 key={i}>{l.slice(3)}</h2> : <p key={i}>{l}</p>))}
+    <div className="prose service-prose">
+      {blocks.map((block, i) => {
+        if (block.type === 'heading') return <h2 key={i}>{block.text}</h2>;
+        if (block.type === 'list') return <ul key={i}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+        return <p key={i}>{block.text}</p>;
+      })}
     </div>
   );
 }
