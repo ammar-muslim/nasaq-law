@@ -1,5 +1,6 @@
 import './fonts.css';
 import './globals.css';
+import './experience.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Motion from '../components/Motion';
@@ -8,26 +9,13 @@ import { site } from '../lib/site';
 
 export const metadata = {
   metadataBase: new URL('https://ammar-muslim.github.io'),
-  title: {
-    default: `${site.full} — ${site.line}`,
-    template: `%s — ${site.name}`,
-  },
+  title: { default: `${site.full} — ${site.line}`, template: `%s — ${site.name}` },
   description: site.intro,
   keywords: ['محاماة', 'جدة', 'تأسيس شركات', 'عقود تجارية', 'علاقات عمل', 'امتثال', 'علامات تجارية'],
-  openGraph: {
-    title: `${site.full} — ${site.line}`,
-    description: site.intro,
-    type: 'website',
-    locale: 'ar_SA',
-  },
+  openGraph: { title: `${site.full} — ${site.line}`, description: site.intro, type: 'website', locale: 'ar_SA' },
   robots: { index: false, follow: false, nocache: true },
 };
-
-export const viewport = {
-  themeColor: '#14110F',
-  width: 'device-width',
-  initialScale: 1,
-};
+export const viewport = { themeColor: '#080e14', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
@@ -38,12 +26,8 @@ export default function RootLayout({ children }) {
         <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <noscript>
-          <style>{`[data-reveal],[data-reveal="clip"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
-        </noscript>
-        <a href="#main" className="skip-link">
-          تخطَّ إلى المحتوى
-        </a>
+        <noscript><style>{`[data-reveal],[data-reveal="clip"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style></noscript>
+        <a href="#main" className="skip-link">تخطَّ إلى المحتوى</a>
         <div className="grain" aria-hidden="true" />
         <div className="progress" aria-hidden="true" />
         <Header />
