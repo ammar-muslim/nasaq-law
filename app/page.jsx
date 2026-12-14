@@ -24,50 +24,36 @@ export default function HomePage() {
                 <span className="hero__line"><span style={{ '--i': 0 }}>قانون بلا</span></span>
                 <span className="hero__line"><span style={{ '--i': 1 }}>مفاجآت<span className="accent">.</span></span></span>
               </h1>
-            </div>
-
-            <div className="hero__col hero__col--side">
-              <figure className="hero__figure hero__portrait" data-reveal><img src="/nasaq-law/images/hero.jpg" alt="واجهة معمارية حديثة، صورة تمثيلية لهوية المكتب" fetchPriority="high" /><figcaption className="hero__cap">صورة معمارية تمثيلية · جدة</figcaption></figure>
-              <p className="lede">{site.intro}</p>
+              <p className="lede hero__intro">{site.intro}</p>
               <div className="hero__cta">
                 <Link href="/contact" className="btn btn--solid">ابدأ بمسألتك <span className="arr">←</span></Link>
-                <Link href="/services" className="btn">استعرض المجالات</Link>
+                <Link href="/services" className="btn btn--ghost">استعرض المجالات <span className="arr">↗</span></Link>
               </div>
               <div className="hero__stats">
-                <span className="chip">نطاق عمل واضح</span>
-                <span className="chip">أتعاب متفق عليها</span>
-                <span className="chip">تسليم منظم</span>
-              </div>
-              <div className="hero__clarity" aria-label="خطوات بدء العمل">
-                <span className="hero__clarity-label">كيف يبدأ العمل؟</span>
-                <div className="hero__clarity-steps">
-                  <span><b>01</b> فهم المسألة</span>
-                  <i aria-hidden="true" />
-                  <span><b>02</b> نطاق وأتعاب مكتوبة</span>
-                  <i aria-hidden="true" />
-                  <span><b>03</b> موافقتك ثم التنفيذ</span>
-                </div>
-              </div>
-              <div className="hero__badge" aria-hidden="true">
-                <svg viewBox="0 0 104 104">
-                  <circle cx="52" cy="52" r="50" fill="none" stroke="rgba(216,255,62,.35)" strokeDasharray="3 7" />
-                  <circle cx="52" cy="52" r="34" fill="none" stroke="rgba(237,237,230,.16)" />
-                </svg>
-                <b>مكتب<br />محاماة<br />جدة</b>
+                <span className="chip">الشركات والتأسيس</span>
+                <span className="chip">العقود التجارية</span>
+                <span className="chip">المنازعات والامتثال</span>
               </div>
             </div>
+            <aside className="hero__col hero__col--side hero__focus-panel">
+              <span className="eyebrow eyebrow-ar">مجالات العمل</span>
+              <h2 className="display d3">قراءة قانونية<br/>تبدأ من احتياجك.</h2>
+              <p className="small">مسارات مترابطة تساعد المنشآت على تنظيم علاقاتها وقراراتها والتعامل مع المسائل القانونية بوضوح.</p>
+              <div className="hero__focus-list">
+                <div><b>01</b><span>تأسيس الشركات واتفاقيات الشركاء</span><i>↗</i></div>
+                <div><b>02</b><span>العقود والتوريد وعلاقات العمل</span><i>↗</i></div>
+                <div><b>03</b><span>المطالبات والمنازعات والتحكيم</span><i>↗</i></div>
+                <div><b>04</b><span>الامتثال وحماية البيانات</span><i>↗</i></div>
+              </div>
+              <div className="hero__focus-foot"><span>LEGAL COUNSEL</span><span>JEDDAH · KSA</span></div>
+            </aside>
           </div>
-
           <div className="hero__signature" aria-label="نَسَق — منهج واضح في العمل القانوني">
             <span className="hero__signature-mark" aria-hidden="true">ن</span>
             <span className="hero__signature-copy"><b>منهج واضح. نطاق مكتوب.</b><small>LEGAL COUNSEL · JEDDAH</small></span>
             <span className="hero__signature-index" aria-hidden="true">01 / 03</span>
           </div>
-
-          <div className="hero__scroll">
-            <i aria-hidden="true" />
-            مرّر للأسفل
-          </div>
+          <div className="hero__scroll"><i aria-hidden="true" />مرّر للأسفل</div>
         </div>
       </section>
 
@@ -120,7 +106,7 @@ export default function HomePage() {
               <h2 className="display d2" data-reveal>ثلاثة سيناريوهات،<br />وطريقة فحصها.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              أمثلة افتراضية لشرح منهج الفحص القانوني، ولا تمثل قضايا حقيقية أو نتائج حققها المكتب.
+              سيناريوهات توضيحية لبيان أسئلة الفحص والمستندات التي قد تكون ذات صلة، دون افتراض نتيجة مسبقة.
             </p>
           </div>
 
@@ -169,11 +155,11 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-head__r">
-              <span className="eyebrow">04 — الفريق</span>
-              <h2 className="display d2" data-reveal>مسارات عمل واضحة،<br />وفريق يُعرّف بكفاءة.</h2>
+              <span className="eyebrow">04 — المسارات القانونية</span>
+              <h2 className="display d2" data-reveal>تخصصات مترابطة،<br />ومسؤوليات محددة.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              تُضاف أسماء المحامين ودرجاتهم وخبراتهم بعد اعتماد بيانات المكتب.
+              تخصصات مترابطة في الشركات والعقود والمنازعات والامتثال.
             </p>
           </div>
 
