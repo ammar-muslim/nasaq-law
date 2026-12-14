@@ -102,11 +102,11 @@ export default function HomePage() {
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-head__r">
-              <span className="eyebrow">02 — الملفات</span>
-              <h2 className="display d2" data-reveal>ثلاثة سيناريوهات،<br />وطريقة فحصها.</h2>
+              <span className="eyebrow">02 — المسائل</span>
+              <h2 className="display d2" data-reveal>ثلاث مسائل قانونية،<br />ومنهج فحصها.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              سيناريوهات توضيحية لبيان أسئلة الفحص والمستندات التي قد تكون ذات صلة، دون افتراض نتيجة مسبقة.
+              تعرض هذه المسائل أنواعًا من الوقائع والمستندات والأسئلة التي يبدأ منها التقييم، قبل تحديد المسار المناسب.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ marginTop: '1.8rem' }}>
-            <Link href="/cases" className="link-u">كل السيناريوهات <span>←</span></Link>
+            <Link href="/cases" className="link-u">كل المسائل <span>←</span></Link>
           </div>
         </div>
       </section>
