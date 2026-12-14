@@ -46,7 +46,7 @@ export default async function CasePage({ params }) {
         eyebrow={`ملف ${String(i + 1).padStart(2, '0')} · ${c.sector}`}
         title={c.title}
         lede={c.summary}
-        meta={[['نوع المثال', 'سيناريو افتراضي'], ['المدة', 'تختلف بحسب الوقائع'], ['الغرض', 'شرح منهج الفحص']]}
+        meta={[['نوع المثال', 'سيناريو توضيحي'], ['المدة', 'تختلف بحسب الوقائع'], ['الغرض', 'شرح منهج الفحص']]}
       />
 
       <section style={{ paddingBottom: 'clamp(2rem,4vw,3rem)' }}>
@@ -84,7 +84,7 @@ export default async function CasePage({ params }) {
           </div>
 
           <p className="small" style={{ marginTop: '1.6rem', maxWidth: '62ch', color: 'var(--fg-45)' }}>
-            هذا سيناريو افتراضي لأغراض التوضيح فقط، ولا يمثل ملف عميل أو واقعة أو نتيجة حقيقية.
+            يوضح هذا السيناريو أسئلة الفحص والمستندات التي قد تكون ذات صلة. تختلف المعالجة والنتيجة بحسب الوقائع والأنظمة والجهة المختصة.
           </p>
         </div>
       </section>
