@@ -7,13 +7,11 @@ const prompts=[
  {label:'نزاع قانوني',text:'مرحبًا، أود عرض ملخص نزاع قانوني لمعرفة الخطوة الأولية المناسبة.'},
 ];
 export default function WhatsAppFab(){
- const id=useId();const[shown,setShown]=useState(false);const[atFooter,setAtFooter]=useState(false);const[reading,setReading]=useState(false);const[open,setOpen]=useState(false);const[selected,setSelected]=useState(0);
- useEffect(()=>{let lastY=window.scrollY,raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=window.scrollY;setShown(y>320);const delta=y-lastY;if(Math.abs(delta)>6){setReading(delta>0&&y>460);lastY=y}})};onScroll();window.addEventListener('scroll',onScroll,{passive:true});return()=>{window.removeEventListener('scroll',onScroll);if(raf)cancelAnimationFrame(raf)}},[]);
- useEffect(()=>{const footer=document.querySelector('footer');if(!footer||typeof IntersectionObserver==='undefined')return;const io=new IntersectionObserver(entries=>setAtFooter(entries.some(e=>e.isIntersecting)),{rootMargin:'0px 0px -40px 0px',threshold:0});io.observe(footer);return()=>io.disconnect()},[]);
+ const id=useId();const[open,setOpen]=useState(false);const[selected,setSelected]=useState(0);
  useEffect(()=>{if(!open)return;const onKey=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[open]);
  const href=site.whatsapp.split('?')[0]+'?text='+encodeURIComponent(prompts[selected].text);
  const closeOnBlur=e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)};
- return <div className={'wa-preview-shell'+(shown?' is-in':'')+(atFooter?' is-out':'')+(reading?' is-reading':'')} onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onFocus={()=>setOpen(true)} onBlur={closeOnBlur}>
+ return <div className="wa-preview-shell is-in" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onFocus={()=>setOpen(true)} onBlur={closeOnBlur}>
   <section id={id} className={'wa-preview-card'+(open?' is-open':'')} role="dialog" aria-label="اختيار رسالة إلى نَسَق">
    <header className="wa-preview-head"><span className="wa-preview-avatar">ن</span><span><b>نَسَق / تواصل مباشر</b><small>اختر مسار رسالتك</small></span><button type="button" onClick={()=>setOpen(false)} aria-label="إغلاق المعاينة">×</button></header>
    <div className="wa-preview-body"><p className="wa-preview-date">MESSAGE ROUTER · 0{selected+1}</p>
