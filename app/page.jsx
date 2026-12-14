@@ -21,9 +21,8 @@ export default function HomePage() {
             <div className="hero__col">
               <span className="eyebrow">NASAQ — JEDDAH</span>
               <h1 className="display d1 hero__title">
-                <span className="hero__line"><span style={{ '--i': 0 }}>قانون</span></span>
-                <span className="hero__line"><span style={{ '--i': 1 }}>بلا<span className="accent">.</span></span></span>
-                <span className="hero__line"><span style={{ '--i': 2 }}>مفاجآت<span className="accent">.</span></span></span>
+                <span className="hero__line"><span style={{ '--i': 0 }}>قانون بلا</span></span>
+                <span className="hero__line"><span style={{ '--i': 1 }}>مفاجآت<span className="accent">.</span></span></span>
               </h1>
             </div>
 
@@ -37,6 +36,16 @@ export default function HomePage() {
                 <span className="chip"><b>٨</b> مجالات محددة النطاق</span>
                 <span className="chip"><b>٣</b> مكاتب</span>
                 <span className="chip">رد خلال يوم عمل</span>
+              </div>
+              <div className="hero__clarity" aria-label="خطوات بدء العمل">
+                <span className="hero__clarity-label">كيف يبدأ العمل؟</span>
+                <div className="hero__clarity-steps">
+                  <span><b>01</b> فهم المسألة</span>
+                  <i aria-hidden="true" />
+                  <span><b>02</b> نطاق وأتعاب مكتوبة</span>
+                  <i aria-hidden="true" />
+                  <span><b>03</b> موافقتك ثم التنفيذ</span>
+                </div>
               </div>
               <div className="hero__badge" aria-hidden="true">
                 <svg viewBox="0 0 104 104">
