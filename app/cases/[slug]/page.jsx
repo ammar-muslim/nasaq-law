@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const c = caseBySlug(slug);
-  if (!c) return { title: 'ملف' };
+  if (!c) return { title: 'مسألة قانونية' };
   const url = `https://ammar-muslim.github.io/nasaq-law/cases/${slug}/`;
   return {
     title: c.title,
@@ -33,8 +33,8 @@ export default async function CasePage({ params }) {
     return (
       <section className="section">
         <div className="wrap">
-          <h1 className="display d2">الملف غير موجود.</h1>
-          <p className="lede">ربما تغيّر الرابط. <Link href="/cases" className="link-u">ارجع إلى الملفات</Link>.</p>
+          <h1 className="display d2">المسألة غير موجودة.</h1>
+          <p className="lede">ربما تغيّر الرابط. <Link href="/cases" className="link-u">ارجع إلى المسائل القانونية</Link>.</p>
         </div>
       </section>
     );
@@ -43,10 +43,10 @@ export default async function CasePage({ params }) {
   return (
     <>
       <PageHead
-        eyebrow={`ملف ${String(i + 1).padStart(2, '0')} · ${c.sector}`}
+        eyebrow={`مسألة ${String(i + 1).padStart(2, '0')} · ${c.sector}`}
         title={c.title}
         lede={c.summary}
-        meta={[['نوع المثال', 'سيناريو توضيحي'], ['المدة', 'تختلف بحسب الوقائع'], ['الغرض', 'شرح منهج الفحص']]}
+        meta={[[ 'المجال', c.sector ], [ 'المدة', c.duration ], [ 'محاور الفحص', c.size ]]}
       />
 
       <section style={{ paddingBottom: 'clamp(2rem,4vw,3rem)' }}>
@@ -67,7 +67,7 @@ export default async function CasePage({ params }) {
               </ul>
             </div>
             <div>
-              <span className="eyebrow eyebrow-ar">حدود المثال</span>
+              <span className="eyebrow eyebrow-ar">اعتبارات مهمة</span>
               <ul className="price-list price-list--no" style={{ marginTop: '.8rem' }}>
                 {c.limits.map((d) => <li key={d}>{d}</li>)}
               </ul>
@@ -76,22 +76,21 @@ export default async function CasePage({ params }) {
 
           <div className="case-nav" style={{ marginTop: 'clamp(1.6rem,4vw,2.6rem)' }}>
             {prev ? (
-              <Link href={`/cases/${prev.slug}`} className="link-u">← الملف السابق: {prev.title}</Link>
-            ) : <Link href="/cases" className="link-u">← كل الملفات</Link>}
+              <Link href={`/cases/${prev.slug}`} className="link-u">← المسألة السابقة: {prev.title}</Link>
+            ) : <Link href="/cases" className="link-u">← كل المسائل</Link>}
             {next ? (
-              <Link href={`/cases/${next.slug}`} className="link-u">الملف التالي: {next.title} ←</Link>
-            ) : <Link href="/cases" className="link-u">كل الملفات ←</Link>}
+              <Link href={`/cases/${next.slug}`} className="link-u">المسألة التالية: {next.title} ←</Link>
+            ) : <Link href="/cases" className="link-u">كل المسائل ←</Link>}
           </div>
-
           <p className="small" style={{ marginTop: '1.6rem', maxWidth: '62ch', color: 'var(--fg-45)' }}>
-            يوضح هذا السيناريو أسئلة الفحص والمستندات التي قد تكون ذات صلة. تختلف المعالجة والنتيجة بحسب الوقائع والأنظمة والجهة المختصة.
+            تُحدد المعالجة والخيارات بعد مراجعة المستندات والوقائع والأنظمة ذات الصلة.
           </p>
         </div>
       </section>
 
       <CtaBand
-        title={<>مسألتك تشبه<br />أحد هذه الملفات؟</>}
-        text="في المكالمة الأولى نقول بصراحة إن كان لدينا ما يفيدك، أو أن الأفضل لك جهة أخرى."
+        title={<>هل تواجه مسألة<br />تحتاج إلى فحص؟</>}
+        text="ابدأ بوصف الوقائع المتاحة، ثم نحدد المعلومات اللازمة قبل الاتفاق على نطاق العمل."
       />
     </>
   );
