@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PageHead from '../../components/PageHead';
 import CtaBand from '../../components/CtaBand';
 import Marquee from '../../components/Marquee';
-import { site, stats, principles, quotes } from '../../lib/site';
+import { site, principles } from '../../lib/site';
 import { offices, awards, timeline, whyus } from '../../lib/firm';
 import { team } from '../../lib/team';
 
