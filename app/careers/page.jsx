@@ -2,10 +2,10 @@ import PageHead from '../../components/PageHead';
 
 export const metadata = {
   title: 'التعاون المهني',
-  description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.',
+  description: 'لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/careers/' },
-  openGraph: { title: 'التعاون المهني — نَسَق', description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.', url: 'https://ammar-muslim.github.io/nasaq-law/careers/', type: 'website' },
-  twitter: { card: 'summary', title: 'التعاون المهني — نَسَق', description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.' },
+  openGraph: { title: 'التعاون المهني — نَسَق', description: 'لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي.', url: 'https://ammar-muslim.github.io/nasaq-law/careers/', type: 'website' },
+  twitter: { card: 'summary', title: 'التعاون المهني — نَسَق', description: 'لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي.' },
 };
 
 export default function CareersPage() {
@@ -13,9 +13,9 @@ export default function CareersPage() {
     <>
       <PageHead
         eyebrow="التعاون المهني"
-        title={<>فرص العمل،<br />تُعلن عند اعتمادها.</>}
-        lede="تُضاف الوظائف والتدريب بعد اعتماد الاحتياج الفعلي، وتحديد المسؤوليات والمتطلبات وطريقة التقديم."
-        meta={[[ 'الفرص الحالية', 'لا توجد فرص معلنة' ], [ 'المقر', 'جدة — بيانات قيد الاعتماد' ], [ 'حالة الصفحة', 'نموذج تجريبي' ]]}
+        title={<>التعاون المهني،<br />وفق الاحتياج.</>}
+        lede="تُعلن الفرص المهنية عند توفر احتياج محدد، مع توضيح المسؤوليات والمتطلبات وآلية التقديم."
+        meta={[[ 'الفرص الحالية', 'لا توجد فرص منشورة' ], [ 'المجال', 'التعاون المهني' ]]}
       />
       <section style={{ paddingBottom: 'clamp(3rem,7vw,5rem)' }}>
         <div className="wrap">
@@ -23,7 +23,7 @@ export default function CareersPage() {
             <span className="eyebrow eyebrow-ar">التحديثات</span>
             <h2 className="d3" style={{ margin: '.8rem 0' }}>لا توجد وظائف معلنة حاليًا.</h2>
             <p className="lede" style={{ margin: 0 }}>
-              هذه المساحة مخصصة للإعلان عن فرص مهنية معتمدة فقط. لن تُعرض مسميات أو شروط توظيف افتراضية على أنها شواغر حقيقية.
+              يمكن متابعة هذه الصفحة لمعرفة أي فرص مهنية جديدة عند الإعلان عنها.
             </p>
           </div>
         </div>
