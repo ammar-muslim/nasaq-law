@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, img, stats, principles, steps } from '../lib/site';
+import { site, stats, principles, steps } from '../lib/site';
 import { services } from '../lib/services';
 import { cases } from '../lib/cases';
 import { team } from '../lib/team';
@@ -48,10 +48,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <figure className="hero__figure" data-parallax="0.03" data-clip>
-            <img src={img('hero.jpg')} alt="مبنى إداري في جدة بضوء النهار" width="1400" height="1000" fetchPriority="high" decoding="async" />
-            <figcaption className="hero__cap">جدة · حي الروضة</figcaption>
-          </figure>
+          <div className="hero__signature" aria-label="نَسَق — منهج واضح في العمل القانوني">
+            <span className="hero__signature-mark" aria-hidden="true">ن</span>
+            <span className="hero__signature-copy"><b>منهج واضح. نطاق مكتوب.</b><small>LEGAL COUNSEL · JEDDAH</small></span>
+            <span className="hero__signature-index" aria-hidden="true">01 / 03</span>
+          </div>
 
           <div className="hero__scroll">
             <i aria-hidden="true" />
