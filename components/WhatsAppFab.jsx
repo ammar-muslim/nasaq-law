@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import { site } from '../lib/site';
 
-const DEFAULT_MSG = 'مرحبًا، أريد الاستفسار عن خدمة قانونية تناسب مسألة تخص عملي أو منشأتي. ما المعلومات المطلوبة للبدء؟';
+const DEFAULT_MSG = 'مرحبًا، أرغب في الاستفسار عن خدمات نَسَق للمحاماة في جدة.';
 
 export default function WhatsAppFab() {
   const id = useId();
