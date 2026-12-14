@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, stats, principles, steps } from '../lib/site';
+import { site, principles, steps } from '../lib/site';
 import { services } from '../lib/services';
 import { cases } from '../lib/cases';
 import { team } from '../lib/team';
