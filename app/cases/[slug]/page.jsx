@@ -2,23 +2,30 @@ import Link from 'next/link';
 import PageHead from '../../../components/PageHead';
 import CtaBand from '../../../components/CtaBand';
 import { cases, caseBySlug } from '../../../lib/cases';
+import { site } from '../../../lib/site';
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const c = caseBySlug(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const c = caseBySlug(slug);
   if (!c) return { title: 'ملف' };
+  const url = `https://ammar-muslim.github.io/nasaq-law/cases/${slug}/`;
   return {
     title: c.title,
     description: c.summary,
+    alternates: { canonical: url },
+    openGraph: { title: `${c.title} — ${site.name}`, description: c.summary, url, type: 'article' },
+    twitter: { card: 'summary', title: `${c.title} — ${site.name}`, description: c.summary },
   };
 }
 
-export default function CasePage({ params }) {
-  const c = caseBySlug(params.slug);
-  const i = cases.findIndex((x) => x.slug === params.slug);
+export default async function CasePage({ params }) {
+  const { slug } = await params;
+  const c = caseBySlug(slug);
+  const i = cases.findIndex((x) => x.slug === slug);
   const prev = cases[i - 1];
   const next = cases[i + 1];
 
