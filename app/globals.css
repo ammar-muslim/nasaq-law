@@ -730,3 +730,6 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
 @media(max-width:1080px){.hero__portrait{max-height:240px;aspect-ratio:16/7}.page-head__bg{width:70vw;height:70vw;opacity:.08}}
 @media(max-width:720px){.hero__portrait{aspect-ratio:16/8;max-height:190px}.hero__portrait .hero__cap{font-size:.58rem;bottom:.55rem;inset-inline-start:.55rem}.page-head{padding-top:calc(var(--header-h) + 1.8rem)}.page-head__grid{grid-template-columns:1fr}.page-head .display{line-height:1.35}}
 @media(prefers-reduced-motion:reduce){.hero__portrait img{animation:none!important;transform:none!important}}
+
+.nasaq-demo-ribbon{position:relative;z-index:70;padding:.42rem 1rem;background:var(--ink-2);color:var(--fg-70);border-bottom:1px solid var(--line);text-align:center;font-size:10px;line-height:1.6}
+@media(max-width:720px){.nasaq-demo-ribbon{font-size:9px;padding:.4rem .65rem}}
