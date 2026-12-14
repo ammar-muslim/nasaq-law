@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = team.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = p.role;
+  const title = p.name;
   const description = `${p.focus} — نموذج تعريفي تجريبي، تُضاف بيانات المحامي بعد اعتمادها.`;
   const url = `https://ammar-muslim.github.io/nasaq-law/team/${slug}/`;
   return {
@@ -36,8 +36,8 @@ export default async function PersonPage({ params }) {
         <div className="page-head__bg" aria-hidden="true" />
         <div className="wrap page-head__grid">
           <div>
-            <span className="eyebrow">{p.role}</span>
-            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }} data-reveal>{p.role}</h1>
+            <span className="eyebrow">مسار مهني — نموذج تجريبي</span>
+            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }} data-reveal>{p.name}</h1>
             <p className="lede" data-reveal>{p.focus}</p>
           </div>
           <dl className="page-head__facts" data-reveal>
