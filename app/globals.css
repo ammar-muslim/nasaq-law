@@ -637,3 +637,34 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
 @media(prefers-reduced-motion:reduce){.wa-preview-shell,.wa-fab,.wa-preview-card{transition:none}}
 
 .wa-preview-shell:not(.is-in){transform:translateY(140%);opacity:0;pointer-events:none}
+
+/* Nasaq message router — kinetic black/lime console, intentionally unlike Fawaz and Mizan */
+.wa-preview-shell{z-index:110!important}
+.wa-fab{display:flex!important;align-items:center!important;gap:10px!important;min-height:58px!important;padding:7px 15px 7px 8px!important;border:1px solid rgba(216,255,62,.65)!important;border-radius:12px 28px 12px 28px!important;background:#d8ff3e!important;color:#0a0a0a!important;box-shadow:0 16px 42px rgba(0,0,0,.32)!important}
+.wa-fab:hover{background:#edff9c!important;color:#0a0a0a!important;transform:translateY(-3px) rotate(-1deg)!important}
+.wa-fab__icon{width:40px!important;height:40px!important;border-radius:10px!important;background:#0a0a0a!important;color:#d8ff3e!important}
+.wa-fab__icon svg{display:block!important;stroke:currentColor!important}
+.wa-fab__label{display:grid!important;gap:0!important;font-size:12px!important;line-height:1.2!important;font-weight:800!important;color:#0a0a0a!important;text-align:start!important}
+.wa-fab__label small{font:8px 'Space Mono',monospace!important;letter-spacing:.14em!important;color:rgba(10,10,10,.55)!important}
+.wa-fab__plus{display:grid!important;place-items:center!important;width:21px!important;height:21px!important;border:1px solid rgba(10,10,10,.35)!important;border-radius:50%!important;font:15px 'Space Mono',monospace!important}
+.wa-preview-card{width:min(360px,calc(100vw - 32px))!important;border:1px solid rgba(216,255,62,.45)!important;border-radius:6px 22px 6px 22px!important;background:#111!important;color:#ededed!important;box-shadow:0 26px 75px rgba(0,0,0,.5)!important}
+.wa-preview-head{background:#d8ff3e!important;color:#0a0a0a!important;padding:1rem 1.05rem!important}
+.wa-preview-head b{font-size:.88rem!important;color:#0a0a0a!important}
+.wa-preview-head small{font:8px 'Space Mono',monospace!important;letter-spacing:.08em!important;color:rgba(10,10,10,.58)!important}
+.wa-preview-avatar{border-radius:8px!important;background:#0a0a0a!important;color:#d8ff3e!important}
+.wa-preview-head button{color:#0a0a0a!important}
+.wa-preview-body{background:linear-gradient(145deg,#171717,#0d0d0d)!important;padding:1rem!important}
+.wa-preview-date{justify-self:start!important;background:transparent!important;color:#d8ff3e!important;font:9px 'Space Mono',monospace!important;letter-spacing:.1em!important;padding:0!important}
+.wa-preview-options{display:grid!important;gap:6px!important}
+.wa-preview-options button{display:flex!important;align-items:center!important;gap:10px!important;min-height:42px!important;padding:.55rem .7rem!important;border:1px solid rgba(237,237,230,.16)!important;border-radius:4px!important;background:#1b1b1b!important;color:#ededed!important;text-align:start!important;font-size:.78rem!important;cursor:pointer!important;transition:background .25s,border-color .25s,transform .25s!important}
+.wa-preview-options button span{font:9px 'Space Mono',monospace!important;color:#d8ff3e!important}
+.wa-preview-options button i{margin-inline-start:auto!important;color:#d8ff3e!important;font-style:normal!important}
+.wa-preview-options button:hover,.wa-preview-options button.is-selected{background:#29311a!important;border-color:#d8ff3e!important;transform:translateX(-3px)!important;color:#fff!important}
+.wa-preview-bubble{justify-self:stretch!important;max-width:none!important;margin-top:10px!important;border:1px solid rgba(216,255,62,.24)!important;border-radius:4px 14px 4px 14px!important;background:#20251a!important;color:#ededed!important}
+.wa-preview-bubble small{font:8px 'Space Mono',monospace!important;letter-spacing:.08em!important;color:#d8ff3e!important}
+.wa-preview-note{color:rgba(237,237,230,.58)!important}
+.wa-preview-action{border-radius:4px 14px 4px 14px!important;background:#d8ff3e!important;color:#0a0a0a!important;font-weight:800!important}
+.wa-preview-action:hover{background:#edff9c!important;color:#0a0a0a!important}
+.wa-preview-shell:not(.is-in){transform:translateY(140%)!important}
+@media(max-width:720px){.wa-preview-shell{inset-inline-start:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}.wa-preview-card{width:min(350px,calc(100vw - 24px))!important}}
+@media(prefers-reduced-motion:reduce){.wa-preview-options button,.wa-fab{transition:none!important}}
