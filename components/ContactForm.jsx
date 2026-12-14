@@ -15,7 +15,7 @@ export default function ContactForm() {
   function handleSubmit(event) {
     event.preventDefault();
     const message = [
-      'استفسار جديد من موقع نَسَق التجريبي',
+      'استفسار من موقع نَسَق للمحاماة',
       `الاسم: ${name || 'غير مذكور'}`,
       `البريد: ${email || 'غير مذكور'}`,
       `الموضوع: ${topic}`,
