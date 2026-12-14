@@ -81,7 +81,7 @@ export default function WhatsAppFab() {
         aria-expanded={open}
         aria-controls={id}
         aria-label="معاينة رسالة واتساب"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpen(true)}
       >
         <span className="wa-fab__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
