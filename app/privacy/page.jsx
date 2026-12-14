@@ -4,6 +4,9 @@ import { site } from '../../lib/site';
 export const metadata = {
   title: 'الخصوصية في النموذج التجريبي',
   description: 'توضيح لطريقة تعامل نموذج نَسَق التجريبي مع البيانات قبل اعتماد سياسة الخصوصية النهائية.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/privacy/' },
+  openGraph: { title: 'الخصوصية في النموذج التجريبي — نَسَق', description: 'توضيح لطريقة تعامل نموذج نَسَق التجريبي مع البيانات قبل اعتماد سياسة الخصوصية النهائية.', url: 'https://ammar-muslim.github.io/nasaq-law/privacy/', type: 'website' },
+  twitter: { card: 'summary', title: 'الخصوصية في النموذج التجريبي — نَسَق', description: 'توضيح لطريقة تعامل نموذج نَسَق التجريبي مع البيانات قبل اعتماد سياسة الخصوصية النهائية.' },
 };
 
 const sections = [
