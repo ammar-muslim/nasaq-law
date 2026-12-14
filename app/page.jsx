@@ -19,7 +19,7 @@ export default function HomePage() {
         <div className="wrap hero__inner">
           <div className="hero__grid">
             <div className="hero__col">
-              <span className="eyebrow">NASAQ — JEDDAH</span>
+              <span className="eyebrow">NASAQ — JEDDAH · LEGAL COUNSEL</span>
               <h1 className="display d1 hero__title">
                 <span className="hero__line"><span style={{ '--i': 0 }}>قانون بلا</span></span>
                 <span className="hero__line"><span style={{ '--i': 1 }}>مفاجآت<span className="accent">.</span></span></span>
@@ -27,6 +27,7 @@ export default function HomePage() {
             </div>
 
             <div className="hero__col hero__col--side">
+              <figure className="hero__figure hero__portrait" data-reveal><img src="https://images.pexels.com/photos/34171662/pexels-photo-34171662.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="مشهد أعمال لرجل بزي خليجي تقليدي، صورة تمثيلية وليست عضوًا في المكتب" fetchPriority="high" /><figcaption className="hero__cap">صورة تمثيلية · بيئة الأعمال في المنطقة</figcaption></figure>
               <p className="lede">{site.intro}</p>
               <div className="hero__cta">
                 <Link href="/contact" className="btn btn--solid">احجز مكالمة ٢٠ دقيقة <span className="arr">←</span></Link>
