@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap two-col">
           <div className="prose" data-reveal>
-            <h2 style={{ marginTop: 0 }}>لماذا بدأ المكتب</h2>
+            <h2 style={{ marginTop: 0 }}>لماذا هذا المنهج</h2>
             <p>
               تواجه المنشآت الصغيرة مسائل قانونية متكررة: عقد يحتاج إلى مراجعة، أو اتفاق شراكة يحتاج إلى تنظيم، أو إجراء عمل يحتاج إلى توثيق. تحتاج هذه المسائل إلى قراءة دقيقة للوقائع والوثائق، وتحديد الخيارات والالتزامات قبل اتخاذ القرار.
             </p>
