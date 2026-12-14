@@ -8,7 +8,7 @@ import { team } from '../../lib/team';
 
 export const metadata = {
   title: 'المكتب',
-  description: 'نموذج تعريفي لمكتب محاماة؛ تُستكمل بيانات الفريق والمقر والاعتمادات بعد التحقق.',
+  description: 'منهج نَسَق في تقديم الخدمات القانونية وتنظيم نطاق التكليف والمخرجات.',
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <PageHead
         eyebrow="المكتب"
         title={<>منهج واضح،<br />ونطاق مكتوب.</>}
-        lede="نموذج تعريفي لمكتب محاماة يوضح طريقة عرض الخدمات وآلية العمل. تُستكمل البيانات التعريفية بعد اعتمادها من المكتب."
+        lede="نَسَق للمحاماة — منهج يربط فهم الوقائع بالمشورة العملية ونطاق العمل الواضح."
         meta={[['المدينة', 'جدة'], ['العنوان', 'قيد الاعتماد'], ['الفريق', 'بيانات قيد الاستكمال'], ['المجالات', 'حسب نطاق المكتب']]}
       />
 
@@ -26,14 +26,14 @@ export default function AboutPage() {
           <div className="prose" data-reveal>
             <h2 style={{ marginTop: 0 }}>لماذا بدأ المكتب</h2>
             <p>
-              تواجه المنشآت الصغيرة مسائل قانونية متكررة: عقد يحتاج إلى مراجعة، أو اتفاق شراكة يحتاج إلى تنظيم، أو إجراء عمل يحتاج إلى توثيق. يوضح هذا النموذج كيف يمكن عرض هذه الاحتياجات ضمن خدمات قانونية مفهومة.
+              تواجه المنشآت الصغيرة مسائل قانونية متكررة: عقد يحتاج إلى مراجعة، أو اتفاق شراكة يحتاج إلى تنظيم، أو إجراء عمل يحتاج إلى توثيق. تحتاج هذه المسائل إلى قراءة دقيقة للوقائع والوثائق، وتحديد الخيارات والالتزامات قبل اتخاذ القرار.
             </p>
             <p>
               يركز التصور المقترح للمكتب على وضوح نطاق التكليف والأتعاب والمخرجات قبل بدء العمل، مع شرح موجز للوثائق والالتزامات.
             </p>
             <h2>كيف نعمل</h2>
             <p>
-              تبدأ آلية العمل المقترحة بفهم المسألة والمستندات المتاحة، ثم تحديد مدى ملاءمة الخدمة وإرسال عرض يوضح النطاق والمخرجات والأتعاب قبل البدء.
+              تبدأ آلية العمل بفهم المسألة والمستندات المتاحة، ثم تحديد مدى ملاءمة الخدمة وإرسال عرض يوضح النطاق والمخرجات والأتعاب قبل البدء.
             </p>
           </div>
 
@@ -78,33 +78,32 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="sec-head">
             <div className="sec-head__r">
-              <span className="eyebrow">العنوان</span>
-              <h2 className="display d2" data-reveal>بيانات المكتب،<br />وفريق العمل.</h2>
+              <span className="eyebrow">مجالات العمل</span>
+              <h2 className="display d2" data-reveal>مسارات قانونية<br />تغطي احتياج المنشأة.</h2>
             </div>
-            <Link href="/contact" className="link-u">احجز زيارة <span>←</span></Link>
+            <Link href="/services" className="link-u">استعرض الخدمات <span>←</span></Link>
           </div>
           <div className="offices">
-            {offices.map((o, i) => (
+            {team.map((o, i) => (
               <div className="office" key={o.city} data-reveal style={{ '--i': i }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="d3">{o.city}</span>
-                  <span className="tag">{o.tag}</span>
+                  <span className="d3">{o.name}</span>
+                  <span className="tag">مجال تخصص</span>
                 </div>
-                <p className="small" style={{ margin: 0 }}>{o.address}</p>
-                <p className="small" style={{ margin: 0, color: 'var(--fg-45)' }}>{o.hours}</p>
-                <p className="small" style={{ margin: 0, color: 'var(--fg-45)' }}>{o.note}</p>
+                <p className="small" style={{ margin: 0 }}>{o.focus}</p>
+                <Link href={`/team/${o.slug}`} className="link-u">تفاصيل المسار <span>←</span></Link>
               </div>
             ))}
           </div>
           <p className="small" style={{ marginTop: '1.4rem', color: 'var(--fg-45)' }}>
-            الفريق: {team.map((p) => p.name).join(' · ')} — <Link href="/team" className="link-u">البروفايلات <span>←</span></Link>
+            <Link href="/team" className="link-u">استعرض مسارات العمل <span>←</span></Link>
           </p>
         </div>
       </section>
 
       <CtaBand
         title={<>تعرّف على منهج<br />العمل قبل التكليف.</>}
-        text="تُحدد آلية التواصل ونطاق التكليف والأتعاب بعد اعتماد بيانات المكتب."
+        text="تُحدد آلية التواصل ونطاق التكليف والأتعاب كتابةً قبل بدء العمل."
       />
     </>
   );
