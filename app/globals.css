@@ -823,8 +823,9 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
 .btn--solid{background:var(--lime)!important;border-color:var(--lime)!important;color:#172018!important}
 .btn--solid:hover{background:var(--lime-hover)!important;border-color:var(--lime-hover)!important;color:#172018!important}
 .hero{
-  min-height:0!important;height:auto!important;
-  padding-block:clamp(.65rem,1.4vh,1.05rem)!important;
+  min-height:100svh!important;height:auto!important;
+  padding-top:calc(var(--header-h) + clamp(.55rem,1.1vh,.9rem))!important;
+  padding-bottom:clamp(.65rem,1.4vh,1.05rem)!important;
   overflow:hidden!important
 }
 .hero__inner{min-height:0!important;padding-block:0!important;justify-content:center!important}
