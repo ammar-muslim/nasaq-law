@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const p = team.find((x) => x.slug === slug);
   if (!p) return {};
   const title = p.name;
-  const description = `${p.focus} — نموذج تعريفي تجريبي، تُضاف بيانات المحامي بعد اعتمادها.`;
+  const description = `${p.focus} — مجالات العمل والخدمات القانونية.`;
   const url = `https://ammar-muslim.github.io/nasaq-law/team/${slug}/`;
   return {
     title,
@@ -36,13 +36,13 @@ export default async function PersonPage({ params }) {
         <div className="page-head__bg" aria-hidden="true" />
         <div className="wrap page-head__grid">
           <div>
-            <span className="eyebrow">مسار مهني — نموذج تجريبي</span>
+            <span className="eyebrow">مجال العمل</span>
             <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }} data-reveal>{p.name}</h1>
             <p className="lede" data-reveal>{p.focus}</p>
           </div>
           <dl className="page-head__facts" data-reveal>
-            <div className="page-head__fact"><dt>الخبرة</dt><dd>{p.years}</dd></div>
-            <div className="page-head__fact"><dt>اللغات</dt><dd>{p.langs}</dd></div>
+            <div className="page-head__fact"><dt>الموضوعات</dt><dd>{p.focus.split('،')[0]}</dd></div>
+            <div className="page-head__fact"><dt>النطاق</dt><dd>بحسب طبيعة التكليف</dd></div>
             <div className="page-head__fact"><dt>المجال</dt><dd>{p.focus.split('،')[0]}</dd></div>
           </dl>
         </div>
@@ -54,14 +54,12 @@ export default async function PersonPage({ params }) {
             <p>{p.bio}</p>
             <h2>ما يتولاه في الملفات</h2>
             <p>{p.detail}</p>
-            <h2>قبل نَسَق</h2>
-            <p>{p.prior}</p>
           </div>
 
           <aside className="detail-aside" data-reveal>
             <div className="card">
               <span className="eyebrow eyebrow-ar">تواصل مباشر</span>
-              <p className="small" style={{ marginTop: '.8rem' }}>المكالمة الأولى مع من سيتولى الملف، لا مع موظف استقبال.</p>
+              <p className="small" style={{ marginTop: '.8rem' }}>ابدأ بملخص المسألة، وسنوضح المعلومات اللازمة لفهمها وتحديد نطاق العمل.</p>
               <div style={{ display: 'grid', gap: '.5rem', marginTop: '.9rem' }}>
                 <Link href="/contact" className="btn btn--solid" style={{ justifyContent: 'center' }}>احجز مكالمة <span className="arr">←</span></Link>
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn" style={{ justifyContent: 'center' }}>واتساب</a>
@@ -85,7 +83,7 @@ export default async function PersonPage({ params }) {
 
       <CtaBand
         title={<>ابدأ من مسألة<br />واحدة واضحة.</>}
-        text="عشرون دقيقة تكفي لنعرف إن كنا مناسبين للمسألة، وما الخطوة التالية إن لم نكن."
+        text="تختلف الخطوة التالية بحسب طبيعة المسألة والوقائع والمستندات المتاحة."
       />
     </>
   );
