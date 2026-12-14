@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { site } from '../lib/site';
 
 const topics = ['تأسيس شركة', 'مراجعة عقد', 'علاقات عمل', 'امتثال وحماية بيانات', 'علامة تجارية', 'مطالبة أو نزاع', 'أمر آخر'];
 
@@ -9,89 +10,45 @@ export default function ContactForm() {
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState(topics[0]);
   const [body, setBody] = useState('');
-  const [sent, setSent] = useState(false);
 
-  if (sent) {
-    return (
-      <div className="contact-form card form-done" role="status">
-        <span className="eyebrow eyebrow-ar">تم</span>
-        <p className="form-done__t">وصلتنا رسالتك، {name || 'وشكرًا'}.</p>
-        <p className="small" style={{ margin: 0, color: 'var(--sand-65)', lineHeight: 1.9 }}>
-          نراجعها ونرد على {email || 'بريدك'} خلال يوم عمل واحد. إن كانت المسألة عاجلة، واتساب أسرع من
-          البريد.
-        </p>
-        <button
-          type="button"
-          className="btn btn--sm"
-          style={{ justifySelf: 'start' }}
-          onClick={() => {
-            setSent(false);
-            setName('');
-            setEmail('');
-            setBody('');
-          }}
-        >
-          إرسال رسالة أخرى
-        </button>
-      </div>
-    );
+  function handleSubmit(event) {
+    event.preventDefault();
+    const message = [
+      'استفسار جديد من موقع نَسَق التجريبي',
+      `الاسم: ${name || 'غير مذكور'}`,
+      `البريد: ${email || 'غير مذكور'}`,
+      `الموضوع: ${topic}`,
+      `التفاصيل: ${body || 'لا توجد تفاصيل إضافية'}`,
+    ].join('\\n');
+    const whatsappUrl = `${site.whatsapp.split('?')[0]}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   }
 
   return (
-    <form
-      className="contact-form card"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form className="contact-form card" onSubmit={handleSubmit}>
       <div className="field">
         <label htmlFor="name">الاسم</label>
-        <input
-          id="name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="اسمك أو اسم المنشأة"
-          autoComplete="name"
-        />
+        <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسمك أو اسم المنشأة" autoComplete="name" required />
       </div>
       <div className="field">
-        <label htmlFor="email">البريد</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="البريد الذي نرد عليه"
-          autoComplete="email"
-          required
-        />
+        <label htmlFor="email">البريد الإلكتروني (اختياري)</label>
+        <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="البريد الذي يمكن الرد عليه" autoComplete="email" />
       </div>
       <div className="field">
         <label htmlFor="topic">الموضوع</label>
         <select id="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
-          {topics.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
+          {topics.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
       </div>
       <div className="field">
         <label htmlFor="msg">وصف قصير</label>
-        <textarea
-          id="msg"
-          rows={5}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          placeholder="ما الذي حدث، وما تحتاجه منا، وما المستندات المتوفرة."
-        />
+        <textarea id="msg" rows={5} value={body} onChange={(e) => setBody(e.target.value)} placeholder="ما الذي حدث، وما الذي تحتاجه، وما المستندات المتوفرة." required />
       </div>
       <button type="submit" className="btn btn--solid" style={{ width: '100%', justifyContent: 'center' }}>
-        إرسال <span className="arr">←</span>
+        متابعة عبر واتساب <span className="arr">←</span>
       </button>
-      <p className="small" style={{ margin: 0, color: 'var(--sand-45)', lineHeight: 1.8 }}>
-        نستخدم بياناتك للرد على هذا الاستفسار فقط، ولا نشاركها مع أي جهة أخرى.
+      <p className="small" style={{ margin: 0, lineHeight: 1.8 }}>
+        لن تُرسل البيانات إلى خادم الموقع؛ ستُفتح رسالة واتساب لتراجعها بنفسك قبل إرسالها.
       </p>
     </form>
   );
