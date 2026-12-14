@@ -53,7 +53,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Marquee items={['نطاق مكتوب', 'سعر معلوم', 'مذكرة شرح', 'رد خلال يوم عمل', 'ملف مرتب']} label="مبادئ" lime />
+      <Marquee items={['نطاق مكتوب', 'سعر معلوم', 'مذكرة شرح', 'تواصل منظم', 'ملف مرتب']} label="مبادئ" lime />
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
