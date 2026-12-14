@@ -20,7 +20,7 @@ export default function ContactForm() {
       `البريد: ${email || 'غير مذكور'}`,
       `الموضوع: ${topic}`,
       `التفاصيل: ${body || 'لا توجد تفاصيل إضافية'}`,
-    ].join('\\n');
+    ].join('\n');
     const whatsappUrl = `${site.whatsapp.split('?')[0]}?text=${encodeURIComponent(message)}`;
     setFallbackUrl(whatsappUrl);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
