@@ -27,7 +27,7 @@ export default function ContactPage() {
 
           <div style={{ display: 'grid', gap: '1rem' }}>
             <div className="card aside-card">
-              <span className="eyebrow eyebrow-ar">المكتب الرئيسي</span>
+              <span className="eyebrow eyebrow-ar">المدينة</span>
               <p style={{ margin: 0, fontWeight: 600, lineHeight: 1.7 }}>{site.address}</p>
               <p className="small" style={{ margin: 0 }}>{site.hours} · {site.hoursNote}</p>
               <div className="rule" style={{ margin: '.4rem 0' }} />
