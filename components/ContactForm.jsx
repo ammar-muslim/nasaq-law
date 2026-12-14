@@ -30,7 +30,7 @@ export default function ContactForm() {
     <form className="contact-form card" onSubmit={handleSubmit}>
       <div className="field">
         <label htmlFor="name">الاسم</label>
-        <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسمك أو اسم المنشأة" autoComplete="name" required />
+        <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسمك أو اسم المنشأة" autoComplete="name" required minLength={2} />
       </div>
       <div className="field">
         <label htmlFor="email">البريد الإلكتروني (اختياري)</label>
@@ -44,7 +44,7 @@ export default function ContactForm() {
       </div>
       <div className="field">
         <label htmlFor="msg">وصف قصير</label>
-        <textarea id="msg" rows={5} value={body} onChange={(e) => setBody(e.target.value)} placeholder="ما الذي حدث، وما الذي تحتاجه، وما المستندات المتوفرة." required />
+        <textarea id="msg" rows={5} value={body} onChange={(e) => setBody(e.target.value)} placeholder="ما الذي حدث، وما الذي تحتاجه، وما المستندات المتوفرة." required minLength={20} maxLength={2000} />
       </div>
       <button type="submit" className="btn btn--solid" style={{ width: '100%', justifyContent: 'center' }}>
         متابعة عبر واتساب <span className="arr">←</span>
