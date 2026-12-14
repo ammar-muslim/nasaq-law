@@ -45,6 +45,7 @@ export default function RootLayout({ children }) {
         <div className="grain" aria-hidden="true" />
         <div className="progress" aria-hidden="true" />
         <Header />
+        <div className="nasaq-demo-ribbon" role="note">نموذج عرض تجريبي · تُعتمد بيانات المكتب والفريق والعناوين والنتائج قبل الاستخدام التجاري.</div>
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFab />
