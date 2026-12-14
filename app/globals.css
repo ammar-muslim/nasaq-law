@@ -635,3 +635,5 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
 .wa-preview-action:hover{background:#1c5146;color:#fff}
 @media(max-width:720px){.wa-preview-shell{inset-inline-start:1rem;bottom:max(1rem,env(safe-area-inset-bottom))}.wa-preview-card{width:min(340px,calc(100vw - 32px))}}
 @media(prefers-reduced-motion:reduce){.wa-preview-shell,.wa-fab,.wa-preview-card{transition:none}}
+
+.wa-preview-shell:not(.is-in){transform:translateY(140%);opacity:0;pointer-events:none}
