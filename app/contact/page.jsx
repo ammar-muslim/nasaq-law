@@ -6,6 +6,9 @@ import { offices } from '../../lib/firm';
 export const metadata = {
   title: 'تواصل',
   description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/contact/' },
+  openGraph: { title: 'تواصل — نَسَق', description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.', url: 'https://ammar-muslim.github.io/nasaq-law/contact/', type: 'website' },
+  twitter: { card: 'summary', title: 'تواصل — نَسَق', description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.' },
 };
 
 export default function ContactPage() {
