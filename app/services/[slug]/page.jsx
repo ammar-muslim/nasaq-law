@@ -12,7 +12,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: s.title, description: s.excerpt };
+  const url = `https://ammar-muslim.github.io/nasaq-law/services/${slug}/`;
+  return {
+    title: s.title,
+    description: s.excerpt,
+    alternates: { canonical: url },
+    openGraph: { title: `${s.title} — ${site.name}`, description: s.excerpt, url, type: 'website' },
+    twitter: { card: 'summary', title: `${s.title} — ${site.name}`, description: s.excerpt },
+  };
 }
 
 function Body({ lines = [] }) {
