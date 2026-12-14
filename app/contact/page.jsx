@@ -1,14 +1,13 @@
 import PageHead from '../../components/PageHead';
 import ContactForm from '../../components/ContactForm';
 import { site } from '../../lib/site';
-import { offices } from '../../lib/firm';
 
 export const metadata = {
   title: 'تواصل',
-  description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.',
+  description: 'تواصل مع نَسَق بشأن خدمات الشركات والعقود والمنازعات والامتثال.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/contact/' },
-  openGraph: { title: 'تواصل — نَسَق', description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.', url: 'https://ammar-muslim.github.io/nasaq-law/contact/', type: 'website' },
-  twitter: { card: 'summary', title: 'تواصل — نَسَق', description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.' },
+  openGraph: { title: 'تواصل — نَسَق', description: 'تواصل مع نَسَق بشأن خدمات الشركات والعقود والمنازعات والامتثال.', url: 'https://ammar-muslim.github.io/nasaq-law/contact/', type: 'website' },
+  twitter: { card: 'summary', title: 'تواصل — نَسَق', description: 'تواصل مع نَسَق بشأن خدمات الشركات والعقود والمنازعات والامتثال.' },
 };
 
 export default function ContactPage() {
@@ -48,24 +47,22 @@ export default function ContactPage() {
               <ol className="small" style={{ margin: '.4rem 0 0', paddingInlineStart: '1.1rem', display: 'grid', gap: '.5rem' }}>
                 <li>يُفتح واتساب برسالة مُعدة من البيانات التي أدخلتها.</li>
                 <li>راجع نص الرسالة وأرسله بنفسك؛ لن تُرسل البيانات تلقائيًا.</li>
-                <li>هذه آلية توضيحية في النموذج، وتُعتمد خطوات الاستجابة الفعلية قبل إطلاق الموقع.</li>
+                <li>بعد استلام الرسالة، تُراجع المعلومات الأولية وتُحدد الخطوة التالية بحسب طبيعة المسألة.</li>
               </ol>
             </div>
           </div>
         </div>
 
         <div className="wrap" style={{ marginTop: 'clamp(2rem,5vw,3.4rem)' }}>
-          <span className="eyebrow" style={{ marginBottom: '1.2rem', display: 'inline-flex' }}>المكاتب</span>
+          <span className="eyebrow" style={{ marginBottom: '1.2rem', display: 'inline-flex' }}>مجالات العمل</span>
           <div className="offices">
-            {offices.map((o, i) => (
+            {team.map((o, i) => (
               <div className="office" key={o.city} data-reveal style={{ '--i': i }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="d3">{o.city}</span>
-                  <span className="tag">{o.tag}</span>
+                  <span className="d3">{o.name}</span>
+                  <span className="tag">مجال تخصص</span>
                 </div>
-                <p className="small" style={{ margin: 0 }}>{o.address}</p>
-                <p className="small" style={{ margin: 0, color: 'var(--fg-45)' }}>{o.hours}</p>
-                <p className="small" style={{ margin: 0, color: 'var(--fg-45)' }}>{o.note}</p>
+                <p className="small" style={{ margin: 0 }}>{o.focus}</p>
               </div>
             ))}
           </div>
