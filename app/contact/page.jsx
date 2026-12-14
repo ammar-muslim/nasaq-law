@@ -5,7 +5,7 @@ import { offices } from '../../lib/firm';
 
 export const metadata = {
   title: 'تواصل',
-  description: 'احجز مكالمة عشرين دقيقة، أو أرسل وصفًا قصيرًا لمسألتك. جدة، حي الروضة، شارع الأمير سلطان.',
+  description: 'أرسل وصفًا أوليًا للمسألة، وتُستكمل بيانات المكتب والمواعيد بعد اعتمادها.',
 };
 
 export default function ContactPage() {
@@ -13,9 +13,9 @@ export default function ContactPage() {
     <>
       <PageHead
         eyebrow="تواصل"
-        title={<>مكالمة عشرون دقيقة،<br />وقرار تعرفه بعدها.</>}
-        lede="احجز مكالمة أو اكتب وصفًا قصيرًا لما تحتاجه. نرد خلال يوم عمل واحد، ولو كانت المسألة خارج نطاق عملنا نرشدك إلى جهة أنسب."
-        meta={[['المكتب', 'جدة · حي الروضة'], ['الوسيلة', 'واتساب أو بريد'], ['المكالمة', '٢٠ دقيقة'], ['الرد', 'خلال يوم عمل']]}
+        title={<>ابدأ بوصف المسألة،<br />ونحدد الخطوة التالية.</>}
+        lede="اكتب وصفًا أوليًا لما تحتاجه. تُحدد المواعيد وآلية الرد بعد اعتماد بيانات المكتب."
+        meta={[['المدينة', 'جدة'], ['العنوان', 'قيد الاعتماد'], ['الوسيلة', 'واتساب أو بريد'], ['المواعيد', 'بتأكيد مسبق']]}
       />
 
       <section style={{ paddingBottom: 'clamp(2.4rem,5vw,4rem)' }}>
@@ -30,16 +30,15 @@ export default function ContactPage() {
               <div className="rule" style={{ margin: '.4rem 0' }} />
               <div className="kv"><dt>بريد</dt><dd><a href={site.emailHref}>{site.email}</a></dd></div>
               <div className="kv"><dt>واتساب</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">رسالة جاهزة</a></dd></div>
-              <div className="kv"><dt>الإحداثيات</dt><dd style={{ fontSize: '.8rem', color: 'var(--fg-45)' }}>{site.coords}</dd></div>
             </div>
 
-            <div className="card map-card">
+            {site.mapEmbed ? <div className="card map-card">
               <iframe src={site.mapEmbed} title="موقع المكتب على الخريطة" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               <div className="map-card__foot">
-                <span>حي الروضة · شارع الأمير سلطان</span>
+                <span>جدة · الموقع قيد الاعتماد</span>
                 <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-u">افتح في الخرائط <span>←</span></a>
               </div>
-            </div>
+            </div> : null}
 
             <div className="card aside-card">
               <span className="eyebrow eyebrow-ar">ماذا يحدث بعد الإرسال</span>
