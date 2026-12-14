@@ -10,6 +10,7 @@ export default function ContactForm() {
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState(topics[0]);
   const [body, setBody] = useState('');
+  const [fallbackUrl, setFallbackUrl] = useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -21,6 +22,7 @@ export default function ContactForm() {
       `التفاصيل: ${body || 'لا توجد تفاصيل إضافية'}`,
     ].join('\\n');
     const whatsappUrl = `${site.whatsapp.split('?')[0]}?text=${encodeURIComponent(message)}`;
+    setFallbackUrl(whatsappUrl);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   }
 
@@ -50,6 +52,7 @@ export default function ContactForm() {
       <p className="small" style={{ margin: 0, lineHeight: 1.8 }}>
         لن تُرسل البيانات إلى خادم الموقع؛ ستُفتح رسالة واتساب لتراجعها بنفسك قبل إرسالها.
       </p>
+      {fallbackUrl ? <p className="small" role="status" style={{ margin: 0 }}>إذا لم تُفتح واتساب تلقائيًا، <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="link-u">افتح الرسالة من هنا</a>.</p> : null}
     </form>
   );
 }
