@@ -3,6 +3,9 @@ import PageHead from '../../components/PageHead';
 export const metadata = {
   title: 'التعاون المهني',
   description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/careers/' },
+  openGraph: { title: 'التعاون المهني — نَسَق', description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.', url: 'https://ammar-muslim.github.io/nasaq-law/careers/', type: 'website' },
+  twitter: { card: 'summary', title: 'التعاون المهني — نَسَق', description: 'صفحة تعريفية تجريبية للتعاون المهني. لا توجد وظائف أو فرص تدريب معلنة حاليًا.' },
 };
 
 export default function CareersPage() {
