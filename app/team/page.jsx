@@ -4,7 +4,7 @@ import CtaBand from '../../components/CtaBand';
 import { team } from '../../lib/team';
 
 export const metadata = {
-  title: 'الفريق',
+  title: 'المسارات القانونية',
   description: 'مجالات العمل القانونية في الشركات والعقود والمنازعات والامتثال.',
 };
 
