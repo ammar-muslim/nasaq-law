@@ -12,7 +12,16 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = team.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.role} — ${p.focus}` };
+  const title = p.role;
+  const description = `${p.focus} — نموذج تعريفي تجريبي، تُضاف بيانات المحامي بعد اعتمادها.`;
+  const url = `https://ammar-muslim.github.io/nasaq-law/team/${slug}/`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} — ${site.name}`, description, url, type: 'profile' },
+    twitter: { card: 'summary', title: `${title} — ${site.name}`, description },
+  };
 }
 
 export default async function PersonPage({ params }) {
@@ -28,7 +37,7 @@ export default async function PersonPage({ params }) {
         <div className="wrap page-head__grid">
           <div>
             <span className="eyebrow">{p.role}</span>
-            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }} data-reveal>{p.name}</h1>
+            <h1 className="display d2" style={{ margin: '1.1rem 0 1.2rem' }} data-reveal>{p.role}</h1>
             <p className="lede" data-reveal>{p.focus}</p>
           </div>
           <dl className="page-head__facts" data-reveal>
