@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { nav, site } from '../lib/site';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [stuck, setStuck] = useState(false);
@@ -45,6 +46,7 @@ export default function Header() {
           </nav>
 
           <div className="header__cta">
+            <ThemeToggle />
             <Link href="/contact" className="btn btn--solid btn--sm">
               احجز مكالمة <span className="arr">←</span>
             </Link>
@@ -56,7 +58,7 @@ export default function Header() {
       </header>
 
       <div className={`sheet${open ? ' is-open' : ''}`} role="dialog" aria-modal="true" aria-label="القائمة">
-        <button className="sheet__close" onClick={() => setOpen(false)}>إغلاق</button>
+        <div className="sheet__tools"><ThemeToggle /><button className="sheet__close" onClick={() => setOpen(false)}>إغلاق</button></div>
         {nav.map((item) => (
           <Link key={item.href} href={item.href}>{item.label}</Link>
         ))}
