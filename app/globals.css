@@ -920,3 +920,10 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
  .steps .step[data-nasaq-step]{transform:none!important;transition:none!important}
  .wa-fab,.wa-preview-card{transition:none!important}
 }
+
+@media(min-width:901px) and (max-width:1080px){
+ .hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;gap:1rem!important}
+ .hero__title{font-size:clamp(2.55rem,4.2vw,3.45rem)!important}
+ .hero__focus-panel{padding:1rem!important}
+ .hero__focus-list>div{min-height:36px!important}
+}
