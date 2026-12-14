@@ -39,7 +39,7 @@ export default function CasePage({ params }) {
         eyebrow={`ملف ${String(i + 1).padStart(2, '0')} · ${c.sector}`}
         title={c.title}
         lede={c.summary}
-        meta={[['الحجم', c.size], ['المدة', c.duration], ['البيانات', 'بلا أسماء']]}
+        meta={[['نوع المثال', 'سيناريو افتراضي'], ['المدة', 'تختلف بحسب الوقائع'], ['الغرض', 'شرح منهج الفحص']]}
       />
 
       <section style={{ paddingBottom: 'clamp(2rem,4vw,3rem)' }}>
@@ -54,13 +54,13 @@ export default function CasePage({ params }) {
         <div className="wrap">
           <div className="step-detail" data-reveal>
             <div>
-              <span className="eyebrow eyebrow-ar">ما عملناه</span>
+              <span className="eyebrow eyebrow-ar">ما قد يشمله الفحص</span>
               <ul className="price-list" style={{ marginTop: '.8rem' }}>
                 {c.did.map((d) => <li key={d}>{d}</li>)}
               </ul>
             </div>
             <div>
-              <span className="eyebrow eyebrow-ar">ما لم نفعله</span>
+              <span className="eyebrow eyebrow-ar">حدود المثال</span>
               <ul className="price-list price-list--no" style={{ marginTop: '.8rem' }}>
                 {c.limits.map((d) => <li key={d}>{d}</li>)}
               </ul>
@@ -77,7 +77,7 @@ export default function CasePage({ params }) {
           </div>
 
           <p className="small" style={{ marginTop: '1.6rem', maxWidth: '62ch', color: 'var(--fg-45)' }}>
-            الملف معروض بموافقة صاحبه وبإخفاء كل ما يمكن أن يعرّف به. التفاصيل كما وردت في مستندات الملف، ولم تُعدّل للعرض.
+            هذا سيناريو افتراضي لأغراض التوضيح فقط، ولا يمثل ملف عميل أو واقعة أو نتيجة حقيقية.
           </p>
         </div>
       </section>
