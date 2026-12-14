@@ -34,9 +34,9 @@ export default function HomePage() {
                 <Link href="/services" className="btn">استعرض المجالات</Link>
               </div>
               <div className="hero__stats">
-                <span className="chip"><b>٨</b> مجالات محددة النطاق</span>
-                <span className="chip"><b>٣</b> مكاتب</span>
-                <span className="chip">رد خلال يوم عمل</span>
+                <span className="chip">نطاق عمل واضح</span>
+                <span className="chip">أتعاب متفق عليها</span>
+                <span className="chip">تسليم منظم</span>
               </div>
               <div className="hero__clarity" aria-label="خطوات بدء العمل">
                 <span className="hero__clarity-label">كيف يبدأ العمل؟</span>
@@ -72,20 +72,6 @@ export default function HomePage() {
       </section>
 
       <Marquee items={services.map((s) => s.title)} label="مجالات العمل" />
-
-      <section className="section" aria-label="أرقام المكتب">
-        <div className="wrap">
-          <div className="figures" data-reveal>
-            {stats.map((s) => (
-              <div className="figure" key={s.t}>
-                <div className="figure__n"><span data-count={s.n}>٠</span><em>{s.suffix}</em></div>
-                <div className="figure__t">{s.t}</div>
-                <div className="figure__d">{s.d}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="section" id="services">
         <div className="wrap">
@@ -131,10 +117,10 @@ export default function HomePage() {
           <div className="sec-head">
             <div className="sec-head__r">
               <span className="eyebrow">02 — الملفات</span>
-              <h2 className="display d2" data-reveal>ثلاثة ملفات،<br />وما انتهت إليه.</h2>
+              <h2 className="display d2" data-reveal>ثلاثة سيناريوهات،<br />وطريقة فحصها.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              بلا أسماء عملاء وبلا أرقام ملفات: نوع المسألة، وحجمها، ومدتها، والنتيجة.
+              أمثلة افتراضية لشرح منهج الفحص القانوني، ولا تمثل قضايا حقيقية أو نتائج حققها المكتب.
             </p>
           </div>
 
@@ -184,10 +170,10 @@ export default function HomePage() {
           <div className="sec-head">
             <div className="sec-head__r">
               <span className="eyebrow">04 — الفريق</span>
-              <h2 className="display d2" data-reveal>أربعة أشخاص،<br />ومجال لكل واحد.</h2>
+              <h2 className="display d2" data-reveal>مسارات عمل واضحة،<br />وفريق يُعرّف بكفاءة.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '34ch' }} data-reveal>
-              من يبدأ ملفك هو من ينهيه. تعرف من تتحدث معه ومجال عمله قبل المكالمة.
+              تُضاف أسماء المحامين ودرجاتهم وخبراتهم بعد اعتماد بيانات المكتب.
             </p>
           </div>
 
@@ -233,33 +219,6 @@ export default function HomePage() {
                 <span className="link-u" style={{ alignSelf: 'start', marginTop: '.4rem' }}>اقرأ المقال <span>←</span></span>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="proof" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ display: 'grid', gap: 'clamp(1.6rem,4vw,3rem)' }}>
-          <div>
-            <span className="eyebrow" style={{ marginBottom: '1.2rem', display: 'inline-flex' }}>06 — اعتمادات وتصنيفات</span>
-            <div className="awards">
-              {awards.map((aw, i) => (
-                <div className="award" key={aw.t} data-reveal style={{ '--i': i }}>
-                  <span className="award__y">{aw.y}</span>
-                  <span className="award__t">{aw.t}</span>
-                  <span className="award__b">{aw.b}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="eyebrow" style={{ marginBottom: '1rem', display: 'inline-flex' }}>07 — القطاعات التي نعمل معها</span>
-            <div className="clients">
-              {clients.map((c) => <span className="client-chip" key={c}>{c}</span>)}
-            </div>
-            <p className="small" style={{ marginTop: '.9rem', color: 'var(--fg-45)' }}>
-              نعرض القطاعات لا أسماء العملاء. أسماء الملفات وأرقامها لا تُنشر.
-            </p>
           </div>
         </div>
       </section>
