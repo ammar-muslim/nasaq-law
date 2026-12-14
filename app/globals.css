@@ -668,3 +668,49 @@ html,body{background:var(--ink);color:var(--fg);transition:background-color .35s
 .wa-preview-shell:not(.is-in){transform:translateY(140%)!important}
 @media(max-width:720px){.wa-preview-shell{inset-inline-start:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}.wa-preview-card{width:min(350px,calc(100vw - 24px))!important}}
 @media(prefers-reduced-motion:reduce){.wa-preview-options button,.wa-fab{transition:none!important}}
+
+
+/* Nasaq — photographic editorial hero and page-heading refinement */
+.hero__portrait{
+  width:100%;max-height:clamp(150px,22vh,220px);aspect-ratio:16/7;
+  margin:0 0 .2rem;border-radius:4px 28px 4px 28px;
+  border:1px solid var(--line-2);box-shadow:var(--theme-shadow);
+}
+.hero__portrait img{
+  transform:scale(1.035);object-position:center 34%;
+  filter:saturate(.78) contrast(1.06);
+  animation:nasaqPhotoDrift 17s ease-in-out infinite alternate;
+}
+.hero__portrait:hover img{animation-play-state:paused;transform:scale(1.13) translateX(-1%)}
+@keyframes nasaqPhotoDrift{
+  0%{transform:scale(1.035) translate3d(1%,.3%,0)}
+  100%{transform:scale(1.12) translate3d(-1.3%,-.4%,0)}
+}
+.hero__portrait .hero__cap{
+  background:rgba(12,18,13,.78);color:#f4f2ea;
+  border:1px solid rgba(244,242,234,.2);backdrop-filter:blur(8px);
+}
+.page-head{isolation:isolate}
+.page-head__bg{
+  width:min(48vw,620px);height:min(48vw,620px);inset-inline-end:-8vw;top:-5vw;
+  background:
+   linear-gradient(135deg,rgba(244,242,234,.05),rgba(32,37,29,.08)),
+   url("https://images.pexels.com/photos/34171662/pexels-photo-34171662.jpeg?auto=compress&cs=tinysrgb&w=1200") center 35%/cover;
+  opacity:.11;filter:saturate(.45) blur(0);border-radius:4px 34px 4px 34px;
+  mask-image:linear-gradient(135deg,#000 0%,transparent 85%);
+}
+.page-head__grid{align-items:center}
+.page-head .display{line-height:1.25;max-width:18ch}
+.page-head .lede{max-width:58ch}
+@media(max-width:1080px){
+ .hero__portrait{max-height:240px;aspect-ratio:16/7}
+ .page-head__bg{width:70vw;height:70vw;opacity:.08}
+}
+@media(max-width:720px){
+ .hero__portrait{aspect-ratio:16/8;max-height:190px}
+ .hero__portrait .hero__cap{font-size:.58rem;bottom:.55rem;inset-inline-start:.55rem}
+ .page-head{padding-top:calc(var(--header-h) + 1.8rem)}
+ .page-head__grid{grid-template-columns:1fr}
+ .page-head .display{line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){.hero__portrait img{animation:none!important;transform:none!important}}
