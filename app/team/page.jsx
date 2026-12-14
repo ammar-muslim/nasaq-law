@@ -5,7 +5,7 @@ import { team } from '../../lib/team';
 
 export const metadata = {
   title: 'الفريق',
-  description: 'مسارات تخصصية مقترحة. تُضاف أسماء المحامين ودرجاتهم وخبراتهم بعد التحقق واعتماد المكتب.',
+  description: 'مجالات العمل القانونية في الشركات والعقود والمنازعات والامتثال.',
 };
 
 export default function TeamPage() {
@@ -13,8 +13,8 @@ export default function TeamPage() {
     <>
       <PageHead
         eyebrow="الفريق"
-        title={<>مسارات تخصصية،<br />وبيانات مهنية قيد الاعتماد.</>}
-        lede="تعرض هذه الصفحة مجالات العمل المقترحة فقط. تُضاف أسماء المحامين ودرجاتهم المهنية وسيرهم الذاتية بعد اعتمادها."
+        title={<>تخصصات قانونية،<br />ومسارات عمل واضحة.</>}
+        lede="تعرّف إلى مجالات العمل التي تغطيها نَسَق، والموضوعات الأساسية التي يتناولها كل مسار."
         meta={[['الأسماء', 'قيد الاعتماد'], ['الدرجات المهنية', 'تُضاف بعد التحقق'], ['المجالات', 'أربعة مسارات']]}
       />
 
@@ -29,11 +29,10 @@ export default function TeamPage() {
                   <span className="person__role" style={{ display: 'block' }}>{p.role}</span>
                 </span>
                 <span className="person__meta">
-                  <span className="tag">{p.years}</span>
-                  <span className="tag">{p.langs}</span>
                   <span className="tag">{p.focus.split('،')[0]}</span>
+                  <span className="tag">{p.focus.split('،')[1] || p.focus}</span>
                 </span>
-                <span className="person__go">البروفايل ←</span>
+                <span className="person__go">تفاصيل المسار ←</span>
               </Link>
             ))}
           </div>
@@ -42,7 +41,7 @@ export default function TeamPage() {
 
       <CtaBand
         title={<>اعرف نطاق<br />المسار المناسب لك.</>}
-        text="تُضاف بيانات المسؤول عن كل تكليف بعد اعتماد الفريق وتحديد نطاق الخدمات."
+        text="ابدأ بملخص المسألة، وسيتضح المسار القانوني الأقرب وما يلزم لفحصها."
       />
     </>
   );
