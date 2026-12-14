@@ -5,7 +5,7 @@ import { cases } from '../../lib/cases';
 
 export const metadata = {
   title: 'الملفات',
-  description: 'ثلاثة ملفات موثقة بلا أسماء: نوع النزاع، وحجمه، ومدته، والنتيجة.',
+  description: 'أمثلة افتراضية تشرح طريقة فحص المسائل القانونية، ولا تمثل ملفات عملاء أو نتائج فعلية.',
 };
 
 export default function CasesPage() {
@@ -13,8 +13,8 @@ export default function CasesPage() {
     <>
       <PageHead
         eyebrow="الملفات"
-        title={<>ما حدث فعلًا،<br />بلا أسماء.</>}
-        lede="لا ننشر أسماء عملاء ولا أرقام ملفات. ننشر ما يهم من يقرأ: نوع المسألة، وحجمها، وكم أخذت من وقت، وكيف انتهت."
+        title={<>أمثلة افتراضية،<br />لفهم طريقة الفحص.</>}
+        lede="السيناريوهات التالية لأغراض العرض والتوضيح فقط. لا تمثل قضايا حقيقية أو نتائج حققها المكتب."
         meta={[['الملفات', '٣'], ['المدة', '٤ – ٧ أسابيع'], ['البيانات', 'بلا أسماء']]}
       />
 
@@ -43,7 +43,7 @@ export default function CasesPage() {
               </div>
 
               <div style={{ marginTop: '1rem' }}>
-                <span className="eyebrow eyebrow-ar">ما عملناه</span>
+                <span className="eyebrow eyebrow-ar">ما قد يشمله الفحص</span>
                 <ul style={{ listStyle: 'none', margin: '.8rem 0 0', padding: 0, display: 'grid', gap: '.5rem' }}>
                   {c.did.map((d) => (
                     <li key={d} style={{ display: 'flex', gap: '.5rem', fontSize: '.9rem', color: 'var(--fg-70)' }}>
@@ -60,7 +60,7 @@ export default function CasesPage() {
           ))}
 
           <p className="small" style={{ maxWidth: '62ch', color: 'var(--fg-45)' }}>
-            الملفات معروضة بموافقة أصحابها وبإخفاء ما يمكن أن يعرّف بهم. الأرقام كما وردت في مستندات كل ملف، ولم تُعدّل للعرض.
+            هذه أمثلة افتراضية وليست ملفات عملاء. تُستبدل بمحتوى موثق ومعتمد قبل استخدام الموقع كموقع فعلي للمكتب.
           </p>
 
           <div>
