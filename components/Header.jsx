@@ -20,6 +20,12 @@ export default function Header() {
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event) => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+  useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [open]);
