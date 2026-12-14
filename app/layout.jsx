@@ -7,7 +7,7 @@ import WhatsAppFab from '../components/WhatsAppFab';
 import { site } from '../lib/site';
 
 export const metadata = {
-  metadataBase: new URL('https://ammar-muslim.github.io'),
+  metadataBase: new URL('https://ammar-muslim.github.io/nasaq-law/'),
   title: {
     default: `${site.full} — ${site.line}`,
     template: `%s — ${site.name}`,
@@ -19,6 +19,7 @@ export const metadata = {
     description: site.intro,
     type: 'website',
     locale: 'ar_SA',
+    url: 'https://ammar-muslim.github.io/nasaq-law/',
   },
   robots: { index: false, follow: false, nocache: true },
 };
