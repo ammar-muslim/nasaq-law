@@ -403,3 +403,55 @@ body.motion-ready [data-clip]:not(.is-in){clip-path:inset(0 0 100% 0);transition
  .footer-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.hero__figure img{transform:none!important}}
+
+
+/* Nasaq hero correction: independent editorial signature, no unrelated location photo */
+:root{--header-h:76px}
+.site-header{position:sticky;top:0;z-index:50;min-height:var(--header-h);background:rgba(15,23,31,.94);backdrop-filter:blur(18px) saturate(140%)}
+.hero{min-height:calc(100svh - var(--header-h));padding:clamp(1.2rem,3vh,2.2rem) 0 clamp(1.5rem,3vh,2.5rem)!important;overflow:hidden}
+.hero__inner{padding-top:0!important;padding-bottom:0!important;display:flex;flex-direction:column;justify-content:center;min-height:inherit}
+.hero__grid{margin-top:0!important;gap:clamp(1.5rem,4vw,4rem)!important;align-items:center}
+.hero__title{line-height:1.22!important;padding-block:.12em .2em!important}
+.hero__col--side{padding-top:0!important}
+.hero__cta{margin-top:1.3rem!important}
+.hero__stats{margin-top:1.2rem!important}
+.hero__signature{position:relative;display:flex;align-items:center;gap:1.1rem;margin-top:clamp(2rem,5vh,3.5rem);padding:1.1rem 1.3rem;border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(216,255,62,.045),transparent 75%);overflow:hidden}
+.hero__signature:before{content:"";position:absolute;inset-inline-start:0;top:0;width:3px;height:100%;background:var(--lime);transform-origin:top;animation:nasaqRule .9s .3s both}
+.hero__signature-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;border:1px solid rgba(216,255,62,.5);border-radius:50%;font-family:var(--f-display);font-size:1.6rem;color:var(--lime);animation:nasaqOrbit 12s linear infinite}
+.hero__signature-copy{display:grid;gap:.2rem}
+.hero__signature-copy b{font-size:.95rem;font-weight:650;color:var(--fg)}
+.hero__signature-copy small{font:10px var(--f-mono);letter-spacing:.14em;color:var(--fg-45)}
+.hero__signature-index{margin-inline-start:auto;font:11px var(--f-mono);letter-spacing:.12em;color:var(--lime)}
+.hero__scroll{margin-top:1.2rem!important}
+@keyframes nasaqRule{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes nasaqOrbit{to{transform:rotate(360deg)}}
+@keyframes nasaqHeroText{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero__col>*{animation:nasaqHeroText .85s cubic-bezier(.2,.75,.25,1) both}
+.hero__col>*:nth-child(2){animation-delay:.1s}
+.hero__col--side>*:nth-child(1){animation-delay:.15s}
+.hero__col--side>*:nth-child(2){animation-delay:.25s}
+.hero__col--side>*:nth-child(3){animation-delay:.35s}
+.hero__signature{animation:nasaqHeroText 1s .42s both}
+.nav__link{font-family:var(--f-body)!important;font-weight:650!important;letter-spacing:0!important}
+.nav__link:after{height:2px}
+@media(min-width:1081px){
+ .hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)!important}
+ .hero__signature{max-width:74%;margin-inline-start:auto}
+}
+@media(max-width:1080px){
+ .hero{min-height:auto!important;padding-block:1.4rem 2rem!important}
+ .hero__inner{min-height:0}
+ .hero__signature{margin-top:1.5rem}
+}
+@media(max-width:720px){
+ .hero{padding-block:1rem 1.5rem!important}
+ .hero__grid{gap:1rem!important}
+ .hero__title{line-height:1.3!important}
+ .hero__signature{padding:.9rem .75rem;gap:.7rem;margin-top:1.4rem}
+ .hero__signature-mark{width:40px;height:40px}
+ .hero__signature-copy b{font-size:.82rem}
+ .hero__signature-copy small{font-size:8px}
+ .hero__signature-index{font-size:9px}
+ .hero__scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero__col>*,.hero__signature,.hero__signature-mark{animation:none!important}}
