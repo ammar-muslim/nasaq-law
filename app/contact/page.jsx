@@ -1,6 +1,7 @@
 import PageHead from '../../components/PageHead';
 import ContactForm from '../../components/ContactForm';
 import { site } from '../../lib/site';
+import { team } from '../../lib/team';
 
 export const metadata = {
   title: 'تواصل',
