@@ -140,7 +140,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ marginTop: '1.8rem' }}>
-            <Link href="/cases" className="link-u">كل الملفات <span>←</span></Link>
+            <Link href="/cases" className="link-u">كل السيناريوهات <span>←</span></Link>
           </div>
         </div>
       </section>
@@ -203,7 +203,7 @@ export default function HomePage() {
               <span className="eyebrow">05 — مقالات</span>
               <h2 className="display d2" data-reveal>ما نكتبه،<br />وما نراه في الملفات.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '32ch' }} data-reveal>مقالات من عملنا اليومي، لا من نشرات قانونية عامة.</p>
+            <p className="lede" style={{ maxWidth: '32ch' }} data-reveal>مقالات توعوية تشرح مسائل قانونية متكررة بلغة واضحة.</p>
           </div>
 
           <div className="posts">
