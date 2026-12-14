@@ -37,7 +37,7 @@ export default function ContactPage() {
             {site.mapEmbed ? <div className="card map-card">
               <iframe src={site.mapEmbed} title="موقع المكتب على الخريطة" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               <div className="map-card__foot">
-                <span>جدة · الموقع قيد الاعتماد</span>
+                <span>جدة، المملكة العربية السعودية</span>
                 <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-u">افتح في الخرائط <span>←</span></a>
               </div>
             </div> : null}
