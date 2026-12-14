@@ -245,7 +245,7 @@ export default function HomePage() {
 
       <CtaBand
         title={<>قرار واحد<br />تعرفه قبل البدء.</>}
-        text="مكالمة عشرون دقيقة، ثم ورقة نطاق وسعر مكتوبة. لا يبدأ أي عمل قبل موافقتك عليها."
+        text="فهم أولي للمسألة، ثم عرض مكتوب يوضح النطاق والمخرجات والأتعاب قبل البدء."
       />
 
       <Marquee items={principles.map((p) => p.t)} label="مبادئ العمل" reverse lime />
