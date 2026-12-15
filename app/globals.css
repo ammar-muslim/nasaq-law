@@ -1414,3 +1414,9 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
     padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Mobile footer clearance for the floating WhatsApp action */
+@media(max-width:900px){
+  footer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+  main{padding-bottom:24px}
+}
