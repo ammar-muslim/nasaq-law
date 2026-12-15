@@ -1324,7 +1324,7 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
 }
 .marquee:hover .marquee__track,.marquee:focus .marquee__track,
 .marquee:focus-within .marquee__track{animation-play-state:paused!important}
-@keyframes nasaq-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes nasaq-marquee{from{translate:0 0}to{translate:-50% 0}}
 @media(max-width:480px){
   .marquee__track,.marquee--rev .marquee__track{gap:1.35rem!important;padding-inline:1rem!important}
   .marquee__group{gap:1.35rem}
@@ -1372,7 +1372,7 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
   max-width:none!important;
   justify-content:flex-start!important;
   animation:nasaq-marquee 36s linear infinite!important;
-  will-change:transform;
+  will-change:translate;
 }
 .marquee.marquee--ticker:hover .marquee__track,
 .marquee.marquee--ticker:focus-within .marquee__track{
@@ -1399,7 +1399,6 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
     min-width:0!important;
     max-width:100%!important;
     justify-content:center!important;
-    transform:none!important;
     will-change:auto;
   }
   .marquee.marquee--ticker .marquee__group{
