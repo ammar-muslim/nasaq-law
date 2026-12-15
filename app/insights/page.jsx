@@ -6,6 +6,7 @@ import { articles } from '../../lib/articles';
 export const metadata = {
   title: 'مقالات',
   description: 'مقالات من عملنا اليومي: العقود، وعلاقات العمل، وحماية البيانات، وقرارات التأسيس.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/insights/' },
 };
 
 export default function InsightsPage() {

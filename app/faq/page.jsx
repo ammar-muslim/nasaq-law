@@ -6,6 +6,7 @@ import { faqs } from '../../lib/faqs';
 export const metadata = {
   title: 'أسئلة شائعة',
   description: 'أسئلة تُسأل في أول مكالمة: المدة، واللائحة، والمستحقات، والأتعاب، والسرية.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/faq/' },
 };
 
 export default function FaqPage() {

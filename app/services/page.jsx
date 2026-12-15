@@ -6,6 +6,7 @@ import { services } from '../../lib/services';
 export const metadata = {
   title: 'المجالات',
   description: 'مجالات نَسَق القانونية: تأسيس الشركات، اتفاقيات الشركاء، العقود التجارية، علاقات العمل، الامتثال، العلامات التجارية، المطالبات، والمنازعات.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/services/' },
 };
 
 export default function ServicesPage() {

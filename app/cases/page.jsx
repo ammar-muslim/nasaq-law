@@ -6,6 +6,7 @@ import { cases } from '../../lib/cases';
 export const metadata = {
   title: 'المسائل القانونية',
   description: 'مجالات قانونية في الشركات والتوريد والعمل، مع توضيح عناصر الفحص والمستندات ذات الصلة.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/cases/' },
 };
 
 export default function CasesPage() {

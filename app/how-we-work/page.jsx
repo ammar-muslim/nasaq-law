@@ -8,6 +8,7 @@ import { stepDetail } from '../../lib/process';
 export const metadata = {
   title: 'كيف نعمل',
   description: 'منهج العمل في أربع خطوات: فهم المسألة، تحديد النطاق، التنفيذ، ثم التسليم وفق اتفاق التكليف.',
+  alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/how-we-work/' },
 };
 
 export default function HowWeWorkPage() {
