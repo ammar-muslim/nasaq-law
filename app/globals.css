@@ -1065,30 +1065,14 @@ html[data-theme="light"] :is(
 
 
 /* Nasaq measured live-fold corrections */
-html[data-theme="light"] .btn--ghost{
-  color:#172018;
-  background:#B7C58A;
-  border-color:#B7C58A;
-  box-shadow:none;
-}
-html[data-theme="light"] .btn--ghost:hover,
-html[data-theme="light"] .btn--ghost:focus-visible{
-  color:#172018;
-  background:#CBD5A8;
-  border-color:#CBD5A8;
-}
-html:not([data-theme="light"]) .btn--ghost{
-  color:#EEF2E4;
-  background:rgba(183,197,138,.12);
-  border-color:var(--lime);
-}
+html[data-theme="dark"] .btn--ghost{color:#eef2e4!important;background:rgba(183,197,138,.12)!important}
 .hero.hero--editorial{
   min-height:auto;
   padding-top:8px;
   padding-bottom:1.25rem;
 }
 .hero--editorial .hero__inner{
-  margin-top:calc(var(--header-h) + 28px);
+  margin-top:0;
   padding-top:0;
 }
 .hero--editorial .hero__editorial-content{
@@ -1109,5 +1093,5 @@ html:not([data-theme="light"]) .btn--ghost{
   margin-top:1rem;
 }
 @media(max-width:767px){
-  .hero--editorial .hero__inner{margin-top:calc(var(--header-h) + 24px)}
+  .hero--editorial .hero__inner{margin-top:0}
 }
