@@ -1062,3 +1062,52 @@ html[data-theme="light"] :is(
 /* Keep the two Nasaq headline lines stacked at every width */
 .hero--editorial .hero__line{display:block}
 .hero--editorial .hero__line>span{display:block}
+
+
+/* Nasaq measured live-fold corrections */
+html[data-theme="light"] .btn--ghost{
+  color:#172018;
+  background:#B7C58A;
+  border-color:#B7C58A;
+  box-shadow:none;
+}
+html[data-theme="light"] .btn--ghost:hover,
+html[data-theme="light"] .btn--ghost:focus-visible{
+  color:#172018;
+  background:#CBD5A8;
+  border-color:#CBD5A8;
+}
+html:not([data-theme="light"]) .btn--ghost{
+  color:#EEF2E4;
+  background:rgba(183,197,138,.12);
+  border-color:var(--lime);
+}
+.hero.hero--editorial{
+  min-height:auto;
+  padding-top:0;
+  padding-bottom:1.25rem;
+}
+.hero--editorial .hero__inner{
+  margin-top:calc(var(--header-h) + 28px);
+  padding-top:0;
+}
+.hero--editorial .hero__editorial-content{
+  width:100%;
+  max-width:none;
+  justify-items:stretch;
+}
+.hero--editorial .hero__title,
+.hero--editorial .hero__intro,
+.hero--editorial .hero__cta{
+  width:100%;
+}
+.hero--editorial .hero__data-rail{
+  margin-top:.9rem;
+}
+.hero--editorial .hero__signature{
+  width:100%;
+  margin-top:1rem;
+}
+@media(max-width:767px){
+  .hero--editorial .hero__inner{margin-top:calc(var(--header-h) + 24px)}
+}
