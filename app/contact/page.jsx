@@ -8,7 +8,7 @@ export const metadata = {
   description: 'تواصل مع نَسَق بشأن تأسيس الشركات أو العقود أو المنازعات أو الامتثال، ويُحدد لك نطاق التكليف والخطوة التالية قبل البدء.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/contact/' },
   openGraph: { title: 'تواصل — نَسَق', description: 'تواصل مع نَسَق بشأن تأسيس الشركات أو العقود أو المنازعات أو الامتثال، ويُحدد لك نطاق التكليف والخطوة التالية قبل البدء.', url: 'https://ammar-muslim.github.io/nasaq-law/contact/', type: 'website' },
-  twitter: { card: 'summary', title: 'تواصل — نَسَق', description: 'تواصل مع نَسَق بشأن تأسيس الشركات أو العقود أو المنازعات أو الامتثال، ويُحدد لك نطاق التكليف والخطوة التالية قبل البدء.' },
+  twitter: { card: 'summary', title: 'تواصل — نَسَق', description: 'تواصل مع نَسَق بشأن خدمات الشركات والعقود والمنازعات والامتثال.' },
 };
 
 export default function ContactPage() {
