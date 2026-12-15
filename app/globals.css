@@ -1452,3 +1452,24 @@ a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12
  main>section.section#how{padding-bottom:3.7rem!important}
  main>section.section#cases{padding-top:3.7rem!important}
 }
+
+
+/* Mobile WhatsApp preview: minimum 44px hit targets */
+@media(max-width:900px){
+  .wa-preview-head button{
+    position:relative;
+  }
+  .wa-preview-head button::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+  }
+  .wa-preview-options button{
+    position:relative;
+  }
+  .wa-preview-options button::after{
+    content:"";
+    position:absolute;
+    inset:-1px 0;
+  }
+}
