@@ -1433,3 +1433,8 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
   }
   .wa-preview-card:not(.is-open){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 }
+
+
+/* Expanded hit area for standalone underlined CTA links; visual layout unchanged. */
+a.link-u{position:relative}
+a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
