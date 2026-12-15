@@ -1105,7 +1105,6 @@ html[data-theme="dark"] .btn--ghost{color:#E7EBFA!important;background:rgba(126,
   max-width:100%!important;
   margin-inline:auto!important;
   padding:0!important;
-  transform:none!important;
   animation:none!important;
   box-sizing:border-box!important;
 }
@@ -1149,7 +1148,6 @@ html[data-theme="dark"] .btn--ghost{color:#E7EBFA!important;background:rgba(126,
   min-width:0!important;
   margin:0 auto!important;
   padding:0!important;
-  transform:none!important;
   animation:none!important;
   box-sizing:border-box!important;
 }
@@ -1374,7 +1372,6 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
   max-width:none!important;
   justify-content:flex-start!important;
   animation:nasaq-marquee 36s linear infinite!important;
-  transform:translateZ(0);
   will-change:transform;
 }
 .marquee.marquee--ticker:hover .marquee__track,
