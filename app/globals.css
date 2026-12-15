@@ -1350,3 +1350,10 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
     padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;
   }
 }
+
+
+/* Seamless ticker loop: each duplicated group has identical width and internal spacing. */
+.marquee__track,.marquee--rev .marquee__track{gap:0!important;padding:0!important}
+.marquee__group{padding-inline:1.25rem}
+@media(max-width:480px){.marquee__group{padding-inline:1rem}}
+@media(prefers-reduced-motion:reduce){.marquee__group{padding-inline:0}}
