@@ -1438,3 +1438,9 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
 /* Expanded hit area for standalone underlined CTA links; visual layout unchanged. */
 a.link-u{position:relative}
 a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
+
+/* Desktop-only correction for the measured 257px homepage section gap. */
+@media(min-width:1024px){
+ main>section.section#services{padding-bottom:clamp(2.8rem,4.8vw,4.8rem)!important}
+ main>section.section#how{padding-top:clamp(2.8rem,4.8vw,4.8rem)!important}
+}
