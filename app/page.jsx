@@ -9,6 +9,7 @@ import { awards, clients, whyus } from '../lib/firm';
 import Marquee from '../components/Marquee';
 import Scrolly from '../components/Scrolly';
 import CtaBand from '../components/CtaBand';
+export const metadata = { alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/' } };
 
 export default function HomePage() {
   return (
