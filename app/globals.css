@@ -1470,6 +1470,6 @@ a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12
   .wa-preview-options button::after{
     content:"";
     position:absolute;
-    inset:-1px 0;
+    inset:-2px 0;
   }
 }
