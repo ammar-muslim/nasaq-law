@@ -3,18 +3,48 @@ import {useEffect,useState} from 'react';
 
 export default function Scrolly({ steps, eyebrow = 'كيف نعمل' }) {
   const [active,setActive] = useState(0);
+  const [revealed,setRevealed] = useState([]);
   useEffect(() => {
     const nodes = [...document.querySelectorAll('[data-nasaq-step]')];
     if (!nodes.length) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setRevealed(nodes.map((_,index) => index));
+      return;
+    }
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = Number(entry.target.getAttribute('data-nasaq-step'));
+        setActive(index);
+        setRevealed(current => current.includes(index) ? current : [...current,index]);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = Number(entry.target.getAttribute('data-nasaq-step'));
+        setRevealed(current => current.includes(index) ? current : [...current,index]);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+
+    nodes.forEach(node => {
+      activeObserver.observe(node);
+      revealObserver.observe(node);
+    });
+
     let raf = 0;
     const update = () => {
       raf = 0;
-      const target = window.innerHeight * .44;
+      const target = window.innerHeight * .5;
       let nearest = 0;
       let distance = Infinity;
       nodes.forEach((node,index) => {
         const rect = node.getBoundingClientRect();
-        const center = rect.top + rect.height * .42;
+        const center = rect.top + rect.height * .5;
         const nextDistance = Math.abs(center - target);
         if (nextDistance < distance) { distance = nextDistance; nearest = index; }
       });
@@ -25,6 +55,8 @@ export default function Scrolly({ steps, eyebrow = 'كيف نعمل' }) {
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll);
     return () => {
+      activeObserver.disconnect();
+      revealObserver.disconnect();
       window.removeEventListener('scroll',onScroll);
       window.removeEventListener('resize',onScroll);
       if (raf) window.cancelAnimationFrame(raf);
@@ -52,12 +84,10 @@ export default function Scrolly({ steps, eyebrow = 'كيف نعمل' }) {
       <div className="steps">
         {steps.map((s,i) => (
           <article
-            className={`step${i === active ? ' is-on' : ''}`}
+            className={`step${revealed.includes(i)?' is-in':''}${i===active?' is-on':''}`}
             data-nasaq-step={i}
-            data-reveal
             data-side={i % 2 === 0 ? 'right' : 'left'}
             aria-current={i === active ? 'step' : undefined}
-            onMouseEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
             tabIndex={0}
             style={{'--i':i}}
