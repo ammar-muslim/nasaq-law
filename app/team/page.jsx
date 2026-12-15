@@ -5,7 +5,7 @@ import { team } from '../../lib/team';
 
 export const metadata = {
   title: 'المسارات القانونية',
-  description: 'مجالات العمل القانونية في الشركات والعقود والمنازعات والامتثال.',
+  description: 'مسارات العمل في نَسَق: الشركات والعقود وعلاقات العمل والامتثال والمنازعات، مع بيان ما يتولاه كل مسار في الملف.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/team/' },
 };
 
