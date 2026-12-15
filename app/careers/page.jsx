@@ -5,7 +5,7 @@ export const metadata = {
   description: 'فرص العمل والتدريب في نَسَق: لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي، وتُحدَّث هذه الصفحة عند توفر فرصة.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/careers/' },
   openGraph: { title: 'التعاون المهني — نَسَق', description: 'فرص العمل والتدريب في نَسَق: لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي، وتُحدَّث هذه الصفحة عند توفر فرصة.', url: 'https://ammar-muslim.github.io/nasaq-law/careers/', type: 'website' },
-  twitter: { card: 'summary', title: 'التعاون المهني — نَسَق', description: 'فرص العمل والتدريب في نَسَق: لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي، وتُحدَّث هذه الصفحة عند توفر فرصة.' },
+  twitter: { card: 'summary', title: 'التعاون المهني — نَسَق', description: 'لا توجد وظائف أو فرص تدريب منشورة في الوقت الحالي.' },
 };
 
 export default function CareersPage() {
