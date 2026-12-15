@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site, principles, steps } from '../lib/site';
+import { site, principles, steps, img } from '../lib/site';
 import { services } from '../lib/services';
 import { cases } from '../lib/cases';
 import { team } from '../lib/team';
@@ -36,6 +36,9 @@ export default function HomePage() {
               </div>
             </div>
             <aside className="hero__col hero__col--side hero__focus-panel">
+              <figure className="hero__portrait">
+                <img src={img('hero.jpg')} alt="" loading="eager" />
+              </figure>
               <span className="eyebrow eyebrow-ar">مجالات العمل</span>
               <h2 className="display d3">قراءة قانونية<br/>تبدأ من احتياجك.</h2>
               <p className="small">مسارات مترابطة تساعد المنشآت على تنظيم علاقاتها وقراراتها والتعامل مع المسائل القانونية بوضوح.</p>
