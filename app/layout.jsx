@@ -20,7 +20,9 @@ export const metadata = {
     type: 'website',
     locale: 'ar_SA',
     url: 'https://ammar-muslim.github.io/nasaq-law/',
+    images: [{ url: 'https://ammar-muslim.github.io/nasaq-law/images/band.jpg', width: 2000, height: 1333, alt: 'مبنى مكتبي حجري بواجهة زجاجية — مقر عمل نَسَق للمحاماة' }],
   },
+  twitter: { card: 'summary_large_image', title: `${site.full} — ${site.line}`, description: site.intro, images: ['https://ammar-muslim.github.io/nasaq-law/images/band.jpg'] },
   robots: { index: false, follow: false, nocache: true },
 };
 
