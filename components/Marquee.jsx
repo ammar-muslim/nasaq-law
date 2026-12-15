@@ -1,10 +1,18 @@
 export default function Marquee({ items, label, reverse = false, lime = false }) {
+  const renderItems = (copy) => items.map((t, i) => (
+    <span className="marquee__item" key={`${copy}-${t}-${i}`}>{t}</span>
+  ));
+
   return (
-    <div className={`marquee${reverse ? ' marquee--rev' : ''}${lime ? ' marquee--lime' : ''}`} aria-label={label || undefined}>
+    <div
+      className={`marquee${reverse ? ' marquee--rev' : ''}${lime ? ' marquee--lime' : ''}`}
+      role="region"
+      aria-label={label || 'شريط متحرك'}
+      tabIndex={0}
+    >
       <div className="marquee__track">
-        {items.map((t, i) => (
-          <span className="marquee__item" key={`${t}-${i}`}>{t}</span>
-        ))}
+        <div className="marquee__group">{renderItems('primary')}</div>
+        <div className="marquee__group" aria-hidden="true">{renderItems('duplicate')}</div>
       </div>
     </div>
   );
