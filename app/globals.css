@@ -999,3 +999,35 @@ html[data-theme="light"] :is(
     bottom:max(12px,env(safe-area-inset-bottom))!important;
   }
 }
+
+
+/* Responsive QA fixes — 390px mobile and 820px tablet */
+@media(max-width:900px){
+  .hero__grid,.hero__col,.hero__col--side{min-width:0;max-width:100%}
+  .hero__cta{min-width:0}
+  .wa-preview-shell{
+    left:auto!important;right:12px!important;
+    inset-inline-start:auto!important;inset-inline-end:12px!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;
+  }
+  .wa-fab{
+    width:54px!important;height:54px!important;min-height:54px!important;
+    padding:6px!important;justify-content:center!important;gap:0!important;
+    border-radius:50%!important;
+  }
+  .wa-fab__label,.wa-fab__plus{display:none!important}
+  .wa-fab__icon{width:38px!important;height:38px!important}
+  .wa-preview-card{width:min(340px,calc(100vw - 24px))!important}
+}
+@media(max-width:720px){
+  .hero__cta .btn--ghost{
+    background:#B7C58A!important;
+    border-color:#B7C58A!important;
+    color:#172018!important;
+    box-shadow:none!important;
+  }
+  .hero__cta .btn--ghost:hover,
+  .hero__cta .btn--ghost:focus-visible{
+    background:#CBD5A8!important;border-color:#CBD5A8!important;color:#172018!important;
+  }
+}
