@@ -1357,3 +1357,64 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
 .marquee__group{padding-inline:1.25rem}
 @media(max-width:480px){.marquee__group{padding-inline:1rem}}
 @media(prefers-reduced-motion:reduce){.marquee__group{padding-inline:0}}
+
+
+/* NasaQ ticker hotfix: scope above legacy reset rules so the animation wins. */
+.marquee.marquee--ticker{
+  overflow:hidden!important;
+  overflow-x:hidden!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+.marquee.marquee--ticker .marquee__track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  justify-content:flex-start!important;
+  animation:nasaq-marquee 36s linear infinite!important;
+  transform:translateZ(0);
+  will-change:transform;
+}
+.marquee.marquee--ticker:hover .marquee__track,
+.marquee.marquee--ticker:focus-within .marquee__track{
+  animation-play-state:paused!important;
+}
+.marquee.marquee--ticker .marquee__group{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-wrap:nowrap!important;
+  width:max-content!important;
+  white-space:nowrap!important;
+}
+.marquee.marquee--ticker .marquee__item{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee.marquee--ticker .marquee__track{
+    animation:none!important;
+    flex-wrap:wrap!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    justify-content:center!important;
+    transform:none!important;
+    will-change:auto;
+  }
+  .marquee.marquee--ticker .marquee__group{
+    display:contents!important;
+    width:auto!important;
+    white-space:normal!important;
+  }
+  .marquee.marquee--ticker .marquee__group[aria-hidden="true"]{display:none!important}
+  .marquee.marquee--ticker .marquee__item{white-space:normal!important}
+}
+@media(max-width:720px){
+  main:has(.page-head){
+    padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;
+  }
+}

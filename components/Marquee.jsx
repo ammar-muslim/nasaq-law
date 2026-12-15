@@ -5,9 +5,9 @@ export default function Marquee({ items, label, reverse = false, lime = false })
 
   return (
     <div
-      className={`marquee${reverse ? ' marquee--rev' : ''}${lime ? ' marquee--lime' : ''}`}
+      className={`marquee marquee--ticker${reverse ? ' marquee--rev' : ''}${lime ? ' marquee--lime' : ''}`}
       role="region"
-      aria-label={label || 'شريط متحرك'}
+      aria-label={label || 'مجالات العمل'}
       tabIndex={0}
     >
       <div className="marquee__track">
