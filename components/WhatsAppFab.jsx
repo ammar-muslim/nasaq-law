@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useId,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import {site} from '../lib/site';
 const prompts=[
  {label:'استفسار عام',text:'مرحبًا، أرغب في الاستفسار عن خدمات نَسَق للمحاماة في جدة.'},
@@ -7,11 +7,11 @@ const prompts=[
  {label:'نزاع قانوني',text:'مرحبًا، أود عرض ملخص نزاع قانوني لمعرفة الخطوة الأولية المناسبة.'},
 ];
 export default function WhatsAppFab(){
- const id=useId();const[open,setOpen]=useState(false);const[selected,setSelected]=useState(0);
- useEffect(()=>{if(!open)return;const onKey=e=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[open]);
+ const id=useId();const widgetRef=useRef(null);const[open,setOpen]=useState(false);const[selected,setSelected]=useState(0);
+ useEffect(()=>{if(!open)return;const onKey=e=>{if(e.key==='Escape')setOpen(false)};const onPointerDown=e=>{if(widgetRef.current&&!widgetRef.current.contains(e.target))setOpen(false)};window.addEventListener('keydown',onKey);document.addEventListener('pointerdown',onPointerDown);return()=>{window.removeEventListener('keydown',onKey);document.removeEventListener('pointerdown',onPointerDown)}},[open]);
  const href=site.whatsapp.split('?')[0]+'?text='+encodeURIComponent(prompts[selected].text);
  const closeOnBlur=e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)};
- return <div className="wa-preview-shell is-in" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onFocus={()=>setOpen(true)} onBlur={closeOnBlur}>
+ return <div ref={widgetRef} className="wa-preview-shell is-in" onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onFocus={()=>setOpen(true)} onBlur={closeOnBlur}>
   <section id={id} className={'wa-preview-card'+(open?' is-open':'')} role="dialog" aria-label="اختيار رسالة إلى نَسَق">
    <header className="wa-preview-head"><span className="wa-preview-avatar">ن</span><span><b>نَسَق / تواصل مباشر</b><small>اختر مسار رسالتك</small></span><button type="button" onClick={()=>setOpen(false)} aria-label="إغلاق المعاينة">×</button></header>
    <div className="wa-preview-body"><p className="wa-preview-date">MESSAGE ROUTER · 0{selected+1}</p>

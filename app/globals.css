@@ -1420,3 +1420,17 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
   footer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
   main{padding-bottom:24px}
 }
+ 
+/* Mobile WhatsApp preview: anchor the card to the physical viewport edge, not RTL inline-start. */
+@media(max-width:900px){
+  .wa-preview-card{
+    left:0!important;right:auto!important;
+    inset-inline-start:auto!important;inset-inline-end:auto!important;
+    width:min(340px,calc(100vw - 28px))!important;
+    max-width:calc(100vw - 28px)!important;
+    max-height:calc(100vh - 140px)!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+    bottom:calc(100% + 12px)!important;
+  }
+  .wa-preview-card:not(.is-open){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}
