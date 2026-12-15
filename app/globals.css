@@ -232,7 +232,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,2.6rem);position:relative;z-index:2}
 .footer-links{display:grid;gap:.55rem;font-size:.88rem;color:var(--fg-70)}
 .footer-links a:hover{color:var(--lime)}
-.footer-mark{font-size:clamp(2.6rem,11vw,8rem);margin:clamp(2.6rem,6vw,4rem) 0 -.04em;font-weight:800;letter-spacing:-.05em;line-height:1.22;overflow:visible;color:transparent;-webkit-text-stroke:1px rgba(233,236,244,.16);text-align:center;user-select:none}
+.footer-mark{font-size:clamp(2.6rem,11vw,8rem);margin:clamp(2.6rem,6vw,4rem) 0 -.04em;font-weight:800;letter-spacing:-.05em;line-height:1.28;overflow:visible;color:transparent;-webkit-text-stroke:1px rgba(233,236,244,.16);text-align:center;user-select:none}
 .footer-bottom{position:relative;z-index:2;background:var(--ink);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-block:1.2rem;border-top:1px solid var(--line);font-size:.76rem;color:var(--fg-45)}
 
 /* ---------- contact / forms ---------- */
