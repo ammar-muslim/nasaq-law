@@ -1182,3 +1182,12 @@ html[data-theme="dark"] .btn--ghost{color:#eef2e4!important;background:rgba(183,
   line-height:1.65!important;
 }
 .marquee__item::after{flex:0 0 7px!important}
+
+/* Collapse the Nasaq WhatsApp control to its icon until hover or keyboard focus. */
+.wa-preview-shell{width:54px!important;align-items:flex-start!important}
+.wa-fab{width:54px!important;height:54px!important;min-height:54px!important;padding:6px!important;gap:0!important;justify-content:center!important;border-radius:50%!important}
+.wa-fab__label{display:none!important}
+.wa-fab__plus{display:none!important}
+.wa-preview-shell:hover,.wa-preview-shell:focus-within{width:auto!important}
+.wa-preview-shell:hover .wa-fab,.wa-preview-shell:focus-within .wa-fab{width:auto!important;height:54px!important;padding:7px 15px 7px 8px!important;gap:10px!important;border-radius:12px 28px 12px 28px!important;justify-content:flex-start!important}
+.wa-preview-shell:hover .wa-fab__label,.wa-preview-shell:focus-within .wa-fab__label{display:grid!important}
