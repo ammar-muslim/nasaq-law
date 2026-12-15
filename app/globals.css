@@ -1172,3 +1172,104 @@ html[data-theme="dark"] .btn--ghost{color:#E7EBFA!important;background:rgba(126,
 .wa-preview-shell:hover,.wa-preview-shell:focus-within{width:auto!important}
 .wa-preview-shell:hover .wa-fab,.wa-preview-shell:focus-within .wa-fab{width:auto!important;height:54px!important;padding:7px 15px 7px 8px!important;gap:10px!important;border-radius:12px 28px 12px 28px!important;justify-content:flex-start!important}
 .wa-preview-shell:hover .wa-fab__label,.wa-preview-shell:focus-within .wa-fab__label{display:grid!important}
+
+
+/* Approved Nasaq palette: accessible solid actions in both themes. */
+:root{--lime-hover:#A3B6FF}
+html[data-theme="light"]{--lime-hover:#A3B6FF}
+html[data-theme="dark"]{--lime-hover:#A3B6FF}
+.btn--solid,
+.site-header .header__cta .btn--solid{
+  background:var(--lime)!important;
+  border-color:var(--lime)!important;
+  color:var(--ink)!important;
+}
+.btn--solid:hover,
+.btn--solid:focus-visible,
+.site-header .header__cta .btn--solid:hover,
+.site-header .header__cta .btn--solid:focus-visible{
+  background:var(--lime-hover)!important;
+  border-color:var(--lime-hover)!important;
+  color:#0B1020!important;
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible{
+  background:var(--lime)!important;
+  border-color:var(--lime)!important;
+  color:var(--ink)!important;
+}
+.wa-fab:hover{background:var(--lime-hover)!important;border-color:var(--lime-hover)!important;color:#0B1020!important}
+
+/* Desktop editorial index — kinetic-ink practice directory. */
+.hero.hero--editorial{padding-block:8px 1.25rem!important}
+.hero--editorial .hero__inner{max-width:1340px!important}
+.hero--editorial .hero__editorial-layout{
+  direction:ltr;
+  display:grid;
+  grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(2.2rem,6.5vw,6.5rem);
+  min-height:clamp(430px,62vh,560px);
+}
+.hero--editorial .hero__editorial-content{
+  direction:rtl;
+  min-width:0;
+  width:100%;
+  max-width:none;
+  justify-items:stretch;
+  align-content:center;
+}
+.hero--editorial .hero__editorial-index{
+  direction:rtl;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:1.25rem 1.4rem 1.15rem;
+  border-inline-start:1px solid var(--line-2);
+  background:linear-gradient(105deg,color-mix(in srgb,var(--lime) 5%,transparent),transparent 78%);
+}
+.hero__editorial-index-head,
+.hero__editorial-index-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  color:var(--fg-45);
+  font:10px var(--f-mono);
+  letter-spacing:.13em;
+}
+.hero__editorial-index-head{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.hero__editorial-index-head span{font-family:var(--f-body);font-size:.86rem;font-weight:650;letter-spacing:0;color:var(--fg-70)}
+.hero__editorial-index ol{list-style:none;margin:0;padding:0}
+.hero__editorial-index li{
+  display:grid;
+  grid-template-columns:3.4rem minmax(0,1fr) 1rem;
+  align-items:center;
+  gap:.9rem;
+  min-height:clamp(76px,9vh,94px);
+  border-bottom:1px solid var(--line);
+  color:var(--fg);
+  transition:padding .35s var(--ease),background .35s var(--ease);
+}
+.hero__editorial-index li:hover{padding-inline:.55rem;background:var(--accent-soft)}
+.hero__editorial-index li b{font:clamp(1.35rem,2.3vw,2rem)/1 var(--f-mono);font-weight:400;letter-spacing:-.08em;color:var(--lime)}
+.hero__editorial-index li span{font-size:clamp(.95rem,1.25vw,1.12rem);font-weight:550}
+.hero__editorial-index li i{font:normal 1rem var(--f-mono);color:var(--fg-45);transition:transform .3s var(--ease),color .3s var(--ease)}
+.hero__editorial-index li:hover i{transform:translate(-3px,-3px);color:var(--lime)}
+.hero__editorial-index-foot{padding-top:1rem}
+.hero__editorial-index-foot span:last-child{color:var(--lime)}
+@media(max-width:1080px){
+  .hero--editorial .hero__editorial-layout{display:block;min-height:0}
+  .hero--editorial .hero__editorial-index{display:none}
+  .hero--editorial .hero__editorial-content{max-width:900px;margin-inline:auto}
+}
+@media(max-width:767px){
+  .hero--editorial .hero__editorial-layout{min-height:0}
+  .hero--editorial .hero__editorial-index{display:none!important}
+  .hero--editorial .hero__editorial-content{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero__editorial-index li,.hero__editorial-index li i{transition:none!important}
+}
