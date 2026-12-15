@@ -17,7 +17,20 @@ export default function HomePage() {
         <div className="hero__glow" aria-hidden="true" />
         <div className="hero__lines" aria-hidden="true" />
         <div className="wrap hero__inner">
-          <div className="hero__editorial-content">
+          <div className="hero__editorial-layout">
+            <aside className="hero__editorial-index" aria-label="المجالات الرئيسية للمكتب">
+              <div className="hero__editorial-index-head">
+                <span>مجالات الممارسة</span>
+                <small>NASAQ / 03</small>
+              </div>
+              <ol>
+                <li><b>01</b><span>تأسيس الشركات</span><i aria-hidden="true">↗</i></li>
+                <li><b>02</b><span>العقود التجارية</span><i aria-hidden="true">↗</i></li>
+                <li><b>03</b><span>المنازعات والامتثال</span><i aria-hidden="true">↗</i></li>
+              </ol>
+              <div className="hero__editorial-index-foot"><span>LEGAL PRACTICE</span><span>JEDDAH · KSA</span></div>
+            </aside>
+            <div className="hero__editorial-content">
             <span className="eyebrow">NASAQ — JEDDAH · LEGAL COUNSEL</span>
             <h1 className="display d1 hero__title">
               <span className="hero__line"><span style={{ '--i': 0 }}>قانون بلا</span></span>
@@ -28,10 +41,6 @@ export default function HomePage() {
               <Link href="/contact" className="btn btn--solid">ابدأ بمسألتك <span className="arr">←</span></Link>
               <Link href="/services" className="btn btn--ghost">استعرض المجالات <span className="arr">↗</span></Link>
             </div>
-            <div className="hero__data-rail" aria-label="مجالات العمل الحالية">
-              <div><b>01</b><span>الشركات والتأسيس</span></div>
-              <div><b>02</b><span>العقود التجارية</span></div>
-              <div><b>03</b><span>المنازعات والامتثال</span></div>
             </div>
           </div>
         </div>
