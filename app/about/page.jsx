@@ -8,7 +8,7 @@ import { team } from '../../lib/team';
 
 export const metadata = {
   title: 'المكتب',
-  description: 'منهج نَسَق في تقديم الخدمات القانونية وتنظيم نطاق التكليف والمخرجات.',
+  description: 'منهج نَسَق في تقديم الخدمات القانونية: نطاق مكتوب قبل البدء، ومخرجات محددة، وتنظيم واضح لما يحتاجه الملف من مستندات.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/about/' },
 };
 
