@@ -1031,3 +1031,30 @@ html[data-theme="light"] :is(
     background:#CBD5A8!important;border-color:#CBD5A8!important;color:#172018!important;
   }
 }
+
+
+/* NASAQ — full-width typographic hero */
+.hero.hero--editorial{min-height:0;display:block;padding-top:calc(var(--header-h) + clamp(.65rem,1.5vh,1rem));padding-bottom:clamp(1.5rem,3vh,2.2rem)}
+.hero--editorial .hero__inner{max-width:1340px}
+.hero--editorial .hero__editorial-content{max-width:1120px;display:grid;justify-items:start;gap:clamp(.7rem,1.5vh,1rem)}
+.hero--editorial .hero__title{font-size:clamp(3.3rem,8.2vw,7.4rem);line-height:1.08;max-width:none}
+.hero--editorial .hero__line{display:inline-block}
+.hero--editorial .hero__line>span{display:inline-block}
+.hero--editorial .hero__intro{max-width:66ch;font-size:clamp(1rem,1.1vw,1.14rem);line-height:1.75}
+.hero--editorial .hero__cta{margin-top:.15rem;gap:.75rem}
+.hero--editorial .hero__data-rail{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:clamp(.6rem,1.4vh,1rem);padding-top:.9rem;border-top:1px solid var(--line)}
+.hero--editorial .hero__data-rail>div{display:flex;align-items:center;gap:.75rem;min-width:0;font-family:var(--f-mono);font-size:.68rem;color:var(--fg-70)}
+.hero--editorial .hero__data-rail b{font-size:.76rem;color:var(--lime);font-weight:400}
+.hero--editorial .hero__signature{margin-top:clamp(1.1rem,2.4vh,1.8rem)}
+.hero--editorial .hero__scroll,.hero--editorial .hero__grid,.hero--editorial .hero__col--side{display:none}
+@media(max-width:767px){
+ .hero.hero--editorial{padding-top:calc(var(--header-h) + .45rem);padding-bottom:1.25rem}
+ .hero--editorial .hero__editorial-content{gap:.75rem}
+ .hero--editorial .hero__title{font-size:clamp(2.65rem,12vw,4rem);line-height:1.16}
+ .hero--editorial .hero__intro{font-size:.94rem;line-height:1.75}
+ .hero--editorial .hero__cta{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+ .hero--editorial .hero__cta .btn{justify-content:center;padding:.72rem .55rem;font-size:.78rem;white-space:nowrap}
+ .hero--editorial .hero__data-rail{gap:.45rem;margin-top:.35rem;padding-top:.7rem}
+ .hero--editorial .hero__data-rail>div{align-items:flex-start;flex-direction:column;gap:.15rem;font-size:.58rem;line-height:1.5}
+ .hero--editorial .hero__signature{margin-top:1rem}
+}
