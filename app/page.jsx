@@ -34,11 +34,6 @@ export default function HomePage() {
               <div><b>03</b><span>المنازعات والامتثال</span></div>
             </div>
           </div>
-          <div className="hero__signature" aria-label="نَسَق — منهج واضح في العمل القانوني">
-            <span className="hero__signature-mark" aria-hidden="true">ن</span>
-            <span className="hero__signature-copy"><b>منهج واضح. نطاق مكتوب.</b><small>LEGAL COUNSEL · JEDDAH</small></span>
-            <span className="hero__signature-index" aria-hidden="true">01 / 03</span>
-          </div>
         </div>
       </section>
 
