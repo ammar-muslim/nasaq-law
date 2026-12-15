@@ -1058,3 +1058,7 @@ html[data-theme="light"] :is(
  .hero--editorial .hero__data-rail>div{align-items:flex-start;flex-direction:column;gap:.15rem;font-size:.58rem;line-height:1.5}
  .hero--editorial .hero__signature{margin-top:1rem}
 }
+
+/* Keep the two Nasaq headline lines stacked at every width */
+.hero--editorial .hero__line{display:block}
+.hero--editorial .hero__line>span{display:block}
