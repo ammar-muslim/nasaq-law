@@ -1425,7 +1425,6 @@ html[data-theme="dark"] .btn--ghost:focus-visible{color:#101826!important}
 @media(max-width:900px){
   .wa-preview-card{
     left:0!important;right:auto!important;
-    inset-inline-start:auto!important;inset-inline-end:auto!important;
     width:min(340px,calc(100vw - 28px))!important;
     max-width:calc(100vw - 28px)!important;
     max-height:calc(100vh - 140px)!important;
