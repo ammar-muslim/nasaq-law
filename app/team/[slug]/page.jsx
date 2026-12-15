@@ -12,15 +12,15 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = team.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = p.name;
+  const title = `${p.name} — مسار العمل`;
   const description = `${p.focus} — مجالات العمل والخدمات القانونية.`;
   const url = `https://ammar-muslim.github.io/nasaq-law/team/${slug}/`;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${title} — ${site.name}`, description, url, type: 'profile' },
-    twitter: { card: 'summary', title: `${title} — ${site.name}`, description },
+    openGraph: { title: `${p.name} — ${site.name}`, description, url, type: 'profile' },
+    twitter: { card: 'summary', title: `${p.name} — ${site.name}`, description },
   };
 }
 
