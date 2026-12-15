@@ -6,7 +6,7 @@ import { packages, priceFactors, priceFaqs } from '../../lib/pricing';
 
 export const metadata = {
   title: 'الأسعار',
-  description: 'خدمات قانونية متعددة، وتُحدد الأتعاب والمدد بحسب نطاق كل تكليف.',
+  description: 'أسعار خدمات نَسَق القانونية: كيف تُحدد الأتعاب والمدد بحسب نطاق كل تكليف، وما يشمله العرض وما لا يشمله قبل البدء.',
   alternates: { canonical: 'https://ammar-muslim.github.io/nasaq-law/pricing/' },
 };
 
