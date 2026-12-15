@@ -36,9 +36,30 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const orgSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LegalService',
+    name: 'شركة نَسَق للمحاماة',
+    alternateName: 'نَسَق',
+    url: 'https://ammar-muslim.github.io/nasaq-law/',
+    email: 'ammarsbus@gmail.com',
+    address: { '@type': 'PostalAddress', addressLocality: 'جدة', addressCountry: 'SA' },
+    areaServed: 'SA',
+    serviceType: [
+      'تأسيس الشركات وهيكلتها',
+      'اتفاقيات الشركاء والحوكمة',
+      'العقود التجارية',
+      'علاقات العمل',
+      'الامتثال وحماية البيانات',
+      'العلامات التجارية والملكية الفكرية',
+      'المطالبات والتحصيل',
+      'المنازعات والتقاضي التجاري'
+    ]
+  };
   return (
     <html lang="ar" dir="rtl" data-theme="light">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
         <noscript>
           <style>{`[data-reveal],[data-reveal="clip"]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
