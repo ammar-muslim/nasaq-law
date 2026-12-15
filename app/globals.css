@@ -1141,3 +1141,42 @@ html[data-theme="dark"] .btn--ghost{color:#eef2e4!important;background:rgba(183,
   .marquee__track{gap:.5rem .9rem!important}
   .marquee__item{font-size:.9rem!important}
 }
+
+
+/* Nasaq: use a single, wrapping set of labels; no clipping or marquee-width track. */
+.marquee{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:visible!important;
+  padding:1rem clamp(14px,2vw,28px)!important;
+  box-sizing:border-box!important;
+}
+.marquee__track,
+.marquee--rev .marquee__track{
+  display:flex!important;
+  flex-flow:row wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:.7rem clamp(1rem,2.5vw,2.5rem)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  animation:none!important;
+  box-sizing:border-box!important;
+}
+.marquee__item{
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-align:center!important;
+  line-height:1.65!important;
+}
+.marquee__item::after{flex:0 0 7px!important}
