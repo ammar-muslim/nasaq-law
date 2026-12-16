@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }) {
                   {others.map((o) => (
                     <Link key={o.slug} href={`/insights/${o.slug}`} style={{ display: 'grid', gap: '.2rem' }}>
                       <span style={{ fontSize: '.92rem', fontWeight: 600 }}>{o.title}</span>
-                      <span style={{ fontSize: '.74rem', color: 'var(--fg-45)' }}>{o.read}</span>
+                      <span style={{ fontSize: '.75rem', color: 'var(--fg-45)' }}>{o.read}</span>
                     </Link>
                   ))}
                 </div>
