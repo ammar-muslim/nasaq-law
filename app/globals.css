@@ -1480,3 +1480,4 @@ a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12
 .link-u::after{content:"";position:absolute;inset:-8px -4px;min-height:44px}
 header a{position:relative}
 header a::after{content:"";position:absolute;inset:-10px -8px}
+.hero__editorial-index-head small,.hero__editorial-index-foot small{font-size:12px!important}
