@@ -1481,3 +1481,5 @@ a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12
 header a{position:relative}
 header a::after{content:"";position:absolute;inset:-10px -8px}
 .hero__editorial-index-head small,.hero__editorial-index-foot small{font-size:12px!important}
+/* hide the WhatsApp fab while the mobile menu sheet is open */
+body:has(.sheet.is-open) .wa-preview-shell{display:none!important}
