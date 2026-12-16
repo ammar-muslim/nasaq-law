@@ -1473,3 +1473,10 @@ a.link-u::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12
     inset:-2px 0;
   }
 }
+
+/* Accessibility floor: minimum label size and touch targets */
+.brand__en,.svc-row__en,.tag,.step__tag,.case-card__sector,.person__go{font-size:12px!important}
+.link-u{position:relative}
+.link-u::after{content:"";position:absolute;inset:-8px -4px;min-height:44px}
+header a{position:relative}
+header a::after{content:"";position:absolute;inset:-10px -8px}
