@@ -26,7 +26,7 @@ f:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children
 1d:I[4431,[],"OutletBoundary"]
 1f:I[5278,[],"AsyncMetadataOutlet"]
 15:["$","$L5",null,{"href":"/contact","className":"btn btn--solid","children":["احجز مكالمة ٢٠ دقيقة ",["$","span",null,{"className":"arr","children":"←"}]]}]
-16:["$","a",null,{"href":"https://wa.me/201029167957?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%86%D9%8E%D8%B3%D9%8E%D9%82%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D9%81%D9%8A%20%D8%AC%D8%AF%D8%A9.","target":"_blank","rel":"noopener noreferrer","className":"btn","children":"واتساب"}]
+16:["$","a",null,{"href":"https://wa.me/201063555754?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D9%86%D9%8E%D8%B3%D9%8E%D9%82%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9%20%D9%81%D9%8A%20%D8%AC%D8%AF%D8%A9.","target":"_blank","rel":"noopener noreferrer","className":"btn","children":"واتساب"}]
 17:["$","$L1d",null,{"children":["$L1e",["$","$L1f",null,{"promise":"$@20"}]]}]
 19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#EEF0F4"}],["$","meta","3",{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#080B12"}]]
 1e:null
